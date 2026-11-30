@@ -2,7 +2,7 @@
 import { getImageUrl } from "../../../lib/utils/getImagehelper";
 
 const FALLBACK_IMAGE = '/images/Firefly_Gemini_Flash_generate_liaisoning_img_521517.png';
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://liaisonbank.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.liaisonbank.com';
 const SITE_NAME = 'Liaison Bank';
 
 export async function generateMetadata({ params }) {

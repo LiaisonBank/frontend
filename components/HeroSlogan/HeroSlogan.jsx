@@ -376,7 +376,7 @@ const HeroSlogan = ({
 
   const videoSeoData = useMemo(() => {
     const siteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "https://liaisonbank.com";
+      process.env.NEXT_PUBLIC_SITE_URL || "https://www.liaisonbank.com";
 
     const makeAbsoluteUrl = (url) => {
       if (!url) return null;
