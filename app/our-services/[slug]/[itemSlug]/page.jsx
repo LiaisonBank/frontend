@@ -1,7 +1,7 @@
 // app/our-services/[slug]/[itemSlug]/page.jsx
 import SubServiceDetail from "./SubServiceDetail";
 
-const SITE_URL = "https://liaisonbank.com";
+const SITE_URL = "https://www.liaisonbank.com";
 const BACKEND_URL = "https://backend.liaisonbank.com";
 const BRAND = "Liaison Bank";
 const CITY = "Mumbai";
