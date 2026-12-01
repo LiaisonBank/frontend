@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -22,7 +21,7 @@ const ClientScroller = () => {
 
         const response = await fetch(
           `${process.env.NEXT_PUBLIC_LOCAL_API_URL}/api/our-clients/foraccess`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -72,9 +71,7 @@ const ClientScroller = () => {
       >
         <div className="clientFlow__movingTrack">
           {duplicatedItems.map((client, i) => {
-            const logoUrl = client.logo
-              ? getImageUrl(client.logo)
-              : null;
+            const logoUrl = client.logo ? getImageUrl(client.logo) : null;
 
             return (
               <article
@@ -108,14 +105,9 @@ const ClientScroller = () => {
   };
 
   return (
-    <section
-      className="clientFlow"
-      aria-label="Our clients and partners"
-    >
+    <section className="clientFlow" aria-label="Our clients and partners">
       <div className="clientFlow__container">
-
         <div className="clientFlow__stage">
-
           {!loaded ? (
             <div className="clientFlow__status">
               <span className="clientFlow__loader" />
@@ -123,18 +115,12 @@ const ClientScroller = () => {
             </div>
           ) : clients.length > 0 ? (
             <div className="clientFlow__tracks">
-              {tracks.map((track, index) =>
-                renderTrack(track, index)
-              )}
+              {tracks.map((track, index) => renderTrack(track, index))}
             </div>
           ) : (
-            <div className="clientFlow__status">
-              No partners found
-            </div>
+            <div className="clientFlow__status">No partners found</div>
           )}
-
         </div>
-
       </div>
     </section>
   );

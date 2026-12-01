@@ -1,0 +1,15 @@
+.fxCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; // clicks pass through to your real buttons
+  z-index: 9999;
+}
+
+/* optional: if you also kept the old ripple/label DOM nodes */
+.rippleContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}

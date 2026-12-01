@@ -1,0 +1,229 @@
+$door-orange: #f97316;
+$door-orange-2: #e18c1d;
+
+.doors-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); // Matches your screenshot exactly
+  gap: 16px;
+  perspective: 1200px;
+  margin: 30px 0;
+}
+
+.door-card {
+  position: relative;
+  height: 140px; // Matches your card height
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  &:hover .door-front {
+    border-color: $door-orange;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.15);
+  }
+}
+
+.door-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* ── FRONT FACE (Your existing clean design) ── */
+.door-front {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 12px;
+  transition: all 0.3s ease;
+
+  .door-icon {
+    width: 32px;
+    height: 32px;
+    color: $door-orange;
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .door-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1a202c;
+    text-align: center;
+  }
+
+  /* Subtle door handle to hint it's a door */
+  .door-handle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 35%,
+      #ffe6b0,
+      #d4af37 60%,
+      #8a6a1c
+    );
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+  &:hover .door-handle {
+    opacity: 1;
+  }
+}
+
+/* ── BACK FACE (The story) ── */
+.door-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  background: #fff;
+  border: 1px solid $door-orange;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.15);
+}
+
+.door-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 176, 80, 0.25),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease 0.2s;
+}
+.is-flipped .door-light {
+  opacity: 1;
+}
+
+.door-story {
+  position: relative;
+  padding: 16px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease 0.3s;
+}
+.is-flipped .door-story {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.door-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  .stars {
+    color: $door-orange;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+  .score {
+    font-weight: 800;
+    color: #1a202c;
+    font-size: 0.8rem;
+  }
+}
+.door-quote {
+  margin: 0 0 10px;
+  color: #374151;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+.door-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  strong {
+    color: #1a202c;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  span {
+    color: $door-orange-2;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+}
+
+/* ── Firework burst ── */
+.door-firework {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: $door-orange;
+    transform: rotate(var(--a));
+    animation: door-spark 0.8s ease-out forwards;
+    &:nth-child(even) {
+      background: #ffd27a;
+    }
+  }
+}
+
+@keyframes door-spark {
+  0% {
+    transform: rotate(var(--a)) translateX(0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--a)) translateX(50px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .doors-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .doors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .door-card {
+    height: 120px;
+  }
+}

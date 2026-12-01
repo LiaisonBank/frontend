@@ -13,6 +13,7 @@ import "@fontsource/josefin-sans";
 import "@/styles/globals.scss";
 import SuggestionBox from "@/components/SuggestionBox/SuggestionBox";
 import Snowfall from "@/components/Snowfall/Snowfall";
+import Ripple2027 from "@/components/ClickEffects/Ripple2027";
 
 // ======================================================
 // FONT CONFIGURATION
@@ -304,6 +305,7 @@ export default function RootLayout({ children }) {
         </OrientationBlocker>
 
         <Snowfall />
+        {/* <Ripple2027 /> */}
         {/* ============================================
             CLIENT-ONLY WIDGETS
         ============================================ */}
