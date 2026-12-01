@@ -14,6 +14,7 @@ import OurServices from "@/components/OurServices/page";
 import HeroSlogan from "@/components/HeroSlogan/HeroSlogan";
 import santaImg from "@/assets/images/santa-5.png";
 import SectionDivider from "@/components/SectionDivider/SectionDivider";
+import ClientS_2027 from "@/components/FireworkLaunchpad/Client_2027";
 // import HeroMarquee from "@/components/HeroMarquee/HeroMarquee";
 
 const quotes = [
@@ -280,6 +281,39 @@ const Home = () => {
         <section className="ourservices">
           <div className="mx-auto py-5 service-list">
             <div className="licensing-card-wrapper">
+              <div className="hanging-2027 left" aria-hidden="true">
+                <span className="h27-string"></span>
+                <div className="h27-row">
+                  <span className="h27-num left">2</span>
+                  <span className="h27-disc">
+                    <span>
+                      Happy
+                      <br />
+                      New
+                      <br />
+                      Year
+                    </span>
+                  </span>
+                  <span className="h27-num right">27</span>
+                </div>
+              </div>
+
+              <div className="hanging-2027 right" aria-hidden="true">
+                <span className="h27-string"></span>
+                <div className="h27-row">
+                  <span className="h27-num left">2</span>
+                  <span className="h27-disc">
+                    <span>
+                      Happy
+                      <br />
+                      New
+                      <br />
+                      Year
+                    </span>
+                  </span>
+                  <span className="h27-num right">27</span>
+                </div>
+              </div>
               <div className="santa-wrap" aria-hidden="true">
                 <div className="santa-inner">
                   <Image
@@ -337,7 +371,8 @@ const Home = () => {
             <h3>Our Clients</h3>
           </div>
           <div>
-            <ClientScroller />
+            {/* <ClientScroller /> */}
+            <ClientS_2027 />
           </div>
         </div>
       </section>
@@ -350,6 +385,7 @@ const Home = () => {
             <h3>What Clients Say</h3>
           </div>
           <TestimonialSlider />
+          {/* <DoorsOf2027 /> */}
         </div>
       </section>
 

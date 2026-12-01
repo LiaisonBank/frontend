@@ -14,7 +14,8 @@ import styles from "./HeroSlogan.module.scss";
 /*                                Constants                                   */
 /* -------------------------------------------------------------------------- */
 
-const WORDS = ["HAQ", "SE", "BHADHO,", "BHADHO", "HAQ", "SE"];
+// const WORDS = ["HAQ", "SE", "BHADHO,", "BHADHO", "HAQ", "SE"];
+const WORDS = [];
 
 const PARTICLE_COLORS = [
   "rgba(255, 215, 0, 0.15)",
@@ -271,9 +272,12 @@ function StaticSlogan({ wordPositions }) {
 /* -------------------------------------------------------------------------- */
 
 const HeroSlogan = ({
-  videoSrcMp4 = "/bannerMain.mp4",
+  videoSrcMp4 = "/christmas_banner5.mp4",
+  videoSrcMp4Mobile = "/christmas_banner_vertical.mp4",
   videoSrcWebm = "/sloganBanner.webm",
+  videoSrcWebmMobile = null, // ← add
   posterSrc = "/sloganBanner.webp",
+  posterMobile = null, // ← add
   soundSrc = null,
   className = "",
   videoName = VIDEO_SEO.name,
@@ -286,13 +290,13 @@ const HeroSlogan = ({
   const isClient = useSyncExternalStore(
     subscribeNoop,
     getIsClientSnapshot,
-    getIsServerSnapshot
+    getIsServerSnapshot,
   );
 
   const viewportWidth = useSyncExternalStore(
     subscribeToResize,
     getWidthSnapshot,
-    getWidthServerSnapshot
+    getWidthServerSnapshot,
   );
 
   const isMobile = viewportWidth < MOBILE_BREAKPOINT;
@@ -301,6 +305,7 @@ const HeroSlogan = ({
 
   // null on server, boolean on client
   const [shouldPlayVideo, setShouldPlayVideo] = useState(null);
+  const activePoster = isMobile ? posterMobile || posterSrc : posterSrc;
 
   useEffect(() => {
     if (!isClient) return;
@@ -316,7 +321,7 @@ const HeroSlogan = ({
       ["slow-2g", "2g", "3g"].includes(conn.effectiveType);
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     const isSmallScreen = window.innerWidth < MOBILE_BREAKPOINT;
@@ -456,7 +461,7 @@ const HeroSlogan = ({
 
     const events = ["click", "touchstart", "keydown"];
     events.forEach((event) =>
-      document.addEventListener(event, unlockAudio, { passive: true })
+      document.addEventListener(event, unlockAudio, { passive: true }),
     );
 
     return () => {
@@ -465,7 +470,7 @@ const HeroSlogan = ({
         cursorTimerRef.current = null;
       }
       events.forEach((event) =>
-        document.removeEventListener(event, unlockAudio)
+        document.removeEventListener(event, unlockAudio),
       );
     };
   }, [isClient, unlockAudio]);
@@ -485,7 +490,7 @@ const HeroSlogan = ({
     if (conn?.saveData) return;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) return;
 
@@ -555,7 +560,7 @@ const HeroSlogan = ({
         stopSound();
       }
     },
-    [soundEnabled, unlockAudio, playSound, stopSound]
+    [soundEnabled, unlockAudio, playSound, stopSound],
   );
 
   /* -------------------------------- Render -------------------------------- */
@@ -646,16 +651,37 @@ const HeroSlogan = ({
               playsInline
               preload="metadata"
               fetchPriority="high"
-              poster={posterSrc}
+              poster={activePoster}
               width="1280"
               height="720"
               disablePictureInPicture
               controls={false}
             >
-              <source src={videoSrcMp4} type="video/mp4" />
+              {/* Mobile: vertical companion clip */}
+              {/* ✅ mobile → vertical video */}
+              <source
+                media="(max-width: 767px)"
+                src={videoSrcMp4Mobile}
+                type="video/mp4"
+              />
+
+              {/* desktop → landscape video */}
+              <source
+                media="(min-width: 768px)"
+                src={videoSrcMp4}
+                type="video/mp4"
+              />
               {videoSrcWebm && (
-                <source src={videoSrcWebm} type="video/webm" />
+                <source
+                  media="(min-width: 768px)"
+                  src={videoSrcWebm}
+                  type="video/webm"
+                />
               )}
+
+              {/* fallback */}
+              <source src={videoSrcMp4} type="video/mp4" />
+              {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
             </video>
           ) : (
             // Data-saver / slow network / reduced motion: just show poster as img
