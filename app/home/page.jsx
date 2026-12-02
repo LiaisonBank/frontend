@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import useBodyClass from "@/components/useBodyClass";
-import devaImg from "@/assets/images/ceoImg1.webp";
+import devaImg from "@/assets/images/ceo_profile-1.png";
 import ClientScroller from "@/components/ClientScroller/ClientScroller";
 import useFancybox from "@/components/useFancybox";
 import TestimonialSlider from "@/components/Testimonals/TestimonialSlider";
@@ -15,6 +15,7 @@ import HeroSlogan from "@/components/HeroSlogan/HeroSlogan";
 import santaImg from "@/assets/images/santa-5.png";
 import SectionDivider from "@/components/SectionDivider/SectionDivider";
 import ClientS_2027 from "@/components/FireworkLaunchpad/Client_2027";
+import FounderSection from "@/components/FounderSection/FounderSection";
 // import HeroMarquee from "@/components/HeroMarquee/HeroMarquee";
 
 const quotes = [
@@ -183,99 +184,7 @@ const Home = () => {
       {/* CEO + Services share one scroll stage so Services can cover the pinned CEO panel. */}
       <div className="ceo-services-stage" ref={stageRef}>
         {/* CEO Message Section */}
-        <section
-          ref={sectionRef}
-          className={`ceo-message-full ${isVisible ? "in-view" : ""}`}
-        >
-          <div className="ceo-full-container" ref={ceoInnerRef}>
-            <div className="ceo-full-grid">
-              {/* Left Column - Image */}
-              <div className="ceo-full-left">
-                <div className="ceo-full-image-wrapper">
-                  <Image
-                    src={devaImg}
-                    width={700}
-                    height={700}
-                    alt="Mahadev Biradar - Founder & CEO"
-                    className="ceo-full-image"
-                    priority
-                  />
-                </div>
-              </div>
-
-              {/* Right Column - Quote */}
-              <div className="ceo-full-right">
-                <div className="ceo-full-content">
-                  {/* Name & Title */}
-                  <div className="ceo-full-name-wrapper">
-                    <h2 className="ceo-full-name">Mahadev Biradar</h2>
-                    <p className="ceo-full-title">Founder &amp; CEO</p>
-                  </div>
-
-                  {/* Quote Container */}
-                  <div className="ceo-full-quote-container">
-                    {quotes.map((quote, index) => {
-                      // Use showRandomQuote flag to determine which quote to show
-                      const isActive = showRandomQuote
-                        ? index === currentQuote
-                        : index === 0;
-                      return (
-                        <div
-                          key={index}
-                          className={`ceo-full-quote-item ${isActive ? "active" : ""}`}
-                        >
-                          <div className="ceo-full-quote-text">
-                            {/* Top-left decoration */}
-                            <div className="quote-decoration-top">
-                              <span className="quote-symbol">“</span>
-                              <span className="quote-line quote-line-horizontal"></span>
-                              <span className="quote-line quote-line-vertical"></span>
-                            </div>
-
-                            {/* Quote content */}
-                            <p className="ceo-full-quote-paragraph">
-                              {quote.text}
-                            </p>
-
-                            {/* Bottom-right decoration */}
-                            <div className="quote-decoration-bottom">
-                              <span className="quote-line quote-line-horizontal"></span>
-                              <span className="quote-line quote-line-vertical"></span>
-                              <span className="quote-symbol">”</span>
-                            </div>
-                          </div>
-
-                          {/* View Profile Link */}
-                          <div className="ceo-full-view-profile">
-                            <Link
-                              href="/ceo-profile"
-                              className="ceo-full-profile-link"
-                            >
-                              <span>View Profile</span>
-                              <svg
-                                className="ceo-full-profile-icon"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth="2"
-                                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                                />
-                              </svg>
-                            </Link>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <FounderSection portrait={devaImg} quotes={quotes} />
 
         {/* ================= LIAISONING & LICENSING (CARD + SANTA) ================= */}
         <section className="ourservices">
