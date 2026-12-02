@@ -44,12 +44,11 @@ export default function Footer() {
     <>
       <footer className="footer">
         {/* Footer Top */}
-        <div className="footer-sort">
-          <div className="footer-connect-box">
-            <h1>Connect, Comply &amp; Grow!</h1>
-          </div>
-        </div>
-
+      <div className="footer-sort">
+  <div className="footer-connect-box">
+    <p>Connect, Comply &amp; Grow!</p>
+  </div>
+</div>
         {/* Footer Content */}
         <div className="footer-container-fluid px-5">
           <div className="footer-grid">
