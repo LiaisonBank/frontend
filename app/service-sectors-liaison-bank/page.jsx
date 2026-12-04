@@ -10,11 +10,11 @@ const SECTORS = [
     slug: "residential",
     title: "Residential Sector",
     subtitle: "Supporting Better Living Environments",
-    keyword: "Residential Services in Mumbai",
+    keyword: "Residential Services in Mumbai & Beyond",
     description:
-      "Liaison Bank provides residential property support services for individual homeowners, housing societies, apartment complexes, high-rise buildings and residential communities. Our services include liaisoning, licensing assistance, fire safety, electrical services and annual maintenance solutions.",
+      "Liaison Bank provides residential property support services for individual homeowners, housing societies, apartment complexes, high-rise buildings and residential communities. Our residential vertical currently operates primarily in Mumbai and the MMR, covering liaisoning, licensing assistance, fire safety, electrical services and annual maintenance solutions. For residential projects outside Mumbai, we can evaluate scope and feasibility on a case-by-case basis.",
     image: "/images/sectors/residential-sector1.webp",
-    alt: "Residential buildings and housing societies in Mumbai",
+    alt: "Residential buildings and housing societies in Mumbai served by Liaison Bank",
     industries: [
       "Individual Houses & Apartments",
       "Housing Societies",
@@ -41,11 +41,11 @@ const SECTORS = [
     slug: "commercial",
     title: "Commercial Sector",
     subtitle: "Enabling Businesses to Operate Seamlessly",
-    keyword: "Commercial Services in Mumbai",
+    keyword: "Commercial Services in Mumbai & Across India",
     description:
-      "Liaison Bank supports commercial establishments with business documentation, licensing, liaisoning, fire safety, PNG infrastructure, electrical audits and annual maintenance services. We work with restaurants, hotels, hospitals, offices, retail establishments and other commercial properties.",
+      "Liaison Bank supports commercial establishments with business documentation, licensing, liaisoning, fire safety, PNG infrastructure, electrical audits and annual maintenance services. Our commercial team currently works with restaurants, hotels, hospitals, offices, retail establishments and other commercial properties across Mumbai and the MMR. For commercial projects in other Indian cities, we assess each requirement individually to determine how we can best support the client.",
     image: "/images/sectors/commercial-sector1.jpg",
-    alt: "Modern commercial office buildings and business establishments",
+    alt: "Commercial office buildings and business establishments in Mumbai supported by Liaison Bank",
     industries: [
       "Restaurants, Cafés & QSRs",
       "Hotels & Resorts",
@@ -76,11 +76,11 @@ const SECTORS = [
     slug: "industrial",
     title: "Industrial Sector",
     subtitle: "Supporting Industrial Operations",
-    keyword: "Industrial Services in Mumbai",
+    keyword: "Industrial Services in Mumbai & Pan-India Scope",
     description:
-      "Liaison Bank assists industrial facilities with liaisoning, licensing, fire safety, electrical audits, PNG infrastructure and maintenance requirements. Our solutions are designed for manufacturing plants, factories, warehouses, engineering facilities and other industrial establishments.",
+      "Liaison Bank assists industrial facilities with liaisoning, licensing, fire safety, electrical audits, PNG infrastructure and maintenance requirements. Our industrial vertical currently supports manufacturing plants, factories, warehouses, engineering facilities and other industrial establishments in Mumbai and the MMR. We are open to discussing industrial requirements in other parts of India, subject to project scope, regulatory jurisdiction and operational feasibility.",
     image: "/images/sectors/industrial-sector.jpg",
-    alt: "Industrial manufacturing facility and factory operations",
+    alt: "Industrial manufacturing facility in Mumbai supported by Liaison Bank",
     industries: [
       "Manufacturing Plants & Factories",
       "Textile & Garment Industries",
@@ -112,42 +112,52 @@ const FAQS = [
   {
     question: "Which industries does Liaison Bank serve?",
     answer:
-      "Liaison Bank serves residential, commercial and industrial sectors. These include housing societies, restaurants, hotels, hospitals, offices, retail establishments, manufacturing plants, factories and warehouses.",
+      "Liaison Bank serves residential, commercial and industrial sectors. These include housing societies, restaurants, hotels, hospitals, offices, retail establishments, manufacturing plants, factories and warehouses. Our services cover liaisoning, licensing, fire safety, PNG infrastructure, electrical audits and annual maintenance contracts.",
   },
   {
-    question: "Does Liaison Bank provide services for residential societies?",
+    question: "Does Liaison Bank provide services for residential societies in Mumbai?",
     answer:
-      "Yes. Liaison Bank offers relevant liaisoning, licensing assistance, fire safety, electrical and annual maintenance services for residential buildings and housing societies.",
+      "Yes. Liaison Bank offers relevant liaisoning, licensing assistance, fire safety, electrical and annual maintenance services for residential buildings and housing societies across Mumbai and the Mumbai Metropolitan Region. We work with individual homeowners, housing societies, high-rise towers and gated communities.",
   },
   {
     question: "What services are available for commercial establishments?",
     answer:
-      "Commercial establishments can enquire about liaisoning, business licensing, fire and safety, PNG infrastructure, electrical audits, equipment solutions and annual maintenance contracts.",
+      "Commercial establishments can enquire about liaisoning, business licensing, fire and safety, PNG infrastructure, electrical audits, equipment solutions and annual maintenance contracts. Our commercial team currently supports restaurants, hotels, hospitals, offices, retail stores, malls, banquet halls, schools, banks and gyms across Mumbai.",
   },
   {
     question: "Does Liaison Bank support industrial businesses?",
     answer:
-      "Yes. Liaison Bank supports eligible industrial requirements relating to liaisoning, licensing, fire safety, electrical audits, PNG infrastructure and industrial maintenance.",
+      "Yes. Liaison Bank supports eligible industrial requirements relating to liaisoning, licensing, fire safety, electrical audits, PNG infrastructure and industrial maintenance. We work with manufacturing plants, factories, warehouses, engineering units, cold storage facilities and other industrial establishments in Mumbai and the MMR.",
   },
   {
     question: "Does Liaison Bank provide annual maintenance contracts?",
     answer:
-      "Yes. Liaison Bank offers AMC services for relevant residential, commercial and industrial requirements, including services such as fire extinguisher maintenance, pest control, electrical maintenance and water tank cleaning.",
+      "Yes. Liaison Bank offers AMC services for relevant residential, commercial and industrial requirements, including fire extinguisher maintenance, pest control, electrical maintenance and water tank cleaning. AMCs are currently delivered primarily in Mumbai and surrounding areas.",
   },
   {
     question: "Where does Liaison Bank provide its services?",
     answer:
-      "Liaison Bank is headquartered in Mumbai and focuses on serving relevant residential, commercial and industrial requirements in Mumbai and surrounding service areas, subject to project scope.",
+      "Liaison Bank is headquartered in Mumbai, and our current business operations focus on serving residential, commercial and industrial clients across Mumbai and the Mumbai Metropolitan Region. As our business grows, we are open to supporting eligible projects in other cities across India, subject to project scope, regulatory jurisdiction and operational feasibility. If you have a requirement outside Mumbai, we encourage you to contact us to discuss feasibility.",
   },
   {
-    question: "Can businesses enquire about multiple services?",
+    question: "Can businesses enquire about multiple services at once?",
     answer:
-      "Yes. Businesses can contact Liaison Bank to discuss multiple service requirements. The team can understand the requirements and coordinate relevant service assistance.",
+      "Yes. Businesses can contact Liaison Bank to discuss multiple service requirements. Our team can understand the full scope and coordinate relevant service assistance — for example, combining liaisoning, fire safety and AMC under a single engagement.",
   },
   {
     question: "How can I request a quotation from Liaison Bank?",
     answer:
-      "You can submit an enquiry through the Liaison Bank website contact form or contact the team directly to discuss your business requirements and request a quotation.",
+      "You can submit an enquiry through the Liaison Bank website contact form or contact our team directly to discuss your business requirements and request a quotation. For Mumbai-based projects, we can typically schedule a site assessment as part of the quotation process.",
+  },
+  {
+    question: "Does Liaison Bank serve clients outside Mumbai?",
+    answer:
+      "Our current operations are based in Mumbai and the MMR. However, we are structured to evaluate and support eligible projects in other Indian cities based on scope, feasibility and regulatory requirements. Businesses outside Mumbai are welcome to contact us to discuss their requirements.",
+  },
+  {
+    question: "What makes Liaison Bank different from other service providers?",
+    answer:
+      "Liaison Bank brings multiple service verticals — liaisoning, licensing, fire safety, PNG, electrical, real estate and AMC — under one coordinated approach. This means clients can work with a single partner for interconnected requirements, rather than managing multiple vendors. Our Mumbai-based team combines local regulatory knowledge with a structured, multi-sector service model.",
   },
 ];
 
@@ -155,10 +165,10 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
 
   title:
-    "Industries We Serve in Mumbai | Residential, Commercial & Industrial",
+    "Industries We Serve | Residential, Commercial & Industrial — Liaison Bank",
 
   description:
-    "Explore Liaison Bank services for residential, commercial and industrial sectors in Mumbai. Professional liaisoning, licensing, fire safety, electrical, PNG and AMC solutions.",
+    "Liaison Bank serves residential, commercial & industrial sectors with liaisoning, licensing, fire safety, electrical, PNG & AMC services. Based in Mumbai, serving India.",
 
   alternates: {
     canonical: "/service-sectors-liaison-bank",
@@ -167,7 +177,7 @@ export const metadata = {
   openGraph: {
     title: "Industries We Serve | Liaison Bank Mumbai",
     description:
-      "Discover Liaison Bank's residential, commercial and industrial services, including liaisoning, licensing, fire safety, electrical and AMC solutions.",
+      "Discover Liaison Bank's residential, commercial and industrial services, including liaisoning, licensing, fire safety, electrical and AMC solutions. Based in Mumbai, serving India.",
     url: PAGE_URL,
     siteName: "Liaison Bank",
     locale: "en_IN",
@@ -177,7 +187,7 @@ export const metadata = {
         url: "/images/liaison-bank-sectors.jpg",
         width: 1200,
         height: 630,
-        type: "image/jpeg",            /* ← ADDED */
+        type: "image/jpeg",
         alt: "Liaison Bank Residential Commercial and Industrial Services",
       },
     ],
@@ -187,7 +197,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Industries We Serve | Liaison Bank",
     description:
-      "Residential, commercial and industrial business solutions in Mumbai.",
+      "Residential, commercial and industrial business solutions. Based in Mumbai, serving India.",
     images: ["/images/liaison-bank-sectors.jpg"],
   },
 
@@ -253,6 +263,21 @@ function buildSectorSchema() {
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
         })),
       },
+      // Service schema for each sector
+      ...SECTORS.map((sector) => ({
+        "@type": "Service",
+        "@id": `${SITE_URL}${sector.link}#service`,
+        name: `${sector.title} Services`,
+        description: sector.description,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: [
+          { "@type": "City", name: "Mumbai" },
+          { "@type": "AdministrativeArea", name: "Mumbai Metropolitan Region" },
+          { "@type": "Country", name: "India" },
+        ],
+        serviceType: sector.keyword,
+        url: `${SITE_URL}${sector.link}`,
+      })),
     ],
   };
 }

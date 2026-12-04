@@ -20,8 +20,6 @@ function SectorCard({ sector }) {
           />
         </div>
 
-        <span className="sectorNumber">{sector.id}</span>
-
         <div className="sectorImageOverlay">
           <span className="overlayEyebrow">INDUSTRIES WE SERVE</span>
           <h3 className="overlayTitle">{sector.title}</h3>
@@ -51,18 +49,6 @@ function SectorCard({ sector }) {
                   <li key={industry}>
                     <span className="checkIcon" aria-hidden="true">✓</span>
                     {industry}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="sectorDetailColumn serviceColumn">
-              <h4>Our Services</h4>
-              <ul>
-                {sector.services.map((service) => (
-                  <li key={service.name}>
-                    <span className="checkIcon" aria-hidden="true">✓</span>
-                    <Link href={service.link}>{service.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -97,7 +83,19 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
 
       {/* HERO */}
       <section className="sectorHero">
+        <div className="heroBanner">
+          <Image
+            src="/images/sectors/sectorsBanner.png"
+            alt="Liaison Bank — Industry sectors we serve across India, based in Mumbai"
+            fill
+            priority
+            sizes="100vw"
+            className="heroBannerImg"
+          />
+        </div>
+
         <div className="heroPattern" />
+
         <div className="heroContainer">
           <span className="heroBadge">
             <span className="badgeDot" />
@@ -105,14 +103,12 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
           </span>
 
           <h1>
-            Industry-Specific
-            <span> Business Solutions in Mumbai</span>
+            Industry-Specific Business
+            <span> Solutions Across Sectors</span>
           </h1>
 
           <p>
-            Liaison Bank supports residential, commercial and industrial
-            establishments with liaisoning, licensing, fire safety, PNG
-            infrastructure, electrical and annual maintenance services.
+            Liaison Bank supports residential, commercial and industrial establishments across India with comprehensive liaisoning, licensing, fire safety, PNG infrastructure, electrical and annual maintenance services. Headquartered in Mumbai, we serve clients across Mumbai, the Mumbai Metropolitan Region (MMR), and other regions throughout India. With a commitment to professional service, efficient coordination and reliable project support, we extend our expertise nationwide based on project requirements, scope and feasibility.
           </p>
 
           <div className="heroActions">
@@ -126,21 +122,6 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
               Request a Consultation
             </Link>
           </div>
-
-          <div className="heroStats">
-            <div>
-              <strong>03</strong>
-              <span>Core Sectors</span>
-            </div>
-            <div>
-              <strong>08</strong>
-              <span>Service Divisions</span>
-            </div>
-            <div>
-              <strong>360°</strong>
-              <span>Business Support</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -149,7 +130,7 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
         <div className="introContainer">
           <span className="introLabel">
             <span />
-            INDUSTRY EXPERTISE IN MUMBAI
+            INDUSTRY EXPERTISE
           </span>
 
           <h2>
@@ -164,6 +145,14 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
             maintenance-related service requirements. Our approach is focused
             on understanding each customer's needs and identifying relevant
             solutions.
+          </p>
+          <p>
+            While our current business operations are based in Mumbai, we are
+            structured to support service requirements for eligible projects
+            across India. This allows us to serve clients in Mumbai today while
+            preparing to extend our liaisoning, licensing, fire safety,
+            electrical, PNG and AMC services to businesses in other parts of
+            the country as opportunities arise.
           </p>
         </div>
       </section>
@@ -184,8 +173,11 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
             </div>
 
             <p>
-              Explore our residential, commercial and industrial services
-              designed around different business and property requirements.
+              Explore our residential, commercial and industrial service
+              verticals designed around different business and property
+              requirements. Our teams currently operate across Mumbai and
+              surrounding areas, with scope to support eligible projects in
+              other Indian cities.
             </p>
           </div>
 
@@ -205,8 +197,10 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
             Explore Our <span>Services</span>
           </h2>
           <p>
-            Discover service solutions offered by Liaison Bank across different
-            business and property requirements.
+            Discover the service solutions offered by Liaison Bank across
+            different business and property requirements. These services are
+            currently delivered primarily in Mumbai, with select services
+            extendable to other Indian cities based on project scope.
           </p>
 
           <div className="serviceLinksGrid">
@@ -240,7 +234,8 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
             </h2>
             <p>
               We bring different business service requirements together through
-              a coordinated service approach.
+              a coordinated service approach — currently focused on Mumbai,
+              with a structure designed to scale across India.
             </p>
           </div>
 
@@ -250,25 +245,25 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
                 icon: "01",
                 title: "Industry Understanding",
                 description:
-                  "Solutions aligned with different industry and property requirements.",
+                  "Solutions aligned with different industry and property requirements, with current operational depth in Mumbai and the MMR.",
               },
               {
                 icon: "02",
                 title: "Integrated Solutions",
                 description:
-                  "Multiple service requirements coordinated through one business partner.",
+                  "Multiple service requirements coordinated through one business partner — from liaisoning and licensing to fire safety, electrical and AMC.",
               },
               {
                 icon: "03",
                 title: "Dedicated Support",
                 description:
-                  "A team focused on communication, coordination and service delivery.",
+                  "A team focused on communication, coordination and service delivery, with local expertise in Mumbai and a growing pan-India outlook.",
               },
               {
                 icon: "04",
                 title: "Long-Term Partnership",
                 description:
-                  "Ongoing assistance for business requirements and maintenance needs.",
+                  "Ongoing assistance for business requirements and maintenance needs, built on a model that can expand with your operations across India.",
               },
             ].map((item) => (
               <article className="whyCard" key={item.icon}>
@@ -278,6 +273,22 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SERVICE AREAS */}
+      <section className="serviceAreasSection">
+        <div className="sectionContainer">
+          <span className="sectionEyebrow">WHERE WE SERVE</span>
+          <h2>
+            Serving Mumbai Today. <span>Ready for India Tomorrow.</span>
+          </h2>
+          <p>
+            Our current operations are headquartered in Mumbai and focus on the
+            Mumbai Metropolitan Region. As we grow, we are evaluating expansion
+            to other Indian cities. If you have a requirement outside Mumbai,
+            contact us to discuss feasibility.
+          </p>
         </div>
       </section>
 
@@ -315,8 +326,10 @@ export default function ServiceSectorsClient({ sectors, faqs }) {
             Business Support Partner?
           </h2>
           <p>
-            Connect with Liaison Bank to discuss your residential, commercial or
-            industrial requirements.
+            Connect with Liaison Bank to discuss your residential, commercial
+            or industrial requirements. Whether your project is in Mumbai or
+            elsewhere in India, our team can help you understand the right
+            scope of services.
           </p>
           <Link href="/contact-us-liaison-bank" className="ctaButton">
             Discuss Your Requirements <span>↗</span>
