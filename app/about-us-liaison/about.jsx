@@ -559,66 +559,16 @@ export default function AboutUsLiaisonPage() {
                 <div className="section-header">
                   <h3 className="section-title">Sectors We Serve</h3>
                 </div>
-
-                {/* Add ref and dynamic class here */}
-                <div
-                  ref={gridRef}
-                  className={`sectors-grid ${isVisible ? "is-visible" : ""}`}
-                >
-                  {/* ── Star topper ── */}
-                  <span className="tree-star" aria-hidden="true">
-                    ★
-                  </span>
-
-                  {/* ── Scattered mini stars ── */}
-                  <span className="tree-spark" aria-hidden="true" />
-                  <span className="tree-spark" aria-hidden="true" />
-                  <span className="tree-spark" aria-hidden="true" />
-                  <span className="tree-spark" aria-hidden="true" />
-                  <span className="tree-spark" aria-hidden="true" />
-                  <span className="tree-spark" aria-hidden="true" />
-
-                  {/* ── Pyramid rows ── */}
-                  {(() => {
-                    const sizes = [1, 2, 3];
-                    const rows = [];
-                    let i = 0;
-                    while (i < sectors.length) {
-                      const size =
-                        sizes[rows.length] ?? sizes[sizes.length - 1];
-                      rows.push(sectors.slice(i, i + size));
-                      i += size;
-                    }
-                    let globalIdx = 0;
-                    return rows.map((row, r) => (
-                      <div className="tree-row" key={r}>
-                        {row.map((sector) => {
-                          const Icon = sector.icon;
-                          const tilt = [-4, 3, -2, 4, -3, 2, 5, -5][
-                            globalIdx % 8
-                          ];
-                          globalIdx++;
-                          return (
-                            <div
-                              key={sector.name}
-                              className="sector-item"
-                              style={{ "--tilt": `${tilt}deg` }}
-                            >
-                              <div className="sector-photo">
-                                <Icon className="sector-icon" />
-                              </div>
-                              <span className="sector-name">{sector.name}</span>
-                            </div>
-                          );
-                        })}
+                <div className="sectors-grid ">
+                  {sectors.map((sector, idx) => {
+                    const Icon = sector.icon;
+                    return (
+                      <div key={idx} className="sector-item">
+                        <Icon className="sector-icon" />
+                        <span className="sector-name">{sector.name}</span>
                       </div>
-                    ));
-                  })()}
-
-                  {/* ── Wooden Trunk at the bottom ── */}
-                  <div className="tree-trunk" aria-hidden="true">
-                    <div className="trunk-snow" />
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+/* ===== Snowfall & Stars Canvas ===== */
 .snowfall-canvas {
   position: fixed;
   top: 0;
@@ -5,18 +6,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1000;
-}
-
-/* ===== Snowfall Canvas ===== */
-.snowfall-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1001; /* Higher than corners so snow falls IN FRONT */
+  z-index: 1001; /* Higher than corners so snow/stars fall IN FRONT */
 }
 
 /* ===== Corner Decorations ===== */
@@ -54,14 +44,13 @@
   transform-origin: top right;
 }
 
-/* Gentle "hanging branch" sway animation */
+/* Gentle "hanging branch" sway animation (Optional) */
 // @keyframes corner-sway {
-//   from {
-//     transform: rotate(-1.2deg);
-//   }
-//   to {
-//     transform: rotate(1.2deg);
-//   }
+//   from { transform: rotate(-1.2deg); }
+//   to { transform: rotate(1.2deg); }
+// }
+// .corner-img {
+//   animation: corner-sway 6s ease-in-out infinite alternate;
 // }
 
 /* ===== Responsive Adjustments ===== */

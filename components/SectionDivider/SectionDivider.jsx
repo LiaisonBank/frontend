@@ -1,5 +1,5 @@
 import Image from "next/image";
-import bellsImg from "../../assets/images/jinglebell-1.png";
+import bellsImg from "../../assets/images/ribbon-img.png";
 import "./SectionDivider.scss";
 
 const SectionDivider = () => {
@@ -9,8 +9,8 @@ const SectionDivider = () => {
       <span className="sd-icon">
         <Image
           src={bellsImg}
-          width={56}
-          height={56}
+          width={84} // 👈 was 56
+          height={84} // 👈 was 56
           alt=""
           className="sd-img"
         />

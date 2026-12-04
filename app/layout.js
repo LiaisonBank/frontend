@@ -263,7 +263,7 @@ export default function RootLayout({ children }) {
           <AppProviders>{children}</AppProviders>
         </OrientationBlocker>
 
-        {/* <Snowfall /> */}
+        <Snowfall />
         {/* <Ripple2027 /> */}
         {/* ============================================
             CLIENT-ONLY WIDGETS — outside the SSR tree

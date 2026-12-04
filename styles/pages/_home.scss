@@ -371,528 +371,405 @@
 
   // CEO Message Full Section - Clean Quote Style
   section.ceo-message-full {
+    --ceo-orange: #e18c1d;
+    --ceo-ink: #202020;
+    --ceo-muted: #666666;
+
     position: relative;
     z-index: 1;
-    overflow: hidden;
-
-    // @media (min-width: 1024px) {
-    //   height: 100vh;
-    //   min-height: 700px;
-    //   will-change: transform;
-
-    //   .ceo-full-container,
-    //   .ceo-full-grid {
-    //     height: 100%;
-    //   }
-
-    //   .ceo-full-grid {
-    //     min-height: 700px;
-    //   }
-
-    //   .ceo-full-right {
-    //     min-height: 100vh;
-    //   }
-    // }
+    overflow: visible;
+    padding: clamp(34px, 4.2vw, 64px) 0 clamp(112px, 10vw, 148px);
+    background: #ffffff;
+    color: var(--ceo-ink);
+    font-family: "Barlow", sans-serif;
 
     .ceo-full-container {
-      will-change: transform;
+      width: min(88%, 1360px);
+      margin: 0 auto;
     }
 
+    // Desktop composition follows the supplied reference: an inset white
+    // card, copy on the left, and a large cut-out portrait that breaks past
+    // the card's right and lower edges.
     .ceo-full-grid {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr;
-      min-height: 700px;
-    }
+      grid-template-columns: minmax(0, 1fr);
+      min-height: clamp(600px, 68vh, 700px);
+      background: linear-gradient(
+        135deg,
+        #fffaf5 0%,
+        #fff3e8 52%,
+        #fff8f1 100%
+      );
+      border: 1px solid rgba(32, 32, 32, 0.035);
+      border-radius: 36px;
+      // box-shadow: 0 16px 42px rgba(24, 28, 32, 0.055);
+      isolation: isolate;
+      overflow: visible;
 
-    // ==========================================
-    // IMAGE
-    // ==========================================
-
-    .ceo-full-left {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      min-height: 400px;
-      overflow: hidden;
-
-      @media (min-width: 1024px) {
-        min-height: 700px;
-        height: 100vh;
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: 5;
+        top: 36%;
+        left: -6px;
+        width: 6px;
+        height: 96px;
+        border-radius: 0 3px 3px 0;
+        background: #ff7d19;
       }
     }
 
-    .ceo-full-image-wrapper {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-    }
-
-    .ceo-full-image {
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      object-fit: cover;
-    }
-
-    // ==========================================
-    // RIGHT COLUMN
-    // ==========================================
-
+    // Copy occupies the left half. The image is layered independently so it
+    // can overlap the panel instead of being trapped in a rigid second column.
     .ceo-full-right {
-      min-width: 0;
+      position: relative;
+      z-index: 2;
       display: flex;
-      align-items: flex-start;
-      background: #fff;
-      padding: 0 30px;
-
-      @media (min-width: 768px) {
-        padding: 0 40px;
-      }
-
-      @media (min-width: 1024px) {
-        padding: 0 50px 0 40px;
-        min-height: 700px;
-      }
-
-      @media (min-width: 1280px) {
-        padding: 0 60px 0 50px;
-      }
+      align-items: center;
+      width: 61%;
+      min-width: 0;
+      padding: clamp(48px, 5.5vw, 78px) 0 clamp(48px, 5vw, 72px)
+        clamp(54px, 6.2vw, 96px);
+      background: transparent;
+      border-radius: 36px;
     }
 
     .ceo-full-content {
       width: 100%;
-      max-width: 600px;
-      margin: 0;
-      padding-top: 0;
+      max-width: 570px;
+      margin-bottom: 110px;
     }
 
-    // ==========================================
-    // NAME
-    // ==========================================
+    // Small two-tone dash mirrors the reference graphic, recoloured with
+    // Liaison Bank's charcoal and orange palette.
+    .ceo-full-brand-mark {
+      display: flex;
+      width: 64px;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 1px;
+    }
+
+    // .ceo-full-brand-mark-dark {
+    //   display: block;
+    //   width: 58%;
+    //   background: #ff7d19;
+    // }
+
+    // .ceo-full-brand-mark-orange {
+    //   display: block;
+    //   flex: 1;
+    //   background: #ff7d19;
+    // }
 
     .ceo-full-name-wrapper {
-      margin: 0 0 25px;
-      padding-top: 60px;
+      margin: clamp(32px, 3.5vw, 44px) 0 26px;
+    }
 
-      .ceo-full-name {
-        margin: 0 0 2px;
-        font-size: 32px;
-        font-weight: 700;
-        line-height: 1.1;
-        /* 1. Define the gradient background */
-        background: linear-gradient(135deg, #f97316, #fb923c);
+    .ceo-full-name {
+      margin: 0;
+      color: #ff7d19;
+      // color: var(--ceo-ink);
+      font-family: "Barlow", sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
 
-        /* 2. Clip the background so it only stays within the text boundaries */
-        -webkit-background-clip: text;
-        background-clip: text;
-
-        /* 3. Make the text color transparent so the background gradient shows through */
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-
-        @media (min-width: 768px) {
-          font-size: 38px;
-        }
-
-        @media (min-width: 1024px) {
-          font-size: 62px;
-
-          // IMPORTANT:
-          // Remove bootstrap-icon unless this is
-          // genuinely your intended font.
-          // font-family: "bootstrap-icon";
-        }
-      }
-
-      .ceo-full-title {
-        margin: 0;
-        color: #000;
-        font-size: 20px;
-        font-weight: 700;
-        line-height: 1.2;
-
-        @media (min-width: 768px) {
-          font-size: 34px;
-
-          // Remove this if not intentional.
-          // font-family: "bootstrap-icon";
-        }
+      span {
+        color: var(--ceo-orange);
       }
     }
 
-    // ==========================================
-    // QUOTE CONTAINER
-    // ==========================================
+    .ceo-full-title {
+      margin: 11px 0 0;
+      color: #333333;
+      font-family: "Barlow", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
 
+    // Keep every original quotation verbatim; only the typography and spacing
+    // are adjusted to reproduce the compact editorial copy block in the sample.
     .ceo-full-quote-container {
       position: relative;
-
-      /*
-     * Reserve space before the quote is rendered.
-     * This is important for CLS.
-     */
-      min-height: 300px;
       width: 100%;
+      max-width: 550px;
+      padding: 0;
     }
 
-    // ==========================================
-    // QUOTE ITEM
-    // ==========================================
-
     .ceo-full-quote-item {
-      /*
-     * Do NOT switch between absolute and relative.
-     * That causes layout recalculation.
-     */
       position: absolute;
       inset: 0;
-
       width: 100%;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-
-      transform: translateY(10px);
-
+      transform: translateY(8px);
       transition:
-        opacity 0.4s ease,
-        transform 0.4s ease,
-        visibility 0s linear 0.4s;
+        opacity 0.32s ease,
+        transform 0.32s ease,
+        visibility 0s linear 0.32s;
 
       &.active {
-        position: absolute;
-        inset: 0;
-
+        position: relative;
+        inset: auto;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-
         transform: translateY(0);
-
         transition:
-          opacity 0.4s ease,
-          transform 0.4s ease,
+          opacity 0.32s ease,
+          transform 0.32s ease,
           visibility 0s linear 0s;
       }
     }
 
-    // ==========================================
-    // QUOTE BOX
-    // ==========================================
-
     .ceo-full-quote-text {
       position: relative;
-
-      width: 100%;
-      min-height: 220px;
-
-      box-sizing: border-box;
-
-      padding: 65px;
-
-      display: flex;
-      align-items: center;
-
-      /*
-     * Prevent quote content from changing
-     * the container dimensions.
-     */
-      overflow: hidden;
-
-      .ceo-full-quote-paragraph {
-        position: relative;
-        z-index: 3;
-
-        width: 100%;
-        margin: 0;
-        padding: 15px 10px;
-
-        color: #333;
-
-        font-family: "Messapia", serif;
-        font-size: 24px;
-        line-height: 1.7;
-
-        font-weight: 400;
-
-        @media (max-width: 1023px) {
-          font-size: 16px;
-        }
-
-        @media (max-width: 767px) {
-          font-size: 14px;
-        }
-      }
+      padding: 0;
+      border: 0;
     }
 
-    // ==========================================
-    // DECORATIONS
-    // ==========================================
-
-    .quote-decoration-top,
-    .quote-decoration-bottom {
-      position: absolute;
-      inset: 0;
-
-      width: 100%;
-      height: 100%;
-
-      pointer-events: none;
-      z-index: 2;
+    .ceo-full-quote-paragraph {
+      max-width: 540px;
+      margin: 0;
+      color: var(--ceo-muted);
+      font-family: "Barlow", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.62;
+      letter-spacing: 0.005em;
+      overflow-wrap: anywhere;
     }
-
-    .quote-decoration-top::before {
-      content: "";
-
-      position: absolute;
-      inset: 0;
-
-      border-top: 3px solid #f97316;
-      border-left: 3px solid #f97316;
-
-      border-top-left-radius: 35px;
-
-      box-sizing: border-box;
-    }
-
-    .quote-decoration-bottom::before {
-      content: "";
-
-      position: absolute;
-      inset: 0;
-
-      border-right: 3px solid #f97316;
-      border-bottom: 3px solid #f97316;
-
-      border-bottom-right-radius: 35px;
-
-      box-sizing: border-box;
-    }
-
-    .quote-symbol {
-      position: absolute;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      width: 55px;
-      height: 55px;
-
-      color: #f97316;
-
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 65px;
-      font-weight: 700;
-      line-height: 1;
-
-      background: #fff;
-    }
-
-    .quote-decoration-top .quote-symbol {
-      top: -5px;
-      left: 22px;
-
-      padding: 0 5px;
-    }
-
-    .quote-decoration-bottom .quote-symbol {
-      right: 22px;
-      bottom: -35px;
-
-      padding: 0 5px;
-    }
-
-    // ==========================================
-    // PROFILE
-    // ==========================================
 
     .ceo-full-view-profile {
-      // margin-top: 20px;
-      text-align: right;
-
-      .ceo-full-profile-link {
-        display: inline-flex;
-        align-items: center;
-
-        padding-top: 40px;
-
-        color: #f97316;
-
-        font-size: 18px;
-        font-weight: 600;
-
-        text-decoration: none;
-
-        transition: color 0.3s ease;
-
-        @media (min-width: 768px) {
-          font-size: 26px;
-        }
-
-        &:hover {
-          color: #ea580c;
-
-          .ceo-full-profile-icon {
-            transform: translateX(4px);
-          }
-        }
-      }
-
-      .ceo-full-profile-icon {
-        width: 18px;
-        height: 18px;
-
-        margin-left: 8px;
-
-        transition: transform 0.3s ease;
-      }
+      margin-top: 24px;
+      text-align: left;
     }
 
-    // ==========================================
-    // DESKTOP
-    // ==========================================
+    .ceo-full-profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ff7d19;
+      font-family: "Barlow", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: color 0.25s ease;
 
-    @media (min-width: 1024px) {
-      .ceo-full-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        min-height: 700px;
-      }
-    }
-
-    // ==========================================
-    // TABLET
-    // ==========================================
-
-    @media (max-width: 1023px) {
-      .ceo-full-grid {
-        min-height: auto;
-      }
-      section.ceo-message-full {
-        overflow: visible;
-      }
-
-      // .ceo-full-left {
-      //   min-height: 300px;
-      //   height: 300px;
-      // }
-
-      .ceo-full-right {
-        padding: 0 20px;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .ceo-full-name-wrapper {
-        margin-bottom: 15px;
-        padding-top: 30px;
-
-        .ceo-full-name {
-          font-size: 28px;
-        }
-      }
-
-      .ceo-full-quote-container {
-        min-height: 240px;
-      }
-
-      .ceo-full-quote-text {
-        min-height: 150px;
-        padding: 15px 15px 15px 20px;
-      }
-    }
-
-    // ==========================================
-    // MOBILE
-    // ==========================================
-
-    @media (max-width: 480px) {
-      // .ceo-full-left {
-      //   min-height: 200px;
-      //   height: 200px;
-      // }
-
-      .ceo-full-right {
-        padding: 0 16px;
-      }
-
-      .ceo-full-name-wrapper {
-        margin-bottom: 10px;
-        padding-top: 20px;
-
-        .ceo-full-name {
-          font-size: 24px;
-        }
-
-        .ceo-full-title {
-          font-size: 14px;
-          padding: 5px 0;
-        }
-      }
-
-      .ceo-full-quote-container {
-        min-height: 200px;
-      }
-
-      .ceo-full-quote-text {
-        min-height: 120px;
-        padding: 12px 12px 12px 15px;
-      }
-
-      .ceo-full-view-profile {
-        // margin-top: 15px;
-
-        .ceo-full-profile-link {
-          font-size: 16px;
-        }
-      }
-    }
-  }
-
-  /* =========================================
-   MOBILE FIX — CEO VIEW PROFILE VISIBILITY
-   ========================================= */
-
-  @media (max-width: 480px) {
-    section.ceo-message-full {
-      .ceo-full-quote-container {
-        /* Reserve enough space for quote + profile link */
-        min-height: 300px;
-        overflow: visible;
-      }
-
-      .ceo-full-quote-item.active {
-        overflow: visible;
-      }
-
-      .ceo-full-view-profile {
-        position: relative;
-        z-index: 5;
-        display: block;
-        width: 100%;
-        margin-top: 8px;
-        padding-bottom: 16px;
-        text-align: right;
-
-        .ceo-full-profile-link {
-          display: inline-flex;
-          align-items: center;
-          justify-content: flex-end;
-          padding-top: 18px;
-          padding-bottom: 8px;
-          font-size: 16px;
-          line-height: 1.5;
-          white-space: nowrap;
-        }
+      &:hover {
+        color: #bd6f0c;
 
         .ceo-full-profile-icon {
-          width: 18px;
-          height: 18px;
-          flex-shrink: 0;
+          transform: translateX(4px);
         }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ceo-orange);
+        outline-offset: 5px;
+        border-radius: 2px;
+      }
+    }
+
+    .ceo-full-profile-icon {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      transition: transform 0.25s ease;
+    }
+
+    // The portrait is intentionally larger than its containing area. This
+    // creates the reference's overlapping/cut-out effect without editing the
+    // supplied CEO photograph or changing its proportions.
+    .ceo-full-left {
+      position: absolute;
+      z-index: 3;
+      top: -6%;
+      right: -1.5%;
+      bottom: -15%;
+      left: 60%;
+      min-width: 0;
+      overflow: visible;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .ceo-full-image-wrapper {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ceo-full-image {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: none;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: scale(1.08);
+      transform-origin: center bottom;
+      transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    &.in-view .ceo-full-image {
+      transform: scale(1.08) translateY(0);
+    }
+
+    // At tablet widths there is not enough horizontal room for the overlapping
+    // portrait, so it becomes a contained top image while the copy stays below.
+    @media (max-width: 1023px) {
+      padding: 34px 0 70px;
+
+      .ceo-full-container {
+        width: min(92%, 820px);
+      }
+
+      .ceo-full-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        border-radius: 30px;
+      }
+
+      .ceo-full-left {
+        position: relative;
+        grid-row: 1;
+        inset: auto;
+        width: 100%;
+        height: clamp(320px, 48vw, 440px);
+        overflow: hidden;
+        border-radius: 30px 30px 0 0;
+        background: #ffffff;
+      }
+
+      .ceo-full-image-wrapper {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .ceo-full-image {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+        transform: none;
+      }
+
+      &.in-view .ceo-full-image {
+        transform: none;
+      }
+
+      .ceo-full-right {
+        grid-row: 2;
+        width: 100%;
+        padding: 34px clamp(28px, 6vw, 62px) 42px;
+        border-radius: 0 0 30px 30px;
+      }
+
+      .ceo-full-content {
+        max-width: none;
+      }
+
+      .ceo-full-quote-container {
+        max-width: 680px;
+      }
+    }
+
+    // Mobile keeps the same visual order and original content, with tighter
+    // spacing and a portrait height that adapts to narrow screens.
+    @media (max-width: 600px) {
+      padding: 26px 0 54px;
+
+      .ceo-full-container {
+        width: calc(100% - 28px);
+      }
+
+      .ceo-full-grid {
+        border-radius: 24px;
+        box-shadow: 0 12px 32px rgba(24, 28, 32, 0.055);
+      }
+
+      .ceo-full-grid::before {
+        top: 29%;
+        left: -5px;
+        width: 5px;
+        height: 72px;
+      }
+
+      .ceo-full-left {
+        height: clamp(250px, 70vw, 330px);
+        border-radius: 24px 24px 0 0;
+      }
+
+      .ceo-full-right {
+        padding: 27px 22px 30px;
+        border-radius: 0 0 24px 24px;
+      }
+
+      .ceo-full-brand-mark {
+        width: 56px;
+        height: 6px;
+      }
+
+      .ceo-full-name-wrapper {
+        margin: 24px 0 19px;
+      }
+
+      .ceo-full-name {
+        font-size: clamp(31px, 8.5vw, 40px);
+        line-height: 1.06;
+      }
+
+      .ceo-full-title {
+        margin-top: 8px;
+        font-size: 16px;
+      }
+
+      .ceo-full-quote-paragraph {
+        font-size: 16px;
+        line-height: 1.58;
+      }
+
+      .ceo-full-view-profile {
+        margin-top: 19px;
+      }
+
+      .ceo-full-profile-link {
+        gap: 8px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .ceo-full-right {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      .ceo-full-name {
+        font-size: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   }
@@ -982,12 +859,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 40%;
+          bottom: -49px; // vertically centers the 44px image on the 3px line
+          width: 170px;
+          height: 50px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
@@ -1140,8 +1017,8 @@
     border-radius: 36px 36px 0 0;
     box-shadow: none;
     overflow: visible;
-    height: 1050px;
-    margin-top: 238px;
+    // height: 1050px;
+    // margin-top: 238px;
     // z-index: 1;
     &::before {
       content: "";
@@ -1159,15 +1036,16 @@
     .licensing-card-wrapper {
       position: relative;
       max-width: 100vw;
-      margin: 280px auto 0; /* auto margins = card centered + room for Santa above */
+      border-top: 2px solid #fe9e30;
+      // margin: 280px auto 0; /* auto margins = card centered + room for Santa above */
       // padding-bottom: 100px;
       // padding: 0 15px;
 
       @media (max-width: 991px) {
-        margin-top: 220px;
+        // margin-top: 220px;
       }
       @media (max-width: 575px) {
-        margin-top: 160px;
+        // margin-top: 160px;
       }
 
       /* ---- Santa: horizontal center of the card ---- */
@@ -1210,7 +1088,7 @@
         // z-index: 2;
         background: #fff;
         // border-radius: 28px;
-        padding: 27px 0px 21px; /* top padding = space for Santa's hands overlap */
+        padding: 47px 0px 21px; /* top padding = space for Santa's hands overlap */
         // box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
         will-change: transform;
 
@@ -1563,8 +1441,8 @@
       }
     }
     .service-list {
-      margin: -80px;
-      padding: 2rem 0;
+      margin-top: -100px;
+      // padding: 2rem 0;
     }
     .section-title {
       // text-align:center;
@@ -1581,7 +1459,7 @@
         font-size: 2rem;
         font-weight: 600;
         text-transform: uppercase;
-        margin-bottom: 1rem;
+        margin-bottom: 2rem;
         background: $secodary-bg-color;
         background: linear-gradient(
           115deg,
@@ -1650,12 +1528,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 40%;
+          bottom: -36px; // vertically centers the 44px image on the 3px line
+          width: 127px;
+          height: 39px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
@@ -2284,12 +2162,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 40%;
+          bottom: -49px; // vertically centers the 44px image on the 3px line
+          width: 170px;
+          height: 50px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
@@ -2644,12 +2522,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 40%;
+          bottom: -49px; // vertically centers the 44px image on the 3px line
+          width: 170px;
+          height: 50px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
@@ -3086,12 +2964,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 19%;
+          bottom: -49px; // vertically centers the 44px image on the 3px line
+          width: 170px;
+          height: 50px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
@@ -3299,12 +3177,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 40%;
+          bottom: -36px; // vertically centers the 44px image on the 3px line
+          width: 108px;
+          height: 39px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
@@ -3621,12 +3499,12 @@
         &::before {
           content: "";
           position: absolute;
-          left: 50%;
-          bottom: -28px; // vertically centers the 44px image on the 3px line
-          width: 44px;
-          height: 44px;
-          background: url("../../assets/images/jinglebell-2.png") no-repeat
-            center / contain;
+          left: 40%;
+          bottom: -49px; // vertically centers the 44px image on the 3px line
+          width: 170px;
+          height: 50px;
+          background: url("../../assets/images/ornament.png") no-repeat center /
+            contain;
           transform: translateX(
             -67px
           ); // start position: image center at the line's left edge
