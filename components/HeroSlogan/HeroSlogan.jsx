@@ -14,8 +14,7 @@ import styles from "./HeroSlogan.module.scss";
 /*                                Constants                                   */
 /* -------------------------------------------------------------------------- */
 
-// const WORDS = ["HAQ", "SE", "BHADHO,", "BHADHO", "HAQ", "SE"];
-const WORDS = [];
+const WORDS = ["HAQ", "SE", "BHADHO,", "BHADHO", "HAQ", "SE"];
 
 const PARTICLE_COLORS = [
   "rgba(255, 215, 0, 0.15)",
@@ -272,12 +271,9 @@ function StaticSlogan({ wordPositions }) {
 /* -------------------------------------------------------------------------- */
 
 const HeroSlogan = ({
-  videoSrcMp4 = "/christmas_banner5.mp4",
-  videoSrcMp4Mobile = "/christmas_banner_vertical.mp4",
+  videoSrcMp4 = "/bannerMain.mp4",
   videoSrcWebm = "/sloganBanner.webm",
-  videoSrcWebmMobile = null, // ← add
   posterSrc = "/sloganBanner.webp",
-  posterMobile = null, // ← add
   soundSrc = null,
   className = "",
   videoName = VIDEO_SEO.name,
@@ -305,7 +301,6 @@ const HeroSlogan = ({
 
   // null on server, boolean on client
   const [shouldPlayVideo, setShouldPlayVideo] = useState(null);
-  const activePoster = isMobile ? posterMobile || posterSrc : posterSrc;
 
   useEffect(() => {
     if (!isClient) return;
@@ -651,35 +646,12 @@ const HeroSlogan = ({
               playsInline
               preload="metadata"
               fetchPriority="high"
-              poster={activePoster}
+              poster={posterSrc}
               width="1280"
               height="720"
               disablePictureInPicture
               controls={false}
             >
-              {/* Mobile: vertical companion clip */}
-              {/* ✅ mobile → vertical video */}
-              <source
-                media="(max-width: 767px)"
-                src={videoSrcMp4Mobile}
-                type="video/mp4"
-              />
-
-              {/* desktop → landscape video */}
-              <source
-                media="(min-width: 768px)"
-                src={videoSrcMp4}
-                type="video/mp4"
-              />
-              {videoSrcWebm && (
-                <source
-                  media="(min-width: 768px)"
-                  src={videoSrcWebm}
-                  type="video/webm"
-                />
-              )}
-
-              {/* fallback */}
               <source src={videoSrcMp4} type="video/mp4" />
               {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
             </video>

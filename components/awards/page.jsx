@@ -13,7 +13,7 @@ import { Fancybox } from "@fancyapps/ui";
 import { getImageUrl } from "@/lib/utils/getImagehelper";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import "./AwardP.scss";
-import christmasTree from "../../assets/images/tree.png";
+import christmasTree from "../../assets/images/christmas-tree-3.png";
 
 const SENSITIVITY = 0.35; // degrees of rotation per pixel dragged
 const INERTIA = 0.12; // how much velocity carries after release

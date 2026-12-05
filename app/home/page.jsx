@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import useBodyClass from "@/components/useBodyClass";
-import devaImg from "@/assets/images/ceoImg1.webp";
+import devaImg from "@/assets/images/withoutbg.png";
 import ClientScroller from "@/components/ClientScroller/ClientScroller";
 import useFancybox from "@/components/useFancybox";
 import TestimonialSlider from "@/components/Testimonals/TestimonialSlider";
@@ -44,7 +44,7 @@ const Home = () => {
   // Track if we should show the random quote
   const [showRandomQuote, setShowRandomQuote] = useState(false);
 
-  const stageRef = useRef(null);
+  // const stageRef = useRef(null);
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const ceoInnerRef = useRef(null);
@@ -100,77 +100,77 @@ const Home = () => {
   // transparent Our Services section scrolls upward over it.
   // The CEO remains in normal document flow, so the services section does
   // not jump upward when the pinning starts.
-  useEffect(() => {
-    const stage = stageRef.current;
-    const section = sectionRef.current;
-    if (!stage || !section) return;
+  // useEffect(() => {
+  //   const stage = stageRef.current;
+  //   const section = sectionRef.current;
+  //   if (!stage || !section) return;
 
-    let raf = null;
-    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+  //   let raf = null;
+  //   const desktopQuery = window.matchMedia("(min-width: 1024px)");
 
-    // Height of the fixed bottom bar (Call / Enquire / Hiring) on mobile/tablet.
-    const MOBILE_BOTTOM_BAR = 70;
+  //   // Height of the fixed bottom bar (Call / Enquire / Hiring) on mobile/tablet.
+  //   const MOBILE_BOTTOM_BAR = 70;
 
-    const update = () => {
-      raf = null;
+  //   const update = () => {
+  //     raf = null;
 
-      const isDesktop = desktopQuery.matches;
-      const sectionH = section.offsetHeight;
-      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-      const visibleH = window.innerHeight - (isDesktop ? 0 : MOBILE_BOTTOM_BAR);
+  //     const isDesktop = desktopQuery.matches;
+  //     const sectionH = section.offsetHeight;
+  //     const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+  //     const visibleH = window.innerHeight - (isDesktop ? 0 : MOBILE_BOTTOM_BAR);
 
-      // How far the CEO panel may travel while Services scrolls over it
-      const availableTravel = Math.max(stage.offsetHeight - sectionH, 0);
-      const releaseEarlyBy = Math.min(
-        Math.max(Math.round(window.innerHeight * 0.02), 20),
-        availableTravel * 0.18,
-      );
-      const maxTravel = Math.max(availableTravel - releaseEarlyBy, 0);
+  //     // How far the CEO panel may travel while Services scrolls over it
+  //     const availableTravel = Math.max(stage.offsetHeight - sectionH, 0);
+  //     const releaseEarlyBy = Math.min(
+  //       Math.max(Math.round(window.innerHeight * 0.02), 20),
+  //       availableTravel * 0.18,
+  //     );
+  //     const maxTravel = Math.max(availableTravel - releaseEarlyBy, 0);
 
-      // Desktop: pin when the CEO top reaches the viewport top (unchanged).
-      // Mobile/tablet: pin when the CEO BOTTOM reaches the visible bottom,
-      // so the whole photo + quote + View Profile has been scrolled through.
-      const pinStart = isDesktop
-        ? stageTop
-        : stageTop + Math.max(sectionH - visibleH, 0);
+  //     // Desktop: pin when the CEO top reaches the viewport top (unchanged).
+  //     // Mobile/tablet: pin when the CEO BOTTOM reaches the visible bottom,
+  //     // so the whole photo + quote + View Profile has been scrolled through.
+  //     const pinStart = isDesktop
+  //       ? stageTop
+  //       : stageTop + Math.max(sectionH - visibleH, 0);
 
-      const travel = Math.min(
-        Math.max(window.scrollY - pinStart, 0),
-        maxTravel,
-      );
-      section.style.transform = `translate3d(0, ${travel.toFixed(1)}px, 0)`;
+  //     const travel = Math.min(
+  //       Math.max(window.scrollY - pinStart, 0),
+  //       maxTravel,
+  //     );
+  //     section.style.transform = `translate3d(0, ${travel.toFixed(1)}px, 0)`;
 
-      // Hard gate: Services (and Santa) stay hidden until the CEO section's
-      // bottom edge is inside the visible area, i.e. it has been fully seen.
-      const ceoFullySeen = window.scrollY + visibleH >= stageTop + sectionH - 1;
-      stage.classList.toggle("ceo-complete", ceoFullySeen);
-    };
+  //     // Hard gate: Services (and Santa) stay hidden until the CEO section's
+  //     // bottom edge is inside the visible area, i.e. it has been fully seen.
+  //     const ceoFullySeen = window.scrollY + visibleH >= stageTop + sectionH - 1;
+  //     stage.classList.toggle("ceo-complete", ceoFullySeen);
+  //   };
 
-    const requestUpdate = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
+  //   const requestUpdate = () => {
+  //     if (!raf) raf = requestAnimationFrame(update);
+  //   };
 
-    update();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    window.addEventListener("load", requestUpdate);
+  //   update();
+  //   window.addEventListener("scroll", requestUpdate, { passive: true });
+  //   window.addEventListener("resize", requestUpdate);
+  //   window.addEventListener("load", requestUpdate);
 
-    // Recalculate whenever the real layout changes (image loads, fonts,
-    // quote text changing height, orientation change...)
-    const ro = new ResizeObserver(requestUpdate);
-    ro.observe(section);
-    ro.observe(stage);
+  //   // Recalculate whenever the real layout changes (image loads, fonts,
+  //   // quote text changing height, orientation change...)
+  //   const ro = new ResizeObserver(requestUpdate);
+  //   ro.observe(section);
+  //   ro.observe(stage);
 
-    return () => {
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      window.removeEventListener("load", requestUpdate);
-      ro.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-      section.style.transform = "";
-      stage.classList.remove("ceo-complete");
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("scroll", requestUpdate);
+  //     window.removeEventListener("resize", requestUpdate);
+  //     window.removeEventListener("load", requestUpdate);
+  //     ro.disconnect();
+  //     if (raf) cancelAnimationFrame(raf);
+  //     section.style.transform = "";
+  //     stage.classList.remove("ceo-complete");
+  //   };
+  // }, []);
 
   return (
     <>
@@ -181,71 +181,45 @@ const Home = () => {
       </div>
 
       {/* CEO + Services share one scroll stage so Services can cover the pinned CEO panel. */}
-      <div className="ceo-services-stage" ref={stageRef}>
-        {/* CEO Message Section */}
+      <div>
+        {/* CEO Message Section — reference-inspired card layout */}
         <section
           ref={sectionRef}
           className={`ceo-message-full ${isVisible ? "in-view" : ""}`}
         >
           <div className="ceo-full-container" ref={ceoInnerRef}>
             <div className="ceo-full-grid">
-              {/* Left Column - Image */}
-              <div className="ceo-full-left">
-                <div className="ceo-full-image-wrapper">
-                  <Image
-                    src={devaImg}
-                    width={700}
-                    height={700}
-                    alt="Mahadev Biradar - Founder & CEO"
-                    className="ceo-full-image"
-                    priority
-                  />
-                </div>
-              </div>
-
-              {/* Right Column - Quote */}
+              {/* Text panel */}
               <div className="ceo-full-right">
                 <div className="ceo-full-content">
-                  {/* Name & Title */}
+                  <div className="ceo-full-brand-mark" aria-hidden="true">
+                    <span className="ceo-full-brand-mark-dark" />
+                    <span className="ceo-full-brand-mark-orange" />
+                  </div>
+
                   <div className="ceo-full-name-wrapper">
                     <h2 className="ceo-full-name">Mahadev Biradar</h2>
                     <p className="ceo-full-title">Founder &amp; CEO</p>
                   </div>
 
-                  {/* Quote Container */}
                   <div className="ceo-full-quote-container">
                     {quotes.map((quote, index) => {
-                      // Use showRandomQuote flag to determine which quote to show
+                      // Keep the existing random-on-load quote behavior.
                       const isActive = showRandomQuote
                         ? index === currentQuote
                         : index === 0;
+
                       return (
                         <div
                           key={index}
                           className={`ceo-full-quote-item ${isActive ? "active" : ""}`}
                         >
                           <div className="ceo-full-quote-text">
-                            {/* Top-left decoration */}
-                            <div className="quote-decoration-top">
-                              <span className="quote-symbol">“</span>
-                              <span className="quote-line quote-line-horizontal"></span>
-                              <span className="quote-line quote-line-vertical"></span>
-                            </div>
-
-                            {/* Quote content */}
                             <p className="ceo-full-quote-paragraph">
                               {quote.text}
                             </p>
-
-                            {/* Bottom-right decoration */}
-                            <div className="quote-decoration-bottom">
-                              <span className="quote-line quote-line-horizontal"></span>
-                              <span className="quote-line quote-line-vertical"></span>
-                              <span className="quote-symbol">”</span>
-                            </div>
                           </div>
 
-                          {/* View Profile Link */}
                           <div className="ceo-full-view-profile">
                             <Link
                               href="/ceo-profile"
@@ -257,6 +231,7 @@ const Home = () => {
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
+                                aria-hidden="true"
                               >
                                 <path
                                   strokeLinecap="round"
@@ -273,6 +248,21 @@ const Home = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Portrait panel */}
+              <div className="ceo-full-left">
+                <div className="ceo-full-image-wrapper">
+                  <Image
+                    src={devaImg}
+                    width={700}
+                    height={700}
+                    alt="Mahadev Biradar - Founder & CEO"
+                    className="ceo-full-image"
+                    priority
+                    sizes="(max-width: 899px) 100vw, 45vw"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -281,7 +271,7 @@ const Home = () => {
         <section className="ourservices">
           <div className="mx-auto py-5 service-list">
             <div className="licensing-card-wrapper">
-              <div className="hanging-2027 left" aria-hidden="true">
+              {/* <div className="hanging-2027 left" aria-hidden="true">
                 <span className="h27-string"></span>
                 <div className="h27-row">
                   <span className="h27-num left">2</span>
@@ -324,12 +314,12 @@ const Home = () => {
                     className="santa-img"
                   />
                 </div>
-              </div>
+              </div> */}
 
               <div className="licensing-card">
                 <div className="licensing-card-body">
                   <div className="section-title">
-                    <div className="santa-title-anchor">
+                    <div>
                       <h3>Liaisoning and Licensing</h3>
                     </div>
                     <h5>
@@ -371,8 +361,8 @@ const Home = () => {
             <h3>Our Clients</h3>
           </div>
           <div>
-            {/* <ClientScroller /> */}
-            <ClientS_2027 />
+            <ClientScroller />
+            {/* <ClientS_2027 /> */}
           </div>
         </div>
       </section>

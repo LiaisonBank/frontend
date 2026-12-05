@@ -3,12 +3,12 @@ $sd-orange: #ff7a00;
 .section-divider {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0px;
 
   width: 100%;
   max-width: 1200px;
   margin: 10px auto;
-  padding: 12px 24px; // adjust vertical breathing room per page
+  padding: 12px 24px;
 
   /* ── The two line halves ── */
   .sd-line {
@@ -19,33 +19,35 @@ $sd-orange: #ff7a00;
 
     &.sd-line-left {
       background: linear-gradient(90deg, transparent, $sd-orange 55%);
+      margin-right: -6px;
     }
 
     &.sd-line-right {
       background: linear-gradient(90deg, $sd-orange 45%, transparent);
+      margin-left: -6px;
     }
   }
 
-  /* ── Bells sitting on the line ── */
+  /* ── Ribbon sitting on the line (STATIC) ── */
   .sd-icon {
     position: relative;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 64px;
-    height: 64px;
-    transform-origin: 50% 12%; // swing from the ribbon knot at the top
-    animation: sd-swing 3s ease-in-out infinite alternate;
+    width: 96px; // 👈 was 64
+    height: 96px; // 👈 was 64
+    /* animation removed — ribbon no longer swings */
 
     .sd-img {
-      width: 56px;
-      height: 56px;
+      width: 84px; // 👈 was 56
+      height: 84px; // 👈 was 56
       object-fit: contain;
+      transform: translateY(4px);
     }
   }
 
-  /* ── Variant: line passes BEHIND the bells ── */
+  /* ── Variant: line passes BEHIND the ribbon ── */
   &.section-divider--overlap {
     .sd-line-left {
       margin-right: -26px;
@@ -58,7 +60,7 @@ $sd-orange: #ff7a00;
       content: "";
       position: absolute;
       inset: -4px;
-      background: #ffffff; // matches your white sections
+      background: #ffffff;
       border-radius: 50%;
     }
 
@@ -69,15 +71,6 @@ $sd-orange: #ff7a00;
   }
 }
 
-@keyframes sd-swing {
-  from {
-    transform: rotate(-9deg);
-  }
-  to {
-    transform: rotate(9deg);
-  }
-}
-
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .section-divider {
@@ -85,11 +78,11 @@ $sd-orange: #ff7a00;
     padding: 10px 16px;
 
     .sd-icon {
-      width: 52px;
-      height: 52px;
+      width: 72px; // 👈 was 52
+      height: 72px;
       .sd-img {
-        width: 46px;
-        height: 46px;
+        width: 64px; // 👈 was 46
+        height: 64px;
       }
     }
   }
@@ -97,18 +90,11 @@ $sd-orange: #ff7a00;
 
 @media (max-width: 480px) {
   .section-divider .sd-icon {
-    width: 44px;
-    height: 44px;
+    width: 60px; // 👈 was 44
+    height: 60px;
     .sd-img {
-      width: 40px;
-      height: 40px;
+      width: 52px; // 👈 was 40
+      height: 52px;
     }
-  }
-}
-
-/* ── Accessibility ── */
-@media (prefers-reduced-motion: reduce) {
-  .section-divider .sd-icon {
-    animation: none;
   }
 }

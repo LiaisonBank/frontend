@@ -27,7 +27,7 @@
   bottom: 20px;
   right: 20px;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.5); /* Slightly lighter background */
+  background: rgba(0, 0, 0, 0.7);
   border: 1.5px solid rgba(255, 215, 0, 0.35);
   border-radius: 50%;
   width: 44px;
@@ -57,15 +57,14 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  /* Reduced opacity so it doesn't muddy the colors if it peeks through */
   background: linear-gradient(
     135deg,
-    rgba(10, 10, 26, 0.3) 0%,
-    rgba(40, 20, 60, 0.2) 20%,
-    rgba(20, 40, 70, 0.2) 40%,
-    rgba(60, 20, 40, 0.2) 60%,
-    rgba(20, 50, 50, 0.2) 80%,
-    rgba(10, 10, 26, 0.3) 100%
+    rgba(10, 10, 26, 0.9) 0%,
+    rgba(40, 20, 60, 0.7) 20%,
+    rgba(20, 40, 70, 0.7) 40%,
+    rgba(60, 20, 40, 0.7) 60%,
+    rgba(20, 50, 50, 0.7) 80%,
+    rgba(10, 10, 26, 0.9) 100%
   );
   background-size: 400% 400%;
   animation: gradientShift 20s ease infinite;
@@ -111,12 +110,10 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: 50% 28%;
-  /* Ensure the media itself renders at full brightness */
-  filter: brightness(1.05);
+  /* No will-change, no animation — the zoom/pan was killing mobile perf */
 }
 
-/* Desktop-only subtle zoom */
+/* Optional desktop-only subtle zoom — disabled on mobile entirely */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .backgroundVideo {
     animation: videoZoomPan 30s ease-in-out infinite alternate;
@@ -128,8 +125,11 @@
   0% {
     transform: scale(1);
   }
+  50% {
+    transform: scale(1.08) translateX(1%) translateY(1%);
+  }
   100% {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
 }
 
@@ -140,31 +140,15 @@
 .overlay {
   position: absolute;
   inset: 0;
-  /* SIGNIFICANTLY REDUCED OPACITY: Allows the background image/video to look bright */
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.1) 0%,
-    /* was 0.35 */ rgba(0, 0, 0, 0.05) 30%,
-    /* was 0.15 */ rgba(0, 0, 0, 0.1) 60%,
-    /* was 0.3 */ rgba(0, 0, 0, 0.25) 100% /* was 0.7 */
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.15) 30%,
+    rgba(0, 0, 0, 0.3) 60%,
+    rgba(0, 0, 0, 0.7) 100%
   );
   z-index: 1;
-}
-
-.overlay::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 140px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.4) 0%,
-    /* Slightly reduced from 0.55 to prevent washing out */
-    rgba(255, 255, 255, 0) 100%
-  );
-  pointer-events: none;
+  /* Removed overlayPulse animation — unnecessary repaint */
 }
 
 /* ========================================================================== */
@@ -234,10 +218,8 @@
   margin: 0;
   padding: 0;
   line-height: 1.2;
-  /* Enhanced text shadow to maintain readability against a brighter background */
   text-shadow:
-    0 2px 20px rgba(0, 0, 0, 0.8),
-    0 0 40px rgba(0, 0, 0, 0.6),
+    0 2px 40px rgba(0, 0, 0, 0.6),
     0 0 80px rgba(255, 215, 0, 0.15);
 }
 
@@ -266,10 +248,12 @@
   font-weight: 800;
   -webkit-text-stroke: 1px #ff9500;
 
+  /* Static state — visible immediately, no animation */
   &.charStatic {
     opacity: 1;
   }
 
+  /* Typing state — starts hidden, animates in */
   &:not(.charStatic) {
     opacity: 0;
   }
@@ -363,12 +347,6 @@
 /* ========================================================================== */
 
 @media (max-width: 768px) {
-  .backgroundVideo,
-  .backgroundPoster {
-    object-fit: cover;
-    object-position: 50% 50%;
-    animation: none;
-  }
   .sloganContainer {
     padding: 40px 24px;
     align-items: center;
@@ -377,6 +355,7 @@
 
   .sloganTextWrapper {
     max-width: 100%;
+    /* Reduce upward shift on mobile — less extreme translate */
     transform: translateY(clamp(-160px, -14vh, -80px));
   }
 
@@ -390,6 +369,7 @@
     justify-content: center;
   }
 
+  /* Disable decorative animations on mobile */
   .animatedGradient {
     animation: none;
   }
