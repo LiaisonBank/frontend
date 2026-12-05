@@ -28,6 +28,7 @@ import bulbImg from "@/assets/images/bulb.png";
 // Note: Make sure you have saved the stickman image in this folder!
 import stickmanLeaningImg from "@/assets/images/stickman.png";
 import stickmanStandingImg from "@/assets/images/stickMan_standing-1.jpg";
+import ServicesSection from "@/components/AboutServiceSection/AboutServiceSection";
 
 export default function AboutUsLiaisonPage() {
   useBodyClass("about-us");
@@ -444,16 +445,16 @@ export default function AboutUsLiaisonPage() {
         </section>
 
         {/* Services */}
-        <section className="services-section">
+        <section>
           <div className="container">
             <div className="row justify-content-center">
-              <div className="col-lg-10 pb-5">
-                <div className="section-header">
-                  <h3 className="section-title">What We Offer</h3>
-                </div>
+              {/* <div className="col-lg-10 pb-5"> */}
+              <div className="section-header">
+                <h3 className="section-title">What We Offer</h3>
               </div>
+              {/* </div> */}
             </div>
-            <div className="row">
+            {/* <div className="row">
               {services.map((service) => {
                 const Icon = service.icon;
                 const isPropertyAcquisition = service.id === 7;
@@ -523,7 +524,8 @@ export default function AboutUsLiaisonPage() {
                   </div>
                 );
               })}
-            </div>
+            </div> */}
+            <ServicesSection services={services} />
           </div>
         </section>
 

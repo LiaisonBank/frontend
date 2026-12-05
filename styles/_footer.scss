@@ -48,7 +48,7 @@ font-weight: 400;
   border-color: #e18c1d;
 }
 
-.footer-connect-box h1 {
+.footer-connect-box p {
   margin: 0;
   color: #e18c1d;
   font-size: 30px;
@@ -525,10 +525,10 @@ font-weight: 400;
     height: 70px;
     min-width: auto;
   }
-  .footer-connect-box h1 {
+  .footer-connect-box p {
     font-size: 20px;
   }
-  .footer-connect-box h1::after {
+  .footer-connect-box p::after {
     font-size: 20px;
   }
   .footer-grid {
@@ -580,10 +580,10 @@ font-weight: 400;
     white-space: normal;
     
   }
-  .footer-connect-box h1 {
+  .footer-connect-box p {
     font-size: 18px;
   }
-  .footer-connect-box h1::after {
+  .footer-connect-box p::after {
     font-size: 18px;
     margin-left: 5px;
   }
