@@ -24,6 +24,11 @@ const staticRoutes = [
     priority: 0.9,
   },
   {
+    url: `${BASE_URL}/service-sectors-liaison-bank`,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
     url: `${BASE_URL}/careers-liaison-bank`,
     changeFrequency: "weekly",
     priority: 0.8,
