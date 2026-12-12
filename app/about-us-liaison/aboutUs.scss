@@ -1456,6 +1456,25 @@ h3.section-title {
     font-size: 1.3rem;
     margin-bottom: 8px;
   }
+  @media (max-width: 768px) {
+    font-size: 1.3rem;
+    margin-bottom: 24px; /* 👈 Push the text down to make room */
+    padding-bottom: 8px;
+
+    // &::after {
+    //   width: 90px;
+    //   transform: translateX(-45%);
+    // }
+
+    &::before {
+      width: 50px; /* 👈 Much smaller */
+      height: 50px; /* 👈 Much smaller */
+      bottom: -38px; /* 👈 Pull it up closer to the orange line */
+      transform: translateX(-25px); /* 👈 Adjust start position for new width */
+      /* Optional: remove animation on mobile so it's less distracting */
+      // animation: none;
+    }
+  }
 }
 
 .section-subtitle {

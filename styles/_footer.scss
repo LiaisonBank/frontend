@@ -539,7 +539,7 @@
   line-height: 0; // removes the inline-image gap
   // height: 400px;
   background: transparent; // blends with your white footer
-  margin-top: -130px; // 👈 the small gap you saw between the card and the strip in the mockup
+  margin-top: -106px; // 👈 the small gap you saw between the card and the strip in the mockup
   z-index: 1;
 
   .footer-ornaments-img {
@@ -552,7 +552,7 @@
 
 @media (max-width: 768px) {
   .footer-ornaments {
-    margin-top: 16px;
+    margin-top: 21px;
     .footer-ornaments-img {
       height: 180px; // cap the height so it doesn't dominate small screens
       object-fit: cover;
@@ -653,7 +653,7 @@
   .footer-sort {
     padding: 60px 0 10px 0;
     height: 70px;
-    margin-bottom: 22px;
+    margin-bottom: 50px;
     margin-top: -70px;
   }
   .footer-connect-box {
