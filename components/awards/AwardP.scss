@@ -1,809 +1,1310 @@
-/* ===== Awards "3D Barrel" — YOUR THEME (white + orange + Barlow) ===== */
+// /* ===== Awards "3D Barrel" — YOUR THEME (white + orange + Barlow) ===== */
 
-.awards-barrel-section {
+// .awards-barrel-section {
+//   position: relative;
+//   width: 100%;
+//   background: #ffffff;
+//   font-family: "Barlow", sans-serif;
+//   padding-top: 60px;
+//   overflow: visible;
+// }
+
+// /* ===== Section Header ===== */
+// .section-header {
+//   text-align: center;
+//   margin-bottom: 20px;
+//   padding: 0 20px;
+
+//   .section-title {
+//     font-size: 28px;
+//     font-weight: 700;
+//     color: #e18c1d;
+//     text-transform: uppercase;
+//     letter-spacing: 1px;
+//     margin: 0 0 15px 0;
+//   }
+
+//   .section-divider {
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     gap: 10px;
+
+//     .divider-line {
+//       width: 60px;
+//       height: 2px;
+//       background: #e18c1d;
+//     }
+//     .divider-dot {
+//       width: 8px;
+//       height: 8px;
+//       background: #e18c1d;
+//       border-radius: 50%;
+//     }
+//   }
+// }
+
+// /* ===== 3D Stage ===== */
+// .barrel-stage {
+//   position: relative;
+//   width: 100vw;
+//   max-width: 100vw;
+//   height: 640px;
+//   margin-left: calc(50% - 50vw);
+//   perspective: 3600px;
+//   perspective-origin: 50% 45%;
+//   overflow: visible;
+// }
+
+// .barrel {
+//   position: absolute;
+//   inset: 0;
+//   transform-style: preserve-3d;
+//   transform-origin: center center;
+//   cursor: grab;
+//   touch-action: pan-y;
+
+//   &:active {
+//     cursor: grabbing;
+//   }
+// }
+
+// .card-slot {
+//   position: absolute;
+//   left: 50%;
+//   top: 50%;
+//   transform-style: preserve-3d;
+//   backface-visibility: hidden;
+//   -webkit-backface-visibility: hidden;
+// }
+
+// /* ===== Card ===== */
+// .cerificate-card {
+//   width: 100%;
+//   height: 100%;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   will-change: transform, opacity;
+//   transform-style: preserve-3d;
+// }
+
+// .cerificate-card {
+//   transform-style: preserve-3d;
+//   transform-origin: center center;
+
+//   .card-frame {
+//     transition:
+//       box-shadow 350ms ease,
+//       border-color 350ms ease;
+//   }
+
+//   &.is-active .card-frame {
+//     border-color: rgba(225, 140, 29, 0.75);
+
+//     box-shadow:
+//       0 20px 45px rgba(15, 23, 42, 0.15),
+//       0 0 0 2px rgba(225, 140, 29, 0.12);
+//   }
+// }
+// /* ===== Frame design ===== */
+// .card-frame {
+//   position: relative;
+//   width: 100%;
+//   flex: 1;
+//   padding: 16px;
+//   border-radius: 6px;
+//   background-color: #ff7f00;
+//   background-image:
+//     linear-gradient(
+//       135deg,
+//       #ffcc00 25%,
+//       transparent 25%,
+//       transparent 75%,
+//       #ffcc00 75%,
+//       #ffcc00
+//     ),
+//     linear-gradient(
+//       45deg,
+//       #e60000 25%,
+//       transparent 25%,
+//       transparent 75%,
+//       #e60000 75%,
+//       #e60000
+//     );
+//   background-size: 50px 50px;
+//   background-position:
+//     0 0,
+//     25px 25px;
+//   // box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+// }
+
+// /* subtle sheen — certificate stays fully readable */
+// .card-glass {
+//   position: absolute;
+//   inset: 0;
+//   border-radius: 6px;
+//   background: linear-gradient(
+//     115deg,
+//     rgba(255, 255, 255, 0.28) 0%,
+//     rgba(255, 255, 255, 0) 22%,
+//     rgba(255, 255, 255, 0) 78%,
+//     rgba(255, 255, 255, 0.1) 100%
+//   );
+//   pointer-events: none;
+//   z-index: 2;
+// }
+
+// .card-mat {
+//   width: 100%;
+//   height: 100%;
+//   background: #ffffff;
+//   padding: 10px;
+//   border-radius: 2px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.06);
+// }
+
+// .card-img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: contain !important;
+//   display: block;
+// }
+// /* ===== Fancybox link wrapping the certificate frame ===== */
+// /* ===== Premium Recognition Folio ===== */
+
+// .card-link {
+//   display: flex;
+//   width: 100%;
+//   flex: 1;
+//   min-height: 0;
+//   text-decoration: none;
+//   color: inherit;
+// }
+
+// .card-frame {
+//   position: relative;
+//   isolation: isolate;
+//   display: flex;
+//   flex: 1;
+//   flex-direction: column;
+//   min-height: 0;
+//   gap: 10px;
+//   padding: 12px;
+//   width: 100%;
+
+//   background: linear-gradient(145deg, #ffffff 0%, #fffaf4 100%);
+
+//   border: 1px solid rgba(225, 140, 29, 0.5);
+//   border-radius: 10px;
+
+//   box-shadow:
+//     0 14px 32px rgba(36, 29, 20, 0.13),
+//     0 3px 8px rgba(225, 140, 29, 0.08);
+
+//   &::before {
+//     content: "";
+//     position: absolute;
+//     inset: 5px;
+//     border: 1px solid rgba(225, 140, 29, 0.18);
+//     border-radius: 7px;
+//     pointer-events: none;
+//   }
+// }
+
+// /* Header */
+
+// .card-frame__header {
+//   position: relative;
+//   display: flex;
+//   align-items: center;
+//   gap: 8px;
+//   padding: 2px 2px 10px;
+//   border-bottom: 1px solid rgba(225, 140, 29, 0.25);
+// }
+
+// .card-frame__seal {
+//   width: 29px;
+//   height: 29px;
+//   flex: 0 0 29px;
+//   display: grid;
+//   place-items: center;
+//   border-radius: 50%;
+//   background: #fff0df;
+//   border: 1px solid rgba(225, 140, 29, 0.5);
+//   color: #e18c1d;
+//   font-size: 16px;
+// }
+
+// .card-frame__heading {
+//   display: flex;
+//   flex: 1;
+//   flex-direction: column;
+//   gap: 2px;
+
+//   span {
+//     font-size: 10px;
+//     font-weight: 700;
+//     letter-spacing: 1px;
+//     color: #c66b18;
+//   }
+
+//   small {
+//     font-size: 8px;
+//     letter-spacing: 1.5px;
+//     color: #a18b79;
+//   }
+// }
+
+// .card-frame__serial {
+//   font-size: 12px;
+//   font-weight: 700;
+//   color: #e18c1d;
+//   border: 1px solid rgba(225, 140, 29, 0.3);
+//   padding: 4px 6px;
+//   border-radius: 4px;
+// }
+
+// /* Certificate mount */
+
+// .card-mat {
+//   position: relative;
+//   z-index: 1;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   flex: 1;
+//   min-height: 0;
+//   width: 100%;
+//   padding: 9px;
+//   overflow: hidden;
+
+//   background: #ffffff;
+//   border: 1px solid #ead8c6;
+//   border-radius: 4px;
+
+//   box-shadow:
+//     inset 0 0 12px rgba(0, 0, 0, 0.035),
+//     0 2px 5px rgba(0, 0, 0, 0.04);
+// }
+
+// .card-img {
+//   display: block;
+//   width: 100%;
+//   height: 100%;
+//   object-fit: contain !important;
+//   object-position: center;
+//   background: #ffffff;
+// }
+
+// /* Bottom detail */
+
+// .card-frame__footer {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 7px;
+//   padding: 2px 0;
+
+//   span {
+//     height: 1px;
+//     flex: 1;
+//     background: rgba(225, 140, 29, 0.35);
+//   }
+
+//   small {
+//     color: #ea580c;
+//     font-size: 18px;
+//     font-weight: 600;
+//     // letter-spacing: 1px;
+//     white-space: nowrap;
+//   }
+// }
+
+// /* Subtle glass finish */
+
+// .card-glass {
+//   position: absolute;
+//   inset: 0;
+//   z-index: 3;
+//   border-radius: 10px;
+//   background: linear-gradient(
+//     115deg,
+//     rgba(255, 255, 255, 0.15),
+//     transparent 35%,
+//     transparent 75%,
+//     rgba(255, 255, 255, 0.08)
+//   );
+//   pointer-events: none;
+// }
+
+// /* Integrated title plaque */
+
+// .card-plaque {
+//   display: flex;
+//   align-items: center;
+//   gap: 8px;
+//   width: 92%;
+//   min-height: 46px;
+//   margin: 11px auto 0;
+//   padding: 7px 9px;
+
+//   background: linear-gradient(120deg, #ffffff, #fff6eb);
+
+//   border: 1px solid rgba(225, 140, 29, 0.4);
+//   border-left: 4px solid #e18c1d;
+//   border-radius: 6px;
+
+//   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.09);
+
+//   text-align: left;
+// }
+
+// .card-plaque__number {
+//   flex: 0 0 25px;
+//   width: 25px;
+//   height: 25px;
+//   display: grid;
+//   place-items: center;
+
+//   border-radius: 4px;
+//   background: #e18c1d;
+//   color: #ffffff;
+
+//   font-family: "Barlow", sans-serif;
+//   font-size: 10px;
+//   font-weight: 700;
+// }
+
+// .plaque-text {
+//   flex: 1;
+//   min-width: 0;
+//   display: -webkit-box;
+//   -webkit-box-orient: vertical;
+//   -webkit-line-clamp: 2;
+//   overflow: hidden;
+
+//   font-family: "Barlow", sans-serif;
+//   font-size: 12px;
+//   font-weight: 700;
+//   line-height: 1.25;
+//   letter-spacing: 0.4px;
+//   color: #b65b13;
+//   text-transform: uppercase;
+// }
+
+// .card-plaque__arrow {
+//   color: #e18c1d;
+//   font-size: 16px;
+//   font-weight: 700;
+// }
+
+// @media (max-width: 767px) {
+//   .card-frame {
+//     padding: 8px;
+//     gap: 7px;
+//     border-radius: 7px;
+//   }
+
+//   .card-frame__seal {
+//     width: 24px;
+//     height: 24px;
+//     flex-basis: 24px;
+//     font-size: 13px;
+//   }
+
+//   .card-frame__heading span {
+//     font-size: 8px;
+//   }
+
+//   .card-frame__heading small {
+//     font-size: 7px;
+//   }
+
+//   .card-frame__serial {
+//     font-size: 10px;
+//   }
+
+//   .card-mat {
+//     padding: 5px;
+//   }
+
+//   .card-plaque {
+//     min-height: 40px;
+//     margin-top: 8px;
+//     padding: 5px 7px;
+//     gap: 6px;
+//   }
+
+//   .plaque-text {
+//     font-size: 10px;
+//   }
+// }
+
+// /* ===== Floor shadow ===== */
+// .barrel-shadow {
+//   position: absolute;
+//   bottom: 20px;
+//   left: 50%;
+//   transform: translateX(-50%);
+//   width: 460px;
+//   height: 40px;
+//   background: radial-gradient(
+//     ellipse at center,
+//     rgba(15, 23, 42, 0.14) 0%,
+//     transparent 70%
+//   );
+//   filter: blur(6px);
+//   pointer-events: none;
+// }
+// /* ===== Center Christmas Tree ===== */
+// .barrel-centerpiece {
+//   position: absolute;
+//   top: 40%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   width: auto; /* Responsive size */
+//   height: auto;
+//   z-index: 5; /* Sits between back cards (z~10) and front cards (z~100) */
+//   pointer-events: none; /* Allows dragging through the tree */
+//   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+
+//   img {
+//     width: 100%;
+//     height: 60vh;
+//     display: block;
+//     /* Subtle breathing animation */
+//     animation: tree-breathe 4s ease-in-out infinite alternate;
+//   }
+// }
+
+// @keyframes tree-breathe {
+//   0% {
+//     transform: scale(1);
+//   }
+//   100% {
+//     transform: scale(1.1);
+//   }
+// }
+
+// /* Adjust tree size for mobile */
+// @media (max-width: 767px) {
+//   .barrel-centerpiece {
+//     width: 500px;
+//     z-index: 4;
+//   }
+// }
+
+// /* ===== Drag hint ===== */
+// .drag-hint {
+//   position: absolute;
+//   bottom: 8px;
+//   left: 50%;
+//   transform: translateX(-50%);
+//   display: flex;
+//   align-items: center;
+//   gap: 8px;
+//   font-size: 12px;
+//   font-weight: 600;
+//   letter-spacing: 0.08em;
+//   text-transform: uppercase;
+//   color: #e18c1d;
+//   opacity: 0.75;
+//   pointer-events: none;
+//   transition: opacity 0.3s ease;
+
+//   &.is-hidden {
+//     opacity: 0;
+//   }
+// }
+
+// /* ===== Info panel (no border) ===== */
+// .barrel-info {
+//   display: flex;
+//   justify-content: center;
+//   min-height: 110px;
+//   padding: 0 20px;
+// }
+
+// .info-card {
+//   max-width: 480px;
+//   text-align: center;
+//   background: rgba(255, 255, 255, 0.95);
+//   border-radius: 14px;
+//   padding: 18px 24px;
+//   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+//   .info-desc {
+//     font-size: 14px;
+//     color: #475569;
+//     line-height: 1.6;
+//     margin: 0 0 12px 0;
+//   }
+
+//   .info-view-btn {
+//     display: inline-block;
+//     font-size: 13px;
+//     font-weight: 700;
+//     color: #e18c1d;
+//     text-decoration: none;
+//     border-bottom: 2px solid #e18c1d;
+//     padding-bottom: 3px;
+//     transition: all 0.2s ease;
+
+//     &:hover {
+//       color: #f7950d;
+//       border-color: #f7950d;
+//     }
+//   }
+// }
+
+// /* ===== Controls (no border) ===== */
+// .gallery-controls {
+//   display: flex;
+//   margin-top: 30px;
+//   gap: 24px;
+//   justify-content: center;
+// }
+
+// .control-btn {
+//   width: 52px;
+//   height: 52px;
+//   border-radius: 50%;
+//   border: none;
+//   background: #ffffff;
+//   color: #e18c1d;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   cursor: pointer;
+//   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+//   box-shadow: 0 4px 12px rgba(225, 140, 29, 0.15);
+
+//   &:hover {
+//     background: #e18c1d;
+//     color: #ffffff;
+//     transform: scale(1.1);
+//     box-shadow: 0 8px 20px rgba(225, 140, 29, 0.3);
+//   }
+//   &:active {
+//     transform: scale(0.95);
+//   }
+// }
+
+// /* ===== CTA ===== */
+// .awards-cta {
+//   text-align: center;
+//   margin-top: 30px;
+
+//   .themeht-btn {
+//     background: #f97316;
+//     color: #ffffff;
+//     border-radius: 50px;
+//     padding: 14px 40px;
+//     font-weight: 600;
+//     font-size: 16px;
+//     text-decoration: none;
+//     display: inline-flex;
+//     align-items: center;
+//     transition: all 0.3s ease;
+//     box-shadow: 0 6px 20px rgba(225, 140, 29, 0.25);
+
+//     &:hover {
+//       background: #f7950d;
+//       transform: translateY(-2px);
+//       box-shadow: 0 10px 25px rgba(225, 140, 29, 0.4);
+//       color: #ffffff;
+//     }
+//   }
+// }
+
+// /* ===== Loading / Empty ===== */
+// .awards-status {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 14px;
+//   padding: 80px 20px;
+//   color: #64748b;
+//   font-size: 15px;
+// }
+
+// .loading-spinner {
+//   width: 34px;
+//   height: 34px;
+//   border: 3px solid rgba(225, 140, 29, 0.25);
+//   border-top-color: #e18c1d;
+//   border-radius: 50%;
+//   animation: spin 0.8s linear infinite;
+// }
+
+// @keyframes spin {
+//   to {
+//     transform: rotate(360deg);
+//   }
+// }
+
+// /* ===== Responsive ===== */
+// @media (max-width: 1199px) {
+//   .barrel-stage {
+//     height: 560px;
+//     perspective: 1200px;
+//   }
+//   .card-frame {
+//     padding: 12px;
+//     background-size: 40px 40px;
+//     background-position:
+//       0 0,
+//       20px 20px;
+//   }
+// }
+
+// @media (max-width: 991px) {
+//   .barrel-stage {
+//     height: 500px;
+//   }
+//   .barrel-shadow {
+//     width: 340px;
+//   }
+// }
+
+// @media (max-width: 767px) {
+//   .awards-barrel-section {
+//     padding: 40px 0 50px;
+//   }
+//   .barrel-stage {
+//     height: 440px;
+//     perspective: 1000px;
+//   }
+//   .card-frame {
+//     padding: 10px;
+//   }
+//   .card-mat {
+//     padding: 6px;
+//   }
+//   .card-plaque {
+//     padding: 8px 10px;
+//     margin-top: 12px;
+//   }
+//   .plaque-text {
+//     font-size: 11px;
+//   }
+//   .barrel-shadow {
+//     width: 240px;
+//     bottom: 10px;
+//   }
+//   .control-btn {
+//     width: 44px;
+//     height: 44px;
+//   }
+//   .gallery-controls {
+//     gap: 16px;
+//   }
+//   .drag-hint {
+//     bottom: 4px;
+//     font-size: 11px;
+//   }
+// }
+
+// @media (prefers-reduced-motion: reduce) {
+//   .loading-spinner {
+//     animation: none;
+//   }
+// }
+
+// /* =========================================================
+//    RESPONSIVE 3D AWARDS BARREL
+//    The 3D rotation, drag, auto-rotation, controls and Fancybox
+//    remain active at every screen size.
+// ========================================================= */
+
+// .awards-barrel-section {
+//   position: relative;
+//   width: 100%;
+//   max-width: 100%;
+//   box-sizing: border-box;
+//   overflow-x: visible !important;
+//   overflow-y: visible;
+// }
+
+// /* Full-width stage, centred relative to its parent. */
+// .barrel-stage {
+//   position: relative;
+//   width: 100vw;
+//   max-width: 100vw;
+//   margin-left: calc(50% - 50vw);
+//   box-sizing: border-box;
+//   overflow: visible;
+//   transform-style: preserve-3d;
+//   perspective-origin: 50% 45%;
+// }
+
+// .barrel {
+//   position: absolute;
+//   inset: 0;
+//   width: 100%;
+//   height: 100%;
+//   transform-style: preserve-3d;
+//   transform-origin: center center;
+//   touch-action: pan-y;
+// }
+
+// .card-slot,
+// .cerificate-card {
+//   transform-style: preserve-3d;
+//   box-sizing: border-box;
+// }
+
+// .card-slot {
+//   min-width: 0;
+// }
+
+// .cerificate-card {
+//   width: 100%;
+//   height: 100%;
+//   min-width: 0;
+//   min-height: 0;
+// }
+
+// .card-link {
+//   display: flex;
+//   width: 100%;
+//   height: 100%;
+//   min-width: 0;
+//   min-height: 0;
+//   flex: 1 1 auto;
+//   box-sizing: border-box;
+// }
+
+// .card-frame {
+//   display: flex;
+//   flex: 1 1 auto;
+//   flex-direction: column;
+//   width: 100%;
+//   height: 100%;
+//   min-width: 0;
+//   min-height: 0;
+//   overflow: hidden;
+//   box-sizing: border-box;
+// }
+
+// .card-mat {
+//   position: relative;
+//   display: flex;
+//   flex: 1 1 auto;
+//   width: 100%;
+//   min-width: 0;
+//   min-height: 0;
+//   overflow: hidden;
+//   box-sizing: border-box;
+// }
+
+// .card-img {
+//   display: block;
+//   flex: 1 1 auto;
+//   width: 100%;
+//   height: 100%;
+//   max-width: 100%;
+//   max-height: 100%;
+//   object-fit: contain !important;
+//   object-position: center;
+// }
+
+// .card-image-fallback {
+//   display: flex;
+//   flex: 1 1 auto;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+//   width: 100%;
+//   min-height: 0;
+//   color: #a78b72;
+//   background: #fffaf4;
+//   font-size: 12px;
+//   text-align: center;
+// }
+
+// .card-image-fallback .fallback-document {
+//   display: grid;
+//   place-items: center;
+//   width: 42px;
+//   height: 52px;
+//   border: 1px solid rgba(225, 140, 29, 0.45);
+//   border-radius: 5px;
+//   color: #e18c1d;
+//   font-size: 26px;
+// }
+
+// /* Tablet */
+// @media (max-width: 1199px) {
+//   .barrel-stage {
+//     perspective: 1400px;
+//     perspective-origin: 50% 45%;
+//     height: 560px;
+//   }
+
+//   .card-frame {
+//     padding: 12px;
+//     background-size: 40px 40px;
+//     background-position:
+//       0 0,
+//       20px 20px;
+//   }
+// }
+
+// @media (max-width: 991px) and (min-width: 768px) {
+//   .awards-barrel-section {
+//     padding-top: 42px;
+//   }
+
+//   .barrel-stage {
+//     height: 500px;
+//   }
+
+//   .barrel-shadow {
+//     width: min(340px, 70vw);
+//   }
+
+//   .gallery-controls {
+//     margin-top: 18px;
+//     gap: 18px;
+//   }
+// }
+
+// /* Mobile: preserve the full 3D barrel and give it a stable display area. */
+// @media (max-width: 767px) {
+//   .awards-barrel-section {
+//     padding: 30px 0 36px;
+//   }
+
+//   .barrel-stage {
+//     height: 500px;
+//     perspective: 800px;
+//     perspective-origin: 50% 46%;
+//   }
+
+//   .barrel {
+//     inset: 0;
+//   }
+
+//   .card-frame {
+//     padding: 8px !important;
+//     gap: 6px;
+//     border-radius: 8px;
+//   }
+
+//   .card-mat {
+//     padding: 4px;
+//   }
+
+//   .card-frame__footer {
+//     flex: 0 0 auto;
+//     min-width: 0;
+//     max-width: 100%;
+//     padding: 3px 0;
+
+//     small {
+//       display: block;
+//       max-width: 100%;
+//       overflow: hidden;
+//       text-overflow: ellipsis;
+//       white-space: nowrap;
+//       font-size: clamp(12px, 3.4vw, 15px);
+//       line-height: 1.2;
+//     }
+//   }
+
+//   .barrel-shadow {
+//     width: min(250px, 72vw);
+//     height: 34px;
+//     bottom: 10px;
+//   }
+
+//   .gallery-controls {
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     margin-top: 12px;
+//     gap: 16px;
+//   }
+
+//   .control-btn {
+//     width: 42px;
+//     height: 42px;
+//   }
+
+//   .drag-hint {
+//     bottom: 4px;
+//     font-size: 10px;
+//   }
+
+//   .awards-cta {
+//     margin-top: 20px;
+//     position: relative;
+//     z-index: 10;
+//   }
+
+//   .awards-cta .themeht-btn {
+//     padding: 12px 30px;
+//     font-size: 14px;
+//   }
+// }
+
+// /* Extra-narrow phones: keep the same stage height and preserve card room. */
+// @media (max-width: 359px) {
+//   .awards-barrel-section {
+//     padding-top: 26px;
+//     padding-bottom: 32px;
+//   }
+
+//   .barrel-stage {
+//     height: 420px;
+//   }
+
+//   .card-frame {
+//     padding: 6px;
+//     gap: 5px;
+//   }
+
+//   .card-mat {
+//     padding: 3px;
+//   }
+
+//   .card-frame__footer small {
+//     font-size: 11px;
+//   }
+
+//   .control-btn {
+//     width: 38px;
+//     height: 38px;
+//   }
+// }
+
+// /* Phone landscape: retain the same barrel with a shorter stage. */
+// @media (max-width: 767px) and (orientation: landscape) {
+//   .awards-barrel-section {
+//     padding-top: 22px;
+//     padding-bottom: 26px;
+//   }
+
+//   .barrel-stage {
+//     height: 360px;
+//   }
+// }
+
+// /* Respect system reduced-motion preferences. */
+// @media (prefers-reduced-motion: reduce) {
+//   .loading-spinner {
+//     animation: none;
+//   }
+// }
+
+// /* =========================================================
+//    RESPONSIVE CARD + BARREL SPACING
+//    The central opening and circular card gaps are controlled
+//    by cardGap/circleSpace in AwardP.jsx.
+// ========================================================= */
+
+// .barrel-stage {
+//   perspective-origin: 50% 45%;
+// }
+
+// .card-slot {
+//   backface-visibility: hidden;
+//   -webkit-backface-visibility: hidden;
+// }
+
+// .cerificate-card {
+//   transform-origin: center center;
+// }
+
+// .card-frame {
+//   box-sizing: border-box;
+// }
+
+// /* Phones: preserve a visible breathing space around each card. */
+// @media (max-width: 767px) {
+//   .barrel-stage {
+//     perspective-origin: 50% 46%;
+//   }
+
+//   .card-frame {
+//     padding: 8px;
+//   }
+
+//   .card-mat {
+//     padding: 4px;
+//   }
+// }
+
+// /* Narrow phones: slightly tighter frame padding, not a smaller circle gap. */
+// @media (max-width: 359px) {
+//   .card-frame {
+//     padding: 6px;
+//   }
+
+//   .card-mat {
+//     padding: 3px;
+//   }
+// }
+
+// /* =========================================================
+//    FINAL SPACING TUNING
+//    Mobile spacing is set in AwardP.jsx via cardGap/circleSpace.
+//    Desktop keeps its existing centre radius while side cards
+//    are tucked inward slightly to reduce their visible gaps.
+// ========================================================= */
+
+// @media (max-width: 767px) {
+//   .barrel-stage {
+//     perspective-origin: 50% 46%;
+//   }
+
+//   .card-slot {
+//     transform-style: preserve-3d;
+//   }
+// }
+
+// @media (min-width: 1200px) {
+//   .barrel-stage {
+//     perspective-origin: 50% 45%;
+//   }
+// }
+
+// /* Desktop spread:
+//    Side-card placement is intentionally controlled by the JSX 3D radius.
+//    Do not add CSS transforms/margins to .card-slot; they would fight Framer Motion.
+// */
+// @media (min-width: 1200px) {
+//   .barrel-stage {
+//     width: 100vw;
+//     max-width: 100vw;
+//     margin-left: calc(50% - 50vw);
+//     overflow: visible;
+//   }
+
+//   .barrel {
+//     width: 100%;
+//     transform-style: preserve-3d;
+//   }
+// }
+
+/* =========================================================
+   LIAISON BANK — SPLIT STAGE AWARDS & CHRISTMAS DISPLAY
+   White + Liaison orange + Barlow typography
+   Replace the previous AwardP.scss with this file.
+========================================================= */
+
+.awards-split-section {
+  --split-orange: #e18c1d;
+  --split-orange-dark: #d96f13;
+  --split-ink: #252525;
+
   position: relative;
   width: 100%;
+  // padding: 54px 0 48px;
   background: #ffffff;
+  color: var(--split-ink);
   font-family: "Barlow", sans-serif;
-  padding-top: 60px;
-  overflow: visible;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-/* ===== Section Header ===== */
-.section-header {
-  text-align: center;
-  margin-bottom: 20px;
-  padding: 0 20px;
-
-  .section-title {
-    font-size: 28px;
-    font-weight: 700;
-    color: #e18c1d;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 0 0 15px 0;
-  }
-
-  .section-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    .divider-line {
-      width: 60px;
-      height: 2px;
-      background: #e18c1d;
-    }
-    .divider-dot {
-      width: 8px;
-      height: 8px;
-      background: #e18c1d;
-      border-radius: 50%;
-    }
-  }
-}
-
-/* ===== 3D Stage ===== */
-.barrel-stage {
+.awards-split-layout {
   position: relative;
-  width: 100vw;
-  max-width: 100vw;
-  height: 640px;
-  margin-left: calc(50% - 50vw);
-  perspective: 3600px;
-  perspective-origin: 50% 45%;
-  overflow: visible;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 0.82fr);
+  align-items: center;
+  gap: 50px;
+  width: min(1780px, calc(100% - 32px));
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
-.barrel {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  cursor: grab;
-  touch-action: pan-y;
+/* =========================================================
+   LEFT: AWARDS BARREL
+========================================================= */
 
-  &:active {
+.awards-split-left {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.split-awards-heading {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin: 0 0 8px;
+
+  > span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--split-orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--split-ink);
+    font-size: clamp(25px, 2.25vw, 34px);
+    font-weight: 700;
+    line-height: 1.12;
+    text-transform: uppercase;
+  }
+}
+
+.split-heading-divider {
+  width: 76px;
+  height: 3px;
+  margin: 13px auto 0;
+  background: rgba(225, 140, 29, 0.2);
+
+  i {
+    display: block;
+    width: 31px;
+    height: 3px;
+    margin: 0 auto;
+    background: var(--split-orange);
+  }
+}
+
+/* The stage is sized to the left grid column, never 100vw. */
+.split-barrel-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 660px;
+  margin: 0;
+  perspective: 1550px;
+  perspective-origin: 50% 45%;
+  transform-style: preserve-3d;
+  overflow: visible;
+  box-sizing: border-box;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+
+  &.is-dragging {
     cursor: grabbing;
   }
 }
 
-.card-slot {
+.split-barrel-stage .barrel {
   position: absolute;
-  left: 50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  cursor: inherit;
+  touch-action: pan-y;
+}
+
+.split-barrel-stage .card-slot {
+  position: absolute;
   top: 50%;
+  left: 50%;
   transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  box-sizing: border-box;
 }
 
-/* ===== Card ===== */
-.cerificate-card {
-  width: 100%;
-  height: 100%;
+.split-barrel-stage .cerificate-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  will-change: transform, opacity;
-  transform-style: preserve-3d;
-}
-
-.cerificate-card {
-  transform-style: preserve-3d;
-  transform-origin: center center;
-
-  .card-frame {
-    transition:
-      box-shadow 350ms ease,
-      border-color 350ms ease;
-  }
-
-  &.is-active .card-frame {
-    border-color: rgba(225, 140, 29, 0.75);
-
-    box-shadow:
-      0 20px 45px rgba(15, 23, 42, 0.15),
-      0 0 0 2px rgba(225, 140, 29, 0.12);
-  }
-}
-/* ===== Frame design ===== */
-.card-frame {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  padding: 16px;
-  border-radius: 6px;
-  background-color: #ff7f00;
-  background-image:
-    linear-gradient(
-      135deg,
-      #ffcc00 25%,
-      transparent 25%,
-      transparent 75%,
-      #ffcc00 75%,
-      #ffcc00
-    ),
-    linear-gradient(
-      45deg,
-      #e60000 25%,
-      transparent 25%,
-      transparent 75%,
-      #e60000 75%,
-      #e60000
-    );
-  background-size: 50px 50px;
-  background-position:
-    0 0,
-    25px 25px;
-  // box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-}
-
-/* subtle sheen — certificate stays fully readable */
-.card-glass {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-  background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0) 22%,
-    rgba(255, 255, 255, 0) 78%,
-    rgba(255, 255, 255, 0.1) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-.card-mat {
   width: 100%;
   height: 100%;
-  background: #ffffff;
-  padding: 10px;
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.06);
-}
-
-.card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain !important;
-  display: block;
-}
-/* ===== Fancybox link wrapping the certificate frame ===== */
-/* ===== Premium Recognition Folio ===== */
-
-.card-link {
-  display: flex;
-  width: 100%;
-  flex: 1;
+  min-width: 0;
   min-height: 0;
-  text-decoration: none;
-  color: inherit;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
-.card-frame {
+.split-barrel-stage .cerificate-card .card-frame {
   position: relative;
-  isolation: isolate;
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   min-height: 0;
   gap: 10px;
   padding: 12px;
-  width: 100%;
-
-  background: linear-gradient(145deg, #ffffff 0%, #fffaf4 100%);
-
+  overflow: hidden;
+  box-sizing: border-box;
+  isolation: isolate;
+  background: linear-gradient(145deg, #ffffff 0%, #fff9f1 100%);
   border: 1px solid rgba(225, 140, 29, 0.5);
-  border-radius: 10px;
-
+  border-radius: 9px;
   box-shadow:
-    0 14px 32px rgba(36, 29, 20, 0.13),
+    0 14px 32px rgba(36, 29, 20, 0.12),
     0 3px 8px rgba(225, 140, 29, 0.08);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 
   &::before {
     content: "";
     position: absolute;
-    inset: 5px;
+    inset: 4px;
     border: 1px solid rgba(225, 140, 29, 0.18);
-    border-radius: 7px;
+    border-radius: 6px;
     pointer-events: none;
-  }
-}
-
-/* Header */
-
-.card-frame__header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 2px 10px;
-  border-bottom: 1px solid rgba(225, 140, 29, 0.25);
-}
-
-.card-frame__seal {
-  width: 29px;
-  height: 29px;
-  flex: 0 0 29px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff0df;
-  border: 1px solid rgba(225, 140, 29, 0.5);
-  color: #e18c1d;
-  font-size: 16px;
-}
-
-.card-frame__heading {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-
-  span {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #c66b18;
-  }
-
-  small {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    color: #a18b79;
-  }
-}
-
-.card-frame__serial {
-  font-size: 12px;
-  font-weight: 700;
-  color: #e18c1d;
-  border: 1px solid rgba(225, 140, 29, 0.3);
-  padding: 4px 6px;
-  border-radius: 4px;
-}
-
-/* Certificate mount */
-
-.card-mat {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  padding: 9px;
-  overflow: hidden;
-
-  background: #ffffff;
-  border: 1px solid #ead8c6;
-  border-radius: 4px;
-
-  box-shadow:
-    inset 0 0 12px rgba(0, 0, 0, 0.035),
-    0 2px 5px rgba(0, 0, 0, 0.04);
-}
-
-.card-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain !important;
-  object-position: center;
-  background: #ffffff;
-}
-
-/* Bottom detail */
-
-.card-frame__footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 2px 0;
-
-  span {
-    height: 1px;
-    flex: 1;
-    background: rgba(225, 140, 29, 0.35);
-  }
-
-  small {
-    color: #ea580c;
-    font-size: 18px;
-    font-weight: 600;
-    // letter-spacing: 1px;
-    white-space: nowrap;
-  }
-}
-
-/* Subtle glass finish */
-
-.card-glass {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 10px;
-  background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.15),
-    transparent 35%,
-    transparent 75%,
-    rgba(255, 255, 255, 0.08)
-  );
-  pointer-events: none;
-}
-
-/* Integrated title plaque */
-
-.card-plaque {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 92%;
-  min-height: 46px;
-  margin: 11px auto 0;
-  padding: 7px 9px;
-
-  background: linear-gradient(120deg, #ffffff, #fff6eb);
-
-  border: 1px solid rgba(225, 140, 29, 0.4);
-  border-left: 4px solid #e18c1d;
-  border-radius: 6px;
-
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.09);
-
-  text-align: left;
-}
-
-.card-plaque__number {
-  flex: 0 0 25px;
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-
-  border-radius: 4px;
-  background: #e18c1d;
-  color: #ffffff;
-
-  font-family: "Barlow", sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.plaque-text {
-  flex: 1;
-  min-width: 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-
-  font-family: "Barlow", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.4px;
-  color: #b65b13;
-  text-transform: uppercase;
-}
-
-.card-plaque__arrow {
-  color: #e18c1d;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-@media (max-width: 767px) {
-  .card-frame {
-    padding: 8px;
-    gap: 7px;
-    border-radius: 7px;
-  }
-
-  .card-frame__seal {
-    width: 24px;
-    height: 24px;
-    flex-basis: 24px;
-    font-size: 13px;
-  }
-
-  .card-frame__heading span {
-    font-size: 8px;
-  }
-
-  .card-frame__heading small {
-    font-size: 7px;
-  }
-
-  .card-frame__serial {
-    font-size: 10px;
-  }
-
-  .card-mat {
-    padding: 5px;
-  }
-
-  .card-plaque {
-    min-height: 40px;
-    margin-top: 8px;
-    padding: 5px 7px;
-    gap: 6px;
-  }
-
-  .plaque-text {
-    font-size: 10px;
-  }
-}
-
-/* ===== Floor shadow ===== */
-.barrel-shadow {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 460px;
-  height: 40px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(15, 23, 42, 0.14) 0%,
-    transparent 70%
-  );
-  filter: blur(6px);
-  pointer-events: none;
-}
-/* ===== Center Christmas Tree ===== */
-.barrel-centerpiece {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: auto; /* Responsive size */
-  height: auto;
-  z-index: 5; /* Sits between back cards (z~10) and front cards (z~100) */
-  pointer-events: none; /* Allows dragging through the tree */
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
-
-  img {
-    width: 100%;
-    height: 60vh;
-    display: block;
-    /* Subtle breathing animation */
-    animation: tree-breathe 4s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes tree-breathe {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.1);
-  }
-}
-
-/* Adjust tree size for mobile */
-@media (max-width: 767px) {
-  .barrel-centerpiece {
-    width: min(180px, 55vw);
     z-index: 4;
   }
 }
 
-/* ===== Drag hint ===== */
-.drag-hint {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+.split-barrel-stage .cerificate-card.is-active .card-frame {
+  border-color: rgba(225, 140, 29, 0.85);
+  box-shadow:
+    0 20px 44px rgba(15, 23, 42, 0.14),
+    0 0 0 2px rgba(225, 140, 29, 0.13);
+}
+
+.split-barrel-stage .card-link {
   display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  color: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.split-barrel-stage .card-mat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e18c1d;
-  opacity: 0.75;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-
-  &.is-hidden {
-    opacity: 0;
-  }
-}
-
-/* ===== Info panel (no border) ===== */
-.barrel-info {
-  display: flex;
   justify-content: center;
-  min-height: 110px;
-  padding: 0 20px;
-}
-
-.info-card {
-  max-width: 480px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 14px;
-  padding: 18px 24px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-
-  .info-desc {
-    font-size: 14px;
-    color: #475569;
-    line-height: 1.6;
-    margin: 0 0 12px 0;
-  }
-
-  .info-view-btn {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    color: #e18c1d;
-    text-decoration: none;
-    border-bottom: 2px solid #e18c1d;
-    padding-bottom: 3px;
-    transition: all 0.2s ease;
-
-    &:hover {
-      color: #f7950d;
-      border-color: #f7950d;
-    }
-  }
-}
-
-/* ===== Controls (no border) ===== */
-.gallery-controls {
-  display: flex;
-  margin-top: 30px;
-  gap: 24px;
-  justify-content: center;
-}
-
-.control-btn {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 9px;
+  overflow: hidden;
+  box-sizing: border-box;
   background: #ffffff;
-  color: #e18c1d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 12px rgba(225, 140, 29, 0.15);
-
-  &:hover {
-    background: #e18c1d;
-    color: #ffffff;
-    transform: scale(1.1);
-    box-shadow: 0 8px 20px rgba(225, 140, 29, 0.3);
-  }
-  &:active {
-    transform: scale(0.95);
-  }
+  border: 1px solid #ead8c6;
+  border-radius: 3px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.035);
 }
 
-/* ===== CTA ===== */
-.awards-cta {
-  text-align: center;
-  margin-top: 30px;
-
-  .themeht-btn {
-    background: #f97316;
-    color: #ffffff;
-    border-radius: 50px;
-    padding: 14px 40px;
-    font-weight: 600;
-    font-size: 16px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(225, 140, 29, 0.25);
-
-    &:hover {
-      background: #f7950d;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(225, 140, 29, 0.4);
-      color: #ffffff;
-    }
-  }
-}
-
-/* ===== Loading / Empty ===== */
-.awards-status {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 80px 20px;
-  color: #64748b;
-  font-size: 15px;
-}
-
-.loading-spinner {
-  width: 34px;
-  height: 34px;
-  border: 3px solid rgba(225, 140, 29, 0.25);
-  border-top-color: #e18c1d;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 1199px) {
-  .barrel-stage {
-    height: 560px;
-    perspective: 1200px;
-  }
-  .card-frame {
-    padding: 12px;
-    background-size: 40px 40px;
-    background-position:
-      0 0,
-      20px 20px;
-  }
-}
-
-@media (max-width: 991px) {
-  .barrel-stage {
-    height: 500px;
-  }
-  .barrel-shadow {
-    width: 340px;
-  }
-}
-
-@media (max-width: 767px) {
-  .awards-barrel-section {
-    padding: 40px 0 50px;
-  }
-  .barrel-stage {
-    height: 440px;
-    perspective: 1000px;
-  }
-  .card-frame {
-    padding: 10px;
-  }
-  .card-mat {
-    padding: 6px;
-  }
-  .card-plaque {
-    padding: 8px 10px;
-    margin-top: 12px;
-  }
-  .plaque-text {
-    font-size: 11px;
-  }
-  .barrel-shadow {
-    width: 240px;
-    bottom: 10px;
-  }
-  .control-btn {
-    width: 44px;
-    height: 44px;
-  }
-  .gallery-controls {
-    gap: 16px;
-  }
-  .drag-hint {
-    bottom: 4px;
-    font-size: 11px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loading-spinner {
-    animation: none;
-  }
-}
-
-/* =========================================================
-   RESPONSIVE 3D AWARDS BARREL
-   The 3D rotation, drag, auto-rotation, controls and Fancybox
-   remain active at every screen size.
-========================================================= */
-
-.awards-barrel-section {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-x: visible !important;
-  overflow-y: visible;
-}
-
-/* Full-width stage, centred relative to its parent. */
-.barrel-stage {
-  position: relative;
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
-  box-sizing: border-box;
-  overflow: visible;
-  transform-style: preserve-3d;
-  perspective-origin: 50% 45%;
-}
-
-.barrel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  touch-action: pan-y;
-}
-
-.card-slot,
-.cerificate-card {
-  transform-style: preserve-3d;
-  box-sizing: border-box;
-}
-
-.card-slot {
-  min-width: 0;
-}
-
-.cerificate-card {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-}
-
-.card-link {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  flex: 1 1 auto;
-  box-sizing: border-box;
-}
-
-.card-frame {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.card-mat {
-  position: relative;
-  display: flex;
-  flex: 1 1 auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.card-img {
+.split-barrel-stage .card-img {
   display: block;
   flex: 1 1 auto;
   width: 100%;
@@ -812,284 +1313,644 @@
   max-height: 100%;
   object-fit: contain !important;
   object-position: center;
+  background: #ffffff;
+  pointer-events: none;
 }
 
-.card-image-fallback {
+.split-barrel-stage .card-image-fallback {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   width: 100%;
   min-height: 0;
   color: #a78b72;
   background: #fffaf4;
-  font-size: 12px;
+  font-size: 11px;
   text-align: center;
 }
 
-.card-image-fallback .fallback-document {
+.split-barrel-stage .fallback-document {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 52px;
+  width: 36px;
+  height: 44px;
   border: 1px solid rgba(225, 140, 29, 0.45);
   border-radius: 5px;
+  color: var(--split-orange);
+  font-size: 23px;
+}
+
+.split-barrel-stage .card-frame__footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 0;
+
+  small {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #df741d;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.split-barrel-stage .card-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 9px;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.16),
+    transparent 35%,
+    transparent 75%,
+    rgba(255, 255, 255, 0.08)
+  );
+  pointer-events: none;
+}
+
+.split-barrel-shadow {
+  position: absolute;
+  bottom: 19px;
+  left: 50%;
+  width: min(390px, 72%);
+  height: 34px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.13),
+    transparent 70%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.split-drag-hint {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  color: #c28a4c;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.15px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+
+  &.is-hidden {
+    opacity: 0;
+  }
+}
+
+/* Controls below the 3D stage. */
+.split-gallery-controls {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 0;
+}
+
+.split-control-btn {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: 1px solid rgba(225, 140, 29, 0.32);
+  border-radius: 50%;
+  color: var(--split-orange);
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+
+  svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    color: #ffffff;
+    background: var(--split-orange);
+    transform: scale(1.07);
+    box-shadow: 0 7px 17px rgba(225, 140, 29, 0.24);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.split-gallery-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 55px;
+  justify-content: center;
+  color: #8c8175;
+  font-size: 13px;
+  font-weight: 500;
+
+  strong {
+    color: var(--split-orange);
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+.split-awards-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 19px;
+
+  .themeht-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    border-radius: 50px;
+    background: #f97316;
+    color: #ffffff;
+    font-family: "Barlow", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background 220ms ease,
+      transform 220ms ease,
+      box-shadow 220ms ease;
+
+    &:hover {
+      color: #ffffff;
+      background: var(--split-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(225, 140, 29, 0.25);
+    }
+  }
+}
+
+/* =========================================================
+   RIGHT: INDEPENDENT CHRISTMAS PANEL
+   It is a sibling of the 3D barrel, not a child of it.
+========================================================= */
+
+.awards-split-festive {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 700px;
+  padding-bottom: 200px;
+  overflow: hidden;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.split-festive-glow {
+  position: absolute;
+  z-index: -1;
+  top: 5%;
+  left: 50%;
+  width: 90%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(236, 166, 78, 0.12);
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.split-festive-star {
+  position: absolute;
+  z-index: 4;
   color: #e18c1d;
-  font-size: 26px;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(225, 140, 29, 0.28);
+  animation: split-star-twinkle 3s ease-in-out infinite alternate;
 }
 
-/* Tablet */
-@media (max-width: 1199px) {
-  .barrel-stage {
-    perspective: 1400px;
-    perspective-origin: 50% 45%;
-    height: 560px;
-  }
+.festive-star-one {
+  top: 12%;
+  left: 12%;
+  font-size: 20px;
+}
 
-  .card-frame {
-    padding: 12px;
-    background-size: 40px 40px;
-    background-position:
-      0 0,
-      20px 20px;
+.festive-star-two {
+  top: 20%;
+  right: 11%;
+  font-size: 25px;
+  animation-delay: 0.7s;
+}
+
+.festive-star-three {
+  top: 45%;
+  left: 8%;
+  font-size: 14px;
+  animation-delay: 1.3s;
+}
+
+.festive-star-four {
+  top: 49%;
+  right: 9%;
+  font-size: 18px;
+  animation-delay: 1.8s;
+}
+
+@keyframes split-star-twinkle {
+  from {
+    opacity: 0.38;
+    transform: scale(0.86) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12) rotate(10deg);
   }
 }
 
-@media (max-width: 991px) and (min-width: 768px) {
-  .awards-barrel-section {
-    padding-top: 42px;
-  }
+.split-tree-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 620px;
+  flex: 0 0 620px;
+  pointer-events: none;
+}
 
-  .barrel-stage {
-    height: 500px;
-  }
+.split-christmas-tree {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: auto;
+  height: 800px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 15px 19px rgba(35, 30, 20, 0.13));
+  animation: split-tree-breathe 4.2s ease-in-out infinite alternate;
+}
 
-  .barrel-shadow {
-    width: min(340px, 70vw);
+@keyframes split-tree-breathe {
+  from {
+    transform: translateY(0) scale(1);
   }
-
-  .gallery-controls {
-    margin-top: 18px;
-    gap: 18px;
+  to {
+    transform: translateY(-5px) scale(1.025);
   }
 }
 
-/* Mobile: preserve the full 3D barrel and give it a stable display area. */
+.split-tree-shadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 3px;
+  left: 50%;
+  width: 74%;
+  height: 25px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(32, 27, 20, 0.16), transparent 70%);
+  filter: blur(9px);
+}
+
+.split-festive-copy {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 430px;
+  margin-top: 7px;
+  text-align: center;
+}
+
+.split-season-label {
+  display: block;
+  color: #c87520;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+}
+
+.split-festive-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+
+  i {
+    display: block;
+    width: 34px;
+    height: 1px;
+    background: rgba(225, 140, 29, 0.48);
+  }
+
+  span {
+    color: var(--split-orange);
+    font-size: 12px;
+  }
+}
+
+.split-festive-copy h2 {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #302820;
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 700;
+  line-height: 1.14;
+
+  span {
+    display: block;
+    color: var(--split-orange);
+  }
+}
+
+.split-festive-copy p {
+  max-width: 360px;
+  margin: 12px auto 0;
+  color: #807366;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.split-festive-signoff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #c47b2b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+
+  span {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   LOADING / EMPTY STATES
+========================================================= */
+
+.awards-split-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 320px;
+  color: #64748b;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+}
+
+.awards-split-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(225, 140, 29, 0.22);
+  border-top-color: var(--split-orange);
+  border-radius: 50%;
+  animation: split-spinner 0.8s linear infinite;
+}
+
+@keyframes split-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   TABLET: BARREL FIRST, FESTIVE PANEL BELOW
+========================================================= */
+
+@media (max-width: 1100px) {
+  .awards-split-section {
+    padding: 42px 0;
+  }
+
+  .awards-split-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    width: min(1050px, calc(100% - 44px));
+  }
+
+  .split-barrel-stage {
+    height: 600px;
+  }
+
+  .awards-split-festive {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    min-height: 300px;
+    padding: 18px 34px;
+  }
+
+  .split-tree-wrap {
+    height: 430px;
+    flex-basis: 430px;
+  }
+
+  .split-christmas-tree {
+    height: 300px;
+  }
+
+  .split-festive-copy {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .split-festive-copy h2 {
+    font-size: 27px;
+  }
+
+  .festive-star-one {
+    left: 7%;
+  }
+  .festive-star-two {
+    top: 9%;
+    right: 7%;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 767px) {
-  .awards-barrel-section {
+  .awards-split-section {
     padding: 30px 0 36px;
   }
 
-  .barrel-stage {
-    height: 500px;
-    perspective: 800px;
+  .awards-split-layout {
+    width: calc(100% - 24px);
+    gap: 22px;
+  }
+
+  .split-awards-heading > span {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+  }
+
+  .split-awards-heading h2 {
+    font-size: 24px;
+  }
+
+  .split-barrel-stage {
+    height: 510px;
+    perspective: 900px;
     perspective-origin: 50% 46%;
   }
 
-  .barrel {
-    inset: 0;
-  }
-
-  .card-frame {
-    padding: 8px !important;
+  .split-barrel-stage .cerificate-card .card-frame {
+    padding: 7px;
     gap: 6px;
-    border-radius: 8px;
+    border-radius: 7px;
   }
 
-  .card-mat {
+  .split-barrel-stage .card-mat {
     padding: 4px;
   }
 
-  .card-frame__footer {
-    flex: 0 0 auto;
-    min-width: 0;
-    max-width: 100%;
-    padding: 3px 0;
-
-    small {
-      display: block;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: clamp(12px, 3.4vw, 15px);
-      line-height: 1.2;
-    }
-  }
-
-  .barrel-shadow {
-    width: min(250px, 72vw);
-    height: 34px;
-    bottom: 10px;
-  }
-
-  .gallery-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 12px;
-    gap: 16px;
-  }
-
-  .control-btn {
-    width: 42px;
-    height: 42px;
-  }
-
-  .drag-hint {
-    bottom: 4px;
-    font-size: 10px;
-  }
-
-  .awards-cta {
-    margin-top: 20px;
-    position: relative;
-    z-index: 10;
-  }
-
-  .awards-cta .themeht-btn {
-    padding: 12px 30px;
-    font-size: 14px;
-  }
-}
-
-/* Extra-narrow phones: keep the same stage height and preserve card room. */
-@media (max-width: 359px) {
-  .awards-barrel-section {
-    padding-top: 26px;
-    padding-bottom: 32px;
-  }
-
-  .barrel-stage {
-    height: 420px;
-  }
-
-  .card-frame {
-    padding: 6px;
-    gap: 5px;
-  }
-
-  .card-mat {
-    padding: 3px;
-  }
-
-  .card-frame__footer small {
+  .split-barrel-stage .card-frame__footer small {
     font-size: 11px;
   }
 
-  .control-btn {
-    width: 38px;
-    height: 38px;
+  .split-barrel-shadow {
+    bottom: 10px;
+    width: min(260px, 75%);
+    height: 28px;
+  }
+
+  .split-drag-hint {
+    bottom: 2px;
+    font-size: 9px;
+  }
+
+  .split-gallery-controls {
+    gap: 16px;
+  }
+
+  .split-control-btn {
+    width: 41px;
+    height: 41px;
+  }
+
+  .split-awards-cta {
+    margin-top: 17px;
+  }
+
+  .awards-split-festive {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    padding: 20px 15px 26px;
+    border-radius: 17px;
+  }
+
+  .split-tree-wrap {
+    height: 275px;
+    flex: 0 0 275px;
+  }
+
+  .split-christmas-tree {
+    height: 265px;
+  }
+
+  .split-festive-copy {
+    margin-top: 8px;
+  }
+
+  .split-season-label {
+    font-size: 10px;
+  }
+
+  .split-festive-copy h2 {
+    max-width: 320px;
+    font-size: 24px;
+  }
+
+  .split-festive-copy p {
+    max-width: 310px;
+    font-size: 12px;
+  }
+
+  .split-festive-signoff {
+    font-size: 8px;
+    letter-spacing: 0.8px;
   }
 }
 
-/* Phone landscape: retain the same barrel with a shorter stage. */
-@media (max-width: 767px) and (orientation: landscape) {
-  .awards-barrel-section {
-    padding-top: 22px;
-    padding-bottom: 26px;
-  }
-
-  .barrel-stage {
-    height: 360px;
-  }
-}
-
-/* Respect system reduced-motion preferences. */
-@media (prefers-reduced-motion: reduce) {
-  .loading-spinner {
-    animation: none;
-  }
-}
-
-/* =========================================================
-   RESPONSIVE CARD + BARREL SPACING
-   The central opening and circular card gaps are controlled
-   by cardGap/circleSpace in AwardP.jsx.
-========================================================= */
-
-.barrel-stage {
-  perspective-origin: 50% 45%;
-}
-
-.card-slot {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.cerificate-card {
-  transform-origin: center center;
-}
-
-.card-frame {
-  box-sizing: border-box;
-}
-
-/* Phones: preserve a visible breathing space around each card. */
-@media (max-width: 767px) {
-  .barrel-stage {
-    perspective-origin: 50% 46%;
-  }
-
-  .card-frame {
-    padding: 8px;
-  }
-
-  .card-mat {
-    padding: 4px;
-  }
-}
-
-/* Narrow phones: slightly tighter frame padding, not a smaller circle gap. */
 @media (max-width: 359px) {
-  .card-frame {
-    padding: 6px;
+  .awards-split-layout {
+    width: calc(100% - 18px);
   }
 
-  .card-mat {
-    padding: 3px;
-  }
-}
-
-/* =========================================================
-   FINAL SPACING TUNING
-   Mobile spacing is set in AwardP.jsx via cardGap/circleSpace.
-   Desktop keeps its existing centre radius while side cards
-   are tucked inward slightly to reduce their visible gaps.
-========================================================= */
-
-@media (max-width: 767px) {
-  .barrel-stage {
-    perspective-origin: 50% 46%;
+  .split-barrel-stage {
+    height: 455px;
   }
 
-  .card-slot {
-    transform-style: preserve-3d;
+  .split-tree-wrap {
+    height: 235px;
+    flex-basis: 235px;
+  }
+
+  .split-christmas-tree {
+    height: 225px;
+  }
+
+  .split-festive-copy h2 {
+    font-size: 22px;
   }
 }
 
-@media (min-width: 1200px) {
-  .barrel-stage {
-    perspective-origin: 50% 45%;
+@media (max-width: 767px) and (orientation: landscape) {
+  .split-barrel-stage {
+    height: 390px;
   }
 }
 
-/* Desktop spread:
-   Side-card placement is intentionally controlled by the JSX 3D radius.
-   Do not add CSS transforms/margins to .card-slot; they would fight Framer Motion.
-*/
-@media (min-width: 1200px) {
-  .barrel-stage {
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    overflow: visible;
-  }
-
-  .barrel {
-    width: 100%;
-    transform-style: preserve-3d;
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .split-christmas-tree,
+  .split-festive-star,
+  .awards-split-spinner {
+    animation: none !important;
   }
 }

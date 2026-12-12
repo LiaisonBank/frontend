@@ -22,7 +22,7 @@ const CONFIG = {
 
   // ✨ Star configuration
   starCount: 20,
-  starColor: "#F97316",
+  starColor: "#DB0202",
   starMinSize: 3,
   starMaxSize: 10,
   starMinSpeed: 15,
@@ -206,7 +206,7 @@ const Snowfall = () => {
   return (
     <>
       {/* Corner Decorations */}
-      <div className="corner-decorations" aria-hidden="true">
+      {/* <div className="corner-decorations" aria-hidden="true">
         <Image
           src={cornerLeftImg}
           alt=""
@@ -223,7 +223,7 @@ const Snowfall = () => {
           className="corner-img corner-right"
           priority
         />
-      </div>
+      </div> */}
 
       {/* Snowfall & Stars Canvas */}
       <canvas ref={canvasRef} className="snowfall-canvas" />
