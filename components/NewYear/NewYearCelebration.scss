@@ -1,0 +1,411 @@
+
+/* ==============================================
+   LIAISON BANK - NEW YEAR HERO POSITIONING FIX
+============================================== */
+
+/* Hide decorations when celebration is inactive */
+
+.lb-ny-hero-decoration,
+.lb-ny-section-decoration,
+.lb-ny-section-message,
+.lb-ny-ceo-wish {
+  display: none;
+}
+
+html.lb-new-year-active {
+
+  /* ============================================
+     EXISTING HERO CONTAINER
+  ============================================ */
+
+  .hero-section.lb-ny-hero {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  /* Decoration must stay inside the hero */
+
+  .hero-section.lb-ny-hero > .lb-ny-hero-decoration {
+    display: block !important;
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden;
+    pointer-events: none !important;
+    z-index: 10;
+  }
+
+  /* ============================================
+     NEW YEAR TEXT POSITION
+  ============================================ */
+
+  .lb-ny-hero-decoration .lb-ny-hero-wish {
+    position: absolute !important;
+
+    top: 25% !important;
+    left: 6% !important;
+
+    right: auto !important;
+    bottom: auto !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: fit-content !important;
+    max-width: 420px !important;
+
+    padding: 15px !important;
+    margin: 0 !important;
+
+    gap: 8px;
+    text-align: center !important;
+
+    animation: lbNyWishEntrance 1.5s ease-out both;
+  }
+
+  /* HAPPY NEW YEAR */
+
+  .lb-ny-hero-wish .lb-ny-hero-label {
+    display: block !important;
+    width: 100% !important;
+
+    font-size: clamp(12px, 1.3vw, 22px) !important;
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+    letter-spacing: 5px !important;
+
+    color: #ffe5a0 !important;
+
+    white-space: nowrap !important;
+    text-align: center !important;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* GOLDEN 2027 */
+
+  .lb-ny-hero-wish .lb-ny-hero-year {
+    display: block !important;
+    width: 100% !important;
+
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(80px, 9vw, 155px) !important;
+    font-weight: 700 !important;
+
+    line-height: 1.05 !important;
+    letter-spacing: -4px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    white-space: nowrap !important;
+    text-align: center !important;
+
+    background: linear-gradient(
+      110deg,
+      #b67d21 0%,
+      #f3ce72 25%,
+      #fff4c5 45%,
+      #d9a438 65%,
+      #ffe7a0 85%,
+      #b67d21 100%
+    ) !important;
+
+    background-size: 250% auto !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+
+    filter: drop-shadow(
+      0 4px 8px rgba(0, 0, 0, 0.25)
+    );
+
+    animation: lbNyPremiumGold 6s linear 3;
+  }
+
+  /* GOLDEN DIVIDER */
+
+  .lb-ny-hero-wish .lb-ny-hero-line {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 12px;
+
+    width: 85% !important;
+    margin: 5px auto !important;
+  }
+
+  .lb-ny-hero-line > span {
+    display: block !important;
+    flex: 1;
+    height: 1px !important;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #f6d47d,
+      transparent
+    );
+  }
+
+  .lb-ny-hero-line > b {
+    color: #ffe5a0;
+    font-size: 18px;
+  }
+
+  /* NEW YEAR MESSAGE */
+
+  .lb-ny-hero-wish .lb-ny-hero-message {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    font-size: clamp(12px, 1.1vw, 18px) !important;
+    font-weight: 500 !important;
+
+    line-height: 1.6 !important;
+    letter-spacing: 0.5px !important;
+
+    color: #ffffff !important;
+    text-align: center !important;
+
+    white-space: normal !important;
+    word-break: normal !important;
+
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ============================================
+     HERO GOLDEN GLOW
+  ============================================ */
+
+  .lb-ny-hero-glow {
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none;
+
+    background: radial-gradient(
+      ellipse at 15% 35%,
+      rgba(255, 214, 130, 0.12),
+      transparent 45%
+    );
+  }
+
+  /* ============================================
+     FIREWORKS
+  ============================================ */
+
+  .lb-ny-firework {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    pointer-events: none;
+  }
+
+  .lb-ny-firework-left {
+    top: 22% !important;
+    left: 4% !important;
+  }
+
+  .lb-ny-firework-right {
+    top: 18% !important;
+    right: 12% !important;
+  }
+
+  .lb-ny-firework-small {
+    top: 40% !important;
+    right: 5% !important;
+  }
+
+  .lb-ny-firework-ray {
+    position: absolute !important;
+
+    display: block !important;
+
+    width: 3px !important;
+    height: 16px !important;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+      #fff6cf,
+      #e9b94e,
+      transparent
+    );
+
+    box-shadow: 0 0 8px rgba(255, 212, 100, 0.8);
+
+    animation: lbNyPremiumFirework
+      4s
+      var(--firework-delay, 0s)
+      ease-out
+      3
+      both;
+  }
+
+  /* ============================================
+     OTHER WEBSITE SECTIONS
+  ============================================ */
+
+  .lb-ny-section {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .lb-ny-section-decoration {
+    display: block !important;
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none !important;
+    z-index: 4;
+  }
+
+  .lb-ny-section-message,
+  .lb-ny-ceo-wish {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+/* ==============================================
+   ANIMATIONS
+============================================== */
+
+@keyframes lbNyWishEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lbNyPremiumGold {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 250% center;
+  }
+}
+
+@keyframes lbNyPremiumFirework {
+  0%, 15% {
+    opacity: 0;
+
+    transform:
+      rotate(var(--ray-angle))
+      translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.8;
+
+    transform:
+      rotate(var(--ray-angle))
+      translateY(var(--ray-distance));
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      rotate(var(--ray-angle))
+      translateY(
+        calc(var(--ray-distance) + 35px)
+      );
+  }
+}
+
+/* ==============================================
+   MOBILE RESPONSIVE
+============================================== */
+
+@media (max-width: 768px) {
+  html.lb-new-year-active {
+
+    .lb-ny-hero-decoration .lb-ny-hero-wish {
+      top: 28% !important;
+      left: 5% !important;
+
+      max-width: 200px !important;
+      padding: 5px !important;
+      gap: 4px;
+    }
+
+    .lb-ny-hero-wish .lb-ny-hero-year {
+      font-size: 65px !important;
+      letter-spacing: -2px !important;
+    }
+
+    .lb-ny-hero-wish .lb-ny-hero-label {
+      font-size: 10px !important;
+      letter-spacing: 2px !important;
+    }
+
+    .lb-ny-hero-wish .lb-ny-hero-message {
+      font-size: 11px !important;
+    }
+
+    .lb-ny-firework {
+      scale: 0.5;
+    }
+
+    .lb-ny-firework-small {
+      display: none !important;
+    }
+  }
+}
+
+/* ==============================================
+   REDUCED MOTION
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html.lb-new-year-active {
+    .lb-ny-hero-wish,
+    .lb-ny-hero-year,
+    .lb-ny-firework-ray,
+    .lb-ny-section-star,
+    .lb-ny-section-message span,
+    .lb-ny-ceo-wish span,
+    .lb-ny-section::after {
+      animation: none !important;
+    }
+
+    .lb-ny-firework,
+    .lb-ny-particles {
+      display: none !important;
+    }
+  }
+}

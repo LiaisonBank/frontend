@@ -1,0 +1,844 @@
+/* ============================================
+   NEW YEAR OVERLAY 2027
+============================================ */
+
+.newYearOverlay {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 5;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  pointer-events: none;
+
+  container-type: inline-size;
+
+  // IMPORTANT:
+  // No background image
+  // No background video
+  // No additional section height
+  // Existing hero video remains visible
+
+  background: transparent;
+}
+
+/* ============================================
+   GOLDEN LIGHTING
+============================================ */
+
+.goldenLighting {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  background: linear-gradient(
+    110deg,
+    rgba(255, 248, 225, 0.04) 0%,
+    transparent 60%
+  );
+}
+
+.sunriseGlow {
+  position: absolute;
+
+  top: -15%;
+  right: -8%;
+
+  width: 45%;
+  height: 65%;
+
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 250, 190, 0.45) 0%,
+    rgba(255, 211, 70, 0.18) 35%,
+    transparent 70%
+  );
+
+  animation: sunrisePulse 5s ease-in-out infinite;
+}
+
+/* ============================================
+   CANVAS FIREWORKS
+============================================ */
+
+.fireworksCanvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+/* ============================================
+   TOP BRAND SLOGAN
+============================================ */
+
+.brandSlogan {
+  position: absolute;
+
+  top: 2.5%;
+  left: 17%;
+
+  width: 66%;
+
+  z-index: 4;
+
+  text-align: center;
+
+  animation: headingReveal 1.3s ease-out both;
+
+  h1 {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(14px, 2.8cqw, 58px);
+
+    font-weight: 900;
+    line-height: 1.2;
+
+    letter-spacing: 0.025em;
+
+    white-space: nowrap;
+
+    color: #ffffff;
+
+    text-shadow:
+      0 2px 3px rgba(0, 0, 0, 0.65),
+      0 4px 12px rgba(0, 0, 0, 0.5),
+      0 0 25px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.brandUnderline {
+  display: block;
+
+  width: 100%;
+  height: clamp(15px, 3cqw, 45px);
+
+  margin-top: -0.5%;
+
+  overflow: visible;
+
+  transform-origin: center;
+
+  animation: underlineReveal 1.6s ease-out both;
+}
+
+/* ============================================
+   MAIN GREETING POSITION
+============================================ */
+
+.greeting {
+  position: absolute;
+
+  top: 12%;
+  left: 15%;
+
+  width: 33%;
+
+  z-index: 5;
+
+  text-align: center;
+
+  user-select: none;
+}
+
+/* ============================================
+   HAPPY TEXT
+============================================ */
+
+.happy {
+  position: relative;
+
+  margin-left: -25%;
+  margin-bottom: -4%;
+
+  font-family:
+    "Brush Script MT",
+    "Segoe Script",
+    cursive;
+
+  font-size: clamp(30px, 4.7cqw, 100px);
+
+  font-weight: 600;
+  font-style: italic;
+
+  line-height: 1;
+
+  color: #74300b;
+
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+
+  transform: rotate(-6deg);
+
+  animation: happyReveal 1.2s ease-out 0.2s both;
+}
+
+/* ============================================
+   NEW YEAR TEXT
+============================================ */
+
+.newYear {
+  position: relative;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(30px, 5.3cqw, 110px);
+
+  font-weight: 900;
+  font-style: italic;
+
+  line-height: 1.05;
+
+  white-space: nowrap;
+
+  color: #e96e00;
+
+  background: linear-gradient(
+    180deg,
+    #ffb52e 0%,
+    #ff8800 35%,
+    #e45a00 70%,
+    #a83800 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(
+    0 2px 1px rgba(255, 255, 255, 0.5)
+  );
+
+  animation: textReveal 1.2s ease-out 0.5s both;
+}
+
+/* ============================================
+   METALLIC GOLD 2027
+============================================ */
+
+.yearWrapper {
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+
+  margin-top: -1%;
+
+  animation: yearReveal 1.5s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.8s both;
+}
+
+.year,
+.yearShadow {
+  display: block;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(65px, 10.7cqw, 230px);
+
+  font-weight: 900;
+
+  letter-spacing: -0.075em;
+
+  line-height: 0.98;
+
+  transform: skewX(-7deg);
+}
+
+.yearShadow {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  color: #9f4600;
+
+  text-shadow:
+    1px 1px 0 #c17800,
+    2px 2px 0 #b36a00,
+    3px 3px 0 #a35b00,
+    4px 4px 0 #934900,
+    5px 5px 0 #823c00,
+    6px 6px 0 #703000,
+    8px 10px 12px rgba(140, 65, 0, 0.35);
+}
+
+.year {
+  position: relative;
+
+  z-index: 1;
+
+  background: linear-gradient(
+    115deg,
+    #8e3500 0%,
+    #c85e00 10%,
+    #ffad00 20%,
+    #fff4ad 30%,
+    #ffda62 40%,
+    #bd5700 50%,
+    #ffad00 60%,
+    #fff6b7 70%,
+    #d97b00 80%,
+    #a74800 90%,
+    #ffca36 100%
+  );
+
+  background-size: 250% 100%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  -webkit-text-stroke: 0.6px #ffc451;
+
+  animation: goldShimmer 5s linear infinite;
+}
+
+/* ============================================
+   GOLDEN LIGHT UNDER 2027
+============================================ */
+
+.yearGlow {
+  position: absolute;
+
+  left: -5%;
+  bottom: -5%;
+
+  width: 110%;
+  height: 25%;
+
+  z-index: 2;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 255, 220, 0.95) 0%,
+    rgba(255, 200, 0, 0.5) 30%,
+    transparent 70%
+  );
+
+  filter: blur(5px);
+
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* ============================================
+   GOLDEN CURVED SWOOSH
+============================================ */
+
+.goldenSwoosh {
+  position: absolute;
+
+  left: -6%;
+  bottom: -8%;
+
+  width: 115%;
+  height: 65%;
+
+  z-index: 3;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(0 0 3px #ffffff)
+    drop-shadow(0 0 7px #ffbd00);
+
+  path {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+
+    animation: swooshDraw 2s ease-out 1s forwards;
+  }
+}
+
+/* ============================================
+   GOLDEN STARS
+============================================ */
+
+.star {
+  position: absolute;
+
+  z-index: 4;
+
+  font-size: clamp(18px, 3cqw, 55px);
+
+  color: #fffbe5;
+
+  text-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #ffd700,
+    0 0 20px #ffb300;
+
+  animation: starTwinkle 2.4s ease-in-out infinite;
+}
+
+.starOne {
+  top: 10%;
+  left: 34%;
+}
+
+.starTwo {
+  right: 8%;
+  bottom: -3%;
+
+  animation-delay: 1.2s;
+}
+
+/* ============================================
+   CORPORATE WISHES
+============================================ */
+
+.wishes {
+  position: relative;
+
+  margin-top: 8%;
+
+  transform: rotate(-3deg);
+
+  animation: wishesReveal 1.2s ease-out 1.5s both;
+
+  p {
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: clamp(10px, 1.15cqw, 25px);
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: #18212b;
+
+    text-shadow:
+      0 1px 2px rgba(255, 255, 255, 0.9),
+      0 0 6px rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ============================================
+   DECORATIVE LINE
+============================================ */
+
+.decoration {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: 80%;
+
+  margin: 3% auto 0;
+
+  color: #ee9600;
+
+  animation: textReveal 1.2s ease-out 1.8s both;
+
+  span {
+    flex: 1;
+
+    height: 2px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #ef9800
+    );
+
+    &:last-child {
+      transform: rotate(180deg);
+    }
+  }
+
+  i {
+    font-size: clamp(8px, 0.8cqw, 16px);
+    font-style: normal;
+
+    &:nth-child(3) {
+      font-size: clamp(12px, 1.4cqw, 26px);
+    }
+  }
+}
+
+/* ============================================
+   FLOATING CONFETTI
+============================================ */
+
+.confettiContainer {
+  position: absolute;
+  inset: 0;
+
+  z-index: 6;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+
+  top: -5%;
+  left: var(--left);
+
+  width: var(--size);
+  height: calc(var(--size) * 1.7);
+
+  background: var(--color);
+
+  border-radius: 1px 4px 1px 4px;
+
+  box-shadow: 0 0 3px rgba(255, 180, 0, 0.3);
+
+  animation: confettiFall var(--duration) linear infinite;
+
+  animation-delay: var(--delay);
+}
+
+/* ============================================
+   ANIMATION KEYFRAMES
+============================================ */
+
+@keyframes headingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes underlineReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes happyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-6deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-6deg);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes yearReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(25px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes goldShimmer {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 250% 50%;
+  }
+}
+
+@keyframes swooshDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sunrisePulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(90deg);
+  }
+}
+
+@keyframes wishesReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    top: -5%;
+
+    opacity: 0;
+
+    transform:
+      translateX(0)
+      rotate(0deg);
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  50% {
+    transform:
+      translateX(var(--drift))
+      rotate(180deg)
+      rotateY(180deg);
+  }
+
+  90% {
+    opacity: 0.8;
+  }
+
+  100% {
+    top: 105%;
+
+    opacity: 0;
+
+    transform:
+      translateX(0)
+      rotate(720deg)
+      rotateY(360deg);
+  }
+}
+
+/* ============================================
+   LARGE DESKTOP
+============================================ */
+
+@media (min-width: 1600px) {
+  .greeting {
+    top: 12%;
+    left: 15%;
+    width: 33%;
+  }
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@media (max-width: 1023px) {
+  .brandSlogan {
+    top: 4%;
+    left: 5%;
+    width: 90%;
+
+    h1 {
+      font-size: 3.5cqw;
+    }
+  }
+
+  .greeting {
+    top: 17%;
+    left: 8%;
+
+    width: 44%;
+  }
+
+  .happy {
+    font-size: 6cqw;
+  }
+
+  .newYear {
+    font-size: 7cqw;
+  }
+
+  .year,
+  .yearShadow {
+    font-size: 14cqw;
+  }
+
+  .wishes p {
+    font-size: 1.7cqw;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 767px) {
+  .brandSlogan {
+    top: 4%;
+    left: 2%;
+
+    width: 96%;
+
+    h1 {
+      font-size: 3.8cqw;
+      letter-spacing: 0;
+    }
+  }
+
+  .brandUnderline {
+    height: 18px;
+  }
+
+  .greeting {
+    top: 14%;
+    left: 4%;
+
+    width: 92%;
+  }
+
+  .happy {
+    margin-left: -15%;
+    margin-bottom: -2%;
+
+    font-size: 10cqw;
+  }
+
+  .newYear {
+    font-size: 12cqw;
+  }
+
+  .yearWrapper {
+    width: 78%;
+
+    margin: 0 auto;
+  }
+
+  .year,
+  .yearShadow {
+    font-size: 23cqw;
+  }
+
+  .yearShadow {
+    text-shadow:
+      1px 1px 0 #b36a00,
+      2px 2px 0 #a35b00,
+      3px 3px 0 #934900,
+      4px 5px 7px rgba(140, 65, 0, 0.35);
+  }
+
+  .wishes {
+    margin-top: 6%;
+
+    p {
+      font-size: 3.1cqw;
+    }
+  }
+
+  .decoration {
+    width: 60%;
+  }
+
+  .sunriseGlow {
+    width: 65%;
+    height: 45%;
+  }
+
+  .confetti:nth-child(n + 16) {
+    display: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .newYearOverlay {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+    }
+  }
+
+  .fireworksCanvas,
+  .confettiContainer,
+  .star {
+    display: none;
+  }
+
+  .goldenSwoosh path {
+    stroke-dashoffset: 0;
+  }
+}

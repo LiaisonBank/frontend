@@ -1,0 +1,186 @@
+
+/* ============================================
+   NEW YEAR 2027
+   COMPONENT BACKGROUND OVERLAP FIX
+============================================ */
+
+html.lb-new-year-active {
+
+  /* ==========================================
+     COMMON SECTION BACKGROUND
+  ========================================== */
+
+  body.home .lb-ny-section {
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff !important;
+
+    background-image:
+      url("/images/new-year-watercolor-wash.svg") !important;
+
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+  }
+
+  /* Remove overlay covering watercolor */
+
+  body.home .lb-ny-section::after {
+    display: none !important;
+  }
+
+  /* ==========================================
+     SECTION INNER CONTAINERS
+  ========================================== */
+
+  body.home .lb-ny-section-inner,
+  body.home .lb-ny-section-inner.bg-white,
+  body.home .lb-ny-section > .container-fluid,
+  body.home .lb-ny-section > .service-list,
+  body.home .lb-ny-section > .ceo-full-container {
+    position: relative;
+    z-index: 2;
+
+    background: transparent !important;
+  }
+
+  body.home .lb-ny-section .section-title {
+    background: transparent !important;
+  }
+
+  /* ==========================================
+     COMPONENT ROOT CONTAINERS
+  ========================================== */
+
+  body.home .lb-ny-component {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+
+    background: transparent !important;
+
+    > section,
+    > div,
+    > article,
+    > main {
+      background: transparent !important;
+    }
+  }
+
+  /* ==========================================
+     SERVICES COMPONENT
+  ========================================== */
+
+  body.home .lb-ny-services-component {
+
+    > section,
+    > div {
+      background: transparent !important;
+    }
+
+    :is(
+      [class*="ServicesSlider_section"],
+      [class*="ServicesSlider_festive"]
+    ) {
+      background: transparent !important;
+    }
+
+    [class*="ServicesSlider_glowWrap"] {
+      display: none !important;
+    }
+
+    /* Remove duplicate watercolor artwork.
+       Parent section already has the artwork. */
+
+    [class*="ServicesSlider_festiveDecorations"] {
+      display: none !important;
+    }
+  }
+
+  /* ==========================================
+     AWARDS COMPONENT
+  ========================================== */
+
+  body.home .lb-ny-awards-component {
+
+    > section,
+    > div {
+      background: transparent !important;
+    }
+  }
+
+  /* ==========================================
+     CLIENT SCROLLER
+  ========================================== */
+
+  body.home .lb-ny-clients-component {
+
+    > section,
+    > div {
+      background: transparent !important;
+    }
+  }
+
+  /* ==========================================
+     TESTIMONIAL COMPONENT
+  ========================================== */
+
+  body.home .lb-ny-feedback-component {
+
+    > section,
+    > div {
+      background: transparent !important;
+    }
+  }
+
+  /* ==========================================
+     FAQ COMPONENT
+  ========================================== */
+
+  body.home .lb-ny-faqs-component {
+
+    > section,
+    > div {
+      background: transparent !important;
+    }
+  }
+
+  /* ==========================================
+     CEO SECTION
+  ========================================== */
+
+  body.home .lb-ny-ceo {
+
+    .ceo-full-container,
+    .ceo-full-grid,
+    .ceo-full-left,
+    .ceo-full-right {
+      background: transparent !important;
+    }
+
+    .ceo-full-content {
+      background: rgba(255, 255, 255, 0.85);
+    }
+  }
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
+@media (max-width: 767px) {
+
+  html.lb-new-year-active {
+
+    body.home .lb-ny-section {
+      background-size: cover !important;
+      background-position: center !important;
+    }
+
+    body.home .lb-ny-component {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}

@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
 import useBodyClass from "@/components/useBodyClass";
 import devaImg from "@/assets/images/ceoImg1.webp";
 import ClientScroller from "@/components/ClientScroller/ClientScroller";
@@ -11,8 +13,13 @@ import TestimonialSlider from "@/components/Testimonals/TestimonialSlider";
 import CertificateGallery from "@/components/awards/page";
 import FAQAccordion from "@/components/Faqs/FAQAccordion";
 import OurServices from "@/components/OurServices/page";
-import HeroSlogan from "@/components/HeroSlogan/HeroSlogan";
-// import HeroMarquee from "@/components/HeroMarquee/HeroMarquee";
+import HeroSlogan from "@/components/NewYear/heroNewYear";
+
+import "@/components/NewYear/NewYearHome.scss";
+
+// ============================================
+// CEO QUOTES
+// ============================================
 
 const quotes = [
   {
@@ -32,37 +39,46 @@ const quotes = [
   },
 ];
 
+// ============================================
+// HOME PAGE
+// ============================================
+
 const Home = () => {
-  // Use a ref to track if we're on the client
   const isClientRef = useRef(false);
 
-  // Initialize with first quote (0) for SSR, will update on client
   const [currentQuote, setCurrentQuote] = useState(0);
-  // Track if we should show the random quote
   const [showRandomQuote, setShowRandomQuote] = useState(false);
 
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useBodyClass("home");
+
   const fancyboxRef = useFancybox({
     Thumbs: false,
   });
 
-  // Handle client-side initialization without cascading renders
+  // ============================================
+  // RANDOM CEO QUOTE
+  // ============================================
+
   useEffect(() => {
-    // Only run once on client mount
     if (!isClientRef.current) {
       isClientRef.current = true;
-      // Set random quote after client-side hydration
-      const randomIndex = Math.floor(Math.random() * quotes.length);
+
+      const randomIndex = Math.floor(
+        Math.random() * quotes.length
+      );
+
       setCurrentQuote(randomIndex);
-      // Enable showing random quote
       setShowRandomQuote(true);
     }
-  }, []); // Empty dependency array - runs once after mount
+  }, []);
 
-  // Scroll detection - triggers only once when section first comes into view
+  // ============================================
+  // CEO SECTION SCROLL ANIMATION
+  // ============================================
+
   useEffect(() => {
     let hasTriggered = false;
 
@@ -76,10 +92,11 @@ const Home = () => {
       },
       {
         threshold: 0.1,
-      },
+      }
     );
 
     const currentSection = sectionRef.current;
+
     if (currentSection) {
       observer.observe(currentSection);
     }
@@ -93,20 +110,31 @@ const Home = () => {
 
   return (
     <>
+      {/* ========================================
+          HERO BANNER — UNCHANGED
+      ======================================== */}
+
       <div className="hero-section page-header">
         <div className="inner-header">
           <HeroSlogan />
         </div>
       </div>
 
-      {/* CEO Message Section */}
+      {/* ========================================
+          CEO MESSAGE SECTION
+      ======================================== */}
+
       <section
         ref={sectionRef}
-        className={`ceo-message-full ${isVisible ? "in-view" : ""}`}
+        className={`ceo-message-full lb-ny-section lb-ny-ceo ${
+          isVisible ? "in-view" : ""
+        }`}
       >
         <div className="ceo-full-container">
           <div className="ceo-full-grid">
-            {/* Left Column - Image */}
+
+            {/* CEO IMAGE */}
+
             <div className="ceo-full-left">
               <div className="ceo-full-image-wrapper">
                 <Image
@@ -120,55 +148,66 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Column - Quote */}
+            {/* CEO MESSAGE */}
+
             <div className="ceo-full-right">
               <div className="ceo-full-content">
-                {/* Name & Title */}
+
                 <div className="ceo-full-name-wrapper">
-                  <h2 className="ceo-full-name">Mahadev Biradar</h2>
-                  <p className="ceo-full-title">Founder &amp; CEO</p>
+                  <h2 className="ceo-full-name">
+                    Mahadev Biradar
+                  </h2>
+
+                  <p className="ceo-full-title">
+                    Founder &amp; CEO
+                  </p>
                 </div>
 
-                {/* Quote Container */}
                 <div className="ceo-full-quote-container">
                   {quotes.map((quote, index) => {
-                    // Use showRandomQuote flag to determine which quote to show
                     const isActive = showRandomQuote
                       ? index === currentQuote
                       : index === 0;
+
                     return (
                       <div
                         key={index}
-                        className={`ceo-full-quote-item ${isActive ? "active" : ""}`}
+                        className={`ceo-full-quote-item ${
+                          isActive ? "active" : ""
+                        }`}
                       >
                         <div className="ceo-full-quote-text">
-                          {/* Top-left decoration */}
+
                           <div className="quote-decoration-top">
-                            <span className="quote-symbol">“</span>
-                            <span className="quote-line quote-line-horizontal"></span>
-                            <span className="quote-line quote-line-vertical"></span>
+                            <span className="quote-symbol">
+                              “
+                            </span>
+
+                            <span className="quote-line quote-line-horizontal" />
+                            <span className="quote-line quote-line-vertical" />
                           </div>
 
-                          {/* Quote content */}
                           <p className="ceo-full-quote-paragraph">
                             {quote.text}
                           </p>
 
-                          {/* Bottom-right decoration */}
                           <div className="quote-decoration-bottom">
-                            <span className="quote-line quote-line-horizontal"></span>
-                            <span className="quote-line quote-line-vertical"></span>
-                            <span className="quote-symbol">”</span>
+                            <span className="quote-line quote-line-horizontal" />
+                            <span className="quote-line quote-line-vertical" />
+
+                            <span className="quote-symbol">
+                              ”
+                            </span>
                           </div>
                         </div>
 
-                        {/* View Profile Link */}
                         <div className="ceo-full-view-profile">
                           <Link
                             href="/ceo-profile"
                             className="ceo-full-profile-link"
                           >
                             <span>View Profile</span>
+
                             <svg
                               className="ceo-full-profile-icon"
                               fill="none"
@@ -194,63 +233,102 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="ourservices">
-        <div className="mx-auto py-5 service-list">
+      {/* ========================================
+          LIAISONING AND LICENSING
+      ======================================== */}
+
+      <section className="ourservices lb-ny-section lb-ny-services">
+        <div className="mx-auto py-5 service-list lb-ny-section-inner">
+
           <div className="section-title">
             <h3>Liaisoning and Licensing</h3>
+
             <h5>
-              We bring our services to multiple sectors and create customised
-              solutions for diverse set of business needs.
+              We bring our services to multiple sectors and
+              create customised solutions for diverse set
+              of business needs.
             </h5>
           </div>
-          <div className="mx-auto">
+
+          <div className="mx-auto lb-ny-component lb-ny-services-component">
             <OurServices />
           </div>
+
         </div>
       </section>
 
-      <section className="awardscertification px-0">
-        <div className="container-fluid mx-auto py-5 px-0">
+      {/* ========================================
+          AWARDS & CERTIFICATIONS
+      ======================================== */}
+
+      <section className="awardscertification px-0 lb-ny-section lb-ny-awards">
+        <div className="container-fluid mx-auto py-5 px-0 lb-ny-section-inner">
+
           <div className="section-title">
-            <h3>Awards & Certifications</h3>
+            <h3>Awards &amp; Certifications</h3>
           </div>
+
           <div
             ref={fancyboxRef}
-            className="d-flex align-items-center px-0 mx-0"
+            className="d-flex align-items-center px-0 mx-0 lb-ny-component lb-ny-awards-component"
           >
             <CertificateGallery />
           </div>
+
         </div>
       </section>
 
-      <section className="ourclients">
-        <div className="container-fluid mx-auto px-0 pt-5 pb-4 bg-white">
+      {/* ========================================
+          OUR CLIENTS
+      ======================================== */}
+
+      <section className="ourclients lb-ny-section lb-ny-clients">
+        <div className="container-fluid mx-auto px-0 pt-5 pb-4 bg-white lb-ny-section-inner">
+
           <div className="section-title pb-3">
             <h3>Our Clients</h3>
           </div>
-          <div>
+
+          <div className="lb-ny-component lb-ny-clients-component">
             <ClientScroller />
           </div>
+
         </div>
       </section>
 
-      <section className="clientfeedback pb-5">
-        <div className="container-fluid mx-auto px-0 bg-white">
+      {/* ========================================
+          CLIENT TESTIMONIALS
+      ======================================== */}
+
+      <section className="clientfeedback pb-5 lb-ny-section lb-ny-feedback">
+        <div className="container-fluid mx-auto px-0 bg-white lb-ny-section-inner">
+
           <div className="section-title pt-3">
             <h3>What Clients Say</h3>
           </div>
-          <TestimonialSlider />
+
+          <div className="lb-ny-component lb-ny-feedback-component">
+            <TestimonialSlider />
+          </div>
+
         </div>
       </section>
 
-      <section className="faqs">
-        <div className="container-fluid mx-auto py-4 bg-white">
+      {/* ========================================
+          FREQUENTLY ASKED QUESTIONS
+      ======================================== */}
+
+      <section className="faqs lb-ny-section lb-ny-faqs">
+        <div className="container-fluid mx-auto py-4 bg-white lb-ny-section-inner">
+
           <div className="section-title">
             <h3>Frequently ask Questions</h3>
           </div>
-          <div>
+
+          <div className="lb-ny-component lb-ny-faqs-component">
             <FAQAccordion />
           </div>
+
         </div>
       </section>
     </>

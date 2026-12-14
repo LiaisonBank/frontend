@@ -12,7 +12,7 @@ import "@flaticon/flaticon-uicons/css/all/all.css";
 import "@fontsource/josefin-sans";
 import "@/styles/globals.scss";
 import SuggestionBox from "@/components/SuggestionBox/SuggestionBox";
-
+import NewYearCelebration from "@/components/NewYear/NewYearCelebration";
 // ======================================================
 // FONT CONFIGURATION
 // ======================================================
@@ -315,7 +315,12 @@ export default function RootLayout({ children }) {
             SSR-CRITICAL TREE
         ============================================ */}
         <OrientationBlocker>
-          <AppProviders>{children}</AppProviders>
+
+          <AppProviders>
+                <NewYearCelebration />
+
+            {children}
+          </AppProviders>
         </OrientationBlocker>
 
         {/* ============================================

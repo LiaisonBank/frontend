@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import Image from "next/image";
+import FireworksCanvas from "../NewYear/FireworksCanvas";
 import Link from "next/link";
 import { getImageUrl } from "@/lib/utils/getImagehelper";
 import styles from "./ServicesSlider.module.scss";
@@ -16,6 +16,57 @@ const createSlug = (text) => {
 };
 
 const AUTOPLAY_MS = 2000;
+const NEW_YEAR_ENABLED = true;
+function FestiveDecorations() {
+  return (
+    <div className={styles.festiveDecorations} aria-hidden="true">
+      <span className={styles.watercolorLeft} />
+      <span className={styles.watercolorRight} />
+      <span className={styles.watercolorBottom} />
+      <span className={styles.sunrise} />
+      {Array.from({ length: 16 }, (_, i) => (
+        <span key={i} className={styles.sparkle} style={{
+          "--x": `${i % 2 ? 83 + (i * 3) % 16 : (i * 7) % 17}%`,
+          "--y": `${(i * 23.3) % 100}%`,
+          "--delay": `${-(i % 9) * .65}s`,
+          "--size": `${2 + i % 4}px`
+        }} />
+      ))}
+    </div>
+  );
+}
+
+function ServiceArtwork({ service }) {
+  const rawImage = typeof service.image === "string" ? service.image.trim() : "";
+  const src = rawImage ? getImageUrl(rawImage) : "";
+  const [failedSrc, setFailedSrc] = useState(null);
+
+  return (
+    <div className={styles.imageWrap}>
+      {src && failedSrc !== src ? (
+        <img
+          src={src}
+          alt={service.name || "Service logo"}
+          className={styles.serviceImage}
+          draggable={false}
+          onError={() => setFailedSrc(src)}
+        />
+      ) : (
+        <div className={styles.serviceIconWrap} aria-hidden="true">
+                        <div className={styles.iconOuterRing} />
+                        <div className={styles.iconInnerRing}>
+                          <svg viewBox="0 0 100 100" fill="none" className={styles.serviceIcon}>
+                            <path d="M10 32L50 10L90 32H10Z" fill="currentColor" />
+                            <path d="M15 37H85M15 79H85M10 86H90" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                            {[23,40,57,74].map(x => <rect key={x} x={x} y="42" width="7" height="32" rx="1.5" fill="currentColor" />)}
+                            <circle cx="50" cy="24" r="4" fill="white" />
+                          </svg>
+                        </div>
+                      </div>
+      )}
+    </div>
+  );
+}
 
 export default function ServicesSlider() {
   const [services, setServices] = useState([]);
@@ -121,19 +172,6 @@ export default function ServicesSlider() {
     setIsPaused(false);
   };
 
-  // Preload neighbor images
-  useEffect(() => {
-    if (total === 0) return;
-    const neighbors = [(activeIndex + 1) % total, (activeIndex - 1 + total) % total];
-    neighbors.forEach((i) => {
-      const img = services[i]?.image;
-      if (img && typeof window !== "undefined") {
-        const el = new window.Image();
-        el.src = getImageUrl(img);
-      }
-    });
-  }, [activeIndex, services, total]);
-
   const getCardStyle = useCallback(
     (index) => {
       if (total === 0) return {};
@@ -183,13 +221,20 @@ export default function ServicesSlider() {
 
   return (
     <section
-      className={styles.section}
+      className={`${styles.section} ${NEW_YEAR_ENABLED ? styles.festive : ""}`}
       aria-roledescription="carousel"
       aria-label="Our services"
     >
       <div className={styles.glowWrap}>
         <div className={styles.glow} />
       </div>
+
+      {NEW_YEAR_ENABLED && <>
+        <FestiveDecorations />
+        <div className={styles.fireworksLayer} aria-hidden="true">
+          <FireworksCanvas />
+        </div>
+      </>}
 
       <div className="sr-only" aria-live="polite">
         Slide {activeIndex + 1} of {total}: {services[activeIndex]?.name}
@@ -236,26 +281,7 @@ export default function ServicesSlider() {
                       isActive ? styles.cardActive : styles.cardInactive
                     }`}
                   >
-                    {/* IMAGE */}
-                    <div className={styles.imageWrap}>
-                      {service.image && (
-                        <Image
-                          src={getImageUrl(service.image)}
-                          alt={service.name}
-                          fill
-                          sizes="420px"
-                          className={styles.image}
-                          unoptimized
-                          loading={isActive ? "eager" : "lazy"}
-                        />
-                      )}
-                      <div className={styles.imageFade} />
-                      {isActive && (
-                        <div className={styles.shineWrap}>
-                          <div className={styles.shine} />
-                        </div>
-                      )}
-                    </div>
+                    <ServiceArtwork service={service} />
 
                     {/* TITLE */}
                     <div className={styles.titleWrap}>
