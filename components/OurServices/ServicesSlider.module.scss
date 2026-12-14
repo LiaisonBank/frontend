@@ -439,3 +439,201 @@
   color: rgba(180, 83, 9, 0.7);
   font-weight: 500;
 }
+
+// ==========================================
+// CHRISTMAS THEME INTEGRATION
+// Only active during Christmas
+// ==========================================
+
+:global(.lb-home-theme.lb-home-christmas) {
+
+  // ========================================
+  // REMOVE COMPONENT BACKGROUND
+  // ========================================
+
+  .section {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    &::before,
+    &::after {
+      background: none !important;
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+  }
+
+  // ========================================
+  // REMOVE COMPONENT GLOW
+  // Use the shared Christmas background
+  // ========================================
+
+  .glowWrap {
+    display: none !important;
+  }
+
+  .glow {
+    display: none !important;
+  }
+
+  // ========================================
+  // TRANSPARENT CAROUSEL CONTAINERS
+  // ========================================
+
+  .container,
+  .track,
+  .cardSlide,
+  .cardLink,
+  .controls,
+  .dotsGroup,
+  .dots {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  .container {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  // ========================================
+  // LOADING AND EMPTY STATES
+  // ========================================
+
+  .emptyState,
+  .loadingState {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  // ========================================
+  // ACTUAL CAROUSEL CARDS
+  // Keep cards readable and professional
+  // ========================================
+
+  .card {
+    background: #fffdf8 !important;
+
+    border-radius: 16px;
+
+    box-shadow:
+      0 8px 25px rgba(180, 110, 20, 0.08);
+  }
+
+  .cardActive {
+    background: #fffdf8 !important;
+
+    border: 2px solid #e87500 !important;
+
+    box-shadow:
+      0 12px 35px rgba(232, 117, 0, 0.14);
+  }
+
+  .cardInactive {
+    background: #fffaf2 !important;
+
+    border: 1px solid
+      rgba(220, 164, 66, 0.35) !important;
+  }
+
+  // ========================================
+  // CARD IMAGE AND CONTENT
+  // ========================================
+
+  .imageWrap,
+  .titleWrap,
+  .content,
+  .descriptionWrap {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  .imageFade {
+    background: none !important;
+  }
+
+  .imageWrap {
+    border-bottom: 1px solid
+      rgba(220, 164, 66, 0.12);
+  }
+
+  .title {
+    color: #d96800;
+  }
+
+  .description {
+    color: #475569;
+  }
+
+  // ========================================
+  // LEARN MORE BUTTON
+  // ========================================
+
+  .learnMore {
+    background: linear-gradient(
+      135deg,
+      #ff9d24,
+      #e87500
+    ) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+      0 4px 12px rgba(232, 117, 0, 0.22);
+
+    &:hover {
+      background: #d96800 !important;
+    }
+  }
+
+  // ========================================
+  // NAVIGATION ARROWS
+  // ========================================
+
+  .desktopArrow,
+  .mobileArrow {
+    background: rgba(255, 253, 248, 0.94)
+      !important;
+
+    border-color: rgba(220, 164, 66, 0.4);
+
+    color: #e87500;
+
+    &:hover {
+      background: #e87500 !important;
+      color: #ffffff !important;
+    }
+  }
+
+  // ========================================
+  // CAROUSEL PAGINATION
+  // ========================================
+
+  .dotInactive {
+    background: rgba(220, 164, 66, 0.35)
+      !important;
+  }
+
+  .dotActive {
+    background: rgba(220, 164, 66, 0.2)
+      !important;
+  }
+
+  .dotProgress {
+    background: linear-gradient(
+      90deg,
+      #e87500,
+      #ffb52e
+    ) !important;
+  }
+
+  .counter {
+    color: #b87519;
+  }
+}

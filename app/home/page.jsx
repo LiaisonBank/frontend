@@ -11,11 +11,15 @@ import TestimonialSlider from "@/components/Testimonals/TestimonialSlider";
 import CertificateGallery from "@/components/awards/page";
 import FAQAccordion from "@/components/Faqs/FAQAccordion";
 import OurServices from "@/components/OurServices/page";
-import HeroSlogan from "@/components/HeroSlogan/HeroSlogan";
+// import HeroSlogan from "@/components/HeroSlogan/HeroSlogan";
 import santaImg from "@/assets/images/santa-5.png";
 import SectionDivider from "@/components/SectionDivider/SectionDivider";
 import ClientS_2027 from "@/components/FireworkLaunchpad/Client_2027";
 // import HeroMarquee from "@/components/HeroMarquee/HeroMarquee";
+import ChristmasTheme from "@/components/Christmas/ChristmasTheme";
+import "@/components/Christmas/ChristmasHome.scss";
+import HeroSlogan from "@/components/HeroSlogan/HeroSlogan";
+import ChristmasBanner from "@/components/Christmas/ChristmasBanner";
 
 const quotes = [
   {
@@ -47,7 +51,7 @@ const Home = () => {
   // const stageRef = useRef(null);
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-  const ceoInnerRef = useRef(null);
+
 
   useBodyClass("home");
   const fancyboxRef = useFancybox({
@@ -173,10 +177,11 @@ const Home = () => {
   // }, []);
 
   return (
-    <>
+    <ChristmasTheme> 
       <div className="hero-section page-header">
         <div className="inner-header">
-          <HeroSlogan />
+          <ChristmasBanner fallback={<HeroSlogan />} />
+          {/* <HeroSlogan /> */}
         </div>
       </div>
 
@@ -278,76 +283,28 @@ const Home = () => {
         </section>
 
         {/* ================= LIAISONING & LICENSING (CARD + SANTA) ================= */}
-        <section className="ourservices">
-          <div className="mx-auto py-5 service-list">
-            <div className="licensing-card-wrapper">
-              {/* <div className="hanging-2027 left" aria-hidden="true">
-                <span className="h27-string"></span>
-                <div className="h27-row">
-                  <span className="h27-num left">2</span>
-                  <span className="h27-disc">
-                    <span>
-                      Happy
-                      <br />
-                      New
-                      <br />
-                      Year
-                    </span>
-                  </span>
-                  <span className="h27-num right">27</span>
-                </div>
-              </div>
+      <section className="ourservices">
+  <div className="mx-auto py-5 service-list">
+    <div className="licensing-card-wrapper">
+      <div className="licensing-card">
+        <div className="licensing-card-body">
 
-              <div className="hanging-2027 right" aria-hidden="true">
-                <span className="h27-string"></span>
-                <div className="h27-row">
-                  <span className="h27-num left">2</span>
-                  <span className="h27-disc">
-                    <span>
-                      Happy
-                      <br />
-                      New
-                      <br />
-                      Year
-                    </span>
-                  </span>
-                  <span className="h27-num right">27</span>
-                </div>
-              </div>
-              <div className="santa-wrap" aria-hidden="true">
-                <div className="santa-inner">
-                  <Image
-                    src={santaImg}
-                    width={620}
-                    height={620}
-                    alt=""
-                    className="santa-img"
-                  />
-                </div>
-              </div> */}
-
-              <div className="licensing-card">
-                <div className="licensing-card-body">
-                  <div className="section-title">
-                    <div>
-                      <h3>Liaisoning and Licensing</h3>
-                    </div>
-                    <h5>
-                      We bring our services to multiple sectors and create
-                      customised solutions for diverse set of business needs.
-                    </h5>
-                  </div>
-                  <div className="mx-auto">
-                    <OurServices />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="section-title">
+            {/* Heading */}
           </div>
-        </section>
+
+          <div className="mx-auto">
+            <OurServices />
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
       </div>
       {/* End CEO + Services scroll stage */}
-      <SectionDivider />
+      <div className="lb-xmas-divider-slot"><SectionDivider /></div>
 
       <section className="awardscertification px-0">
         <div className="container-fluid mx-auto py-5 px-0">
@@ -363,7 +320,7 @@ const Home = () => {
         </div>
       </section>
 
-      <SectionDivider />
+      <div className="lb-xmas-divider-slot"><SectionDivider /></div>
 
       <section className="ourclients">
         <div className="container-fluid mx-auto px-0 pt-5 pb-4 bg-white">
@@ -377,7 +334,7 @@ const Home = () => {
         </div>
       </section>
 
-      <SectionDivider />
+      <div className="lb-xmas-divider-slot"><SectionDivider /></div>
 
       <section className="clientfeedback pb-5">
         <div className="container-fluid mx-auto px-0 bg-white">
@@ -389,7 +346,7 @@ const Home = () => {
         </div>
       </section>
 
-      <SectionDivider />
+      <div className="lb-xmas-divider-slot"><SectionDivider /></div>
 
       <section className="faqs">
         <div className="container-fluid mx-auto py-4 bg-white">
@@ -401,7 +358,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-    </>
+    </ChristmasTheme>
   );
 };
 

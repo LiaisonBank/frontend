@@ -1,0 +1,1078 @@
+/* ==========================================
+   LIAISON BANK - CHRISTMAS BANNER
+========================================== */
+
+.lb-xmas {
+  --xmas-orange: #ed6500;
+  --xmas-gold: #e9a000;
+  --xmas-dark: #343434;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  font-family: "Barlow", Arial, sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* ==========================================
+     SLOGAN
+  ========================================== */
+
+  .lb-xmas-slogan {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 20px 30px 0;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    h2 {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+
+      color: var(--xmas-orange);
+
+      font-family: inherit;
+      font-size: clamp(20px, 2.5vw, 46px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.025em;
+
+      text-align: center;
+
+      animation: lb-xmas-enter 1s ease both;
+    }
+  }
+
+  .lb-xmas-slogan-line {
+    display: block;
+
+    width: 80%;
+    height: 23px;
+
+    margin: 6px auto 0;
+
+    color: var(--xmas-orange);
+
+    path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+
+      animation: lb-xmas-draw
+        1.5s ease 0.3s forwards;
+    }
+  }
+
+  /* ==========================================
+     MAIN GRID
+
+     LEFT: 40%
+     RIGHT: 60%
+  ========================================== */
+
+  .lb-xmas-layout {
+    position: relative;
+
+    display: grid;
+    grid-template-columns:
+      minmax(0, 40fr)
+      minmax(0, 60fr);
+
+    align-items: center;
+
+    width: 100%;
+    max-width: 2200px;
+
+    min-height: clamp(480px, 37vw, 750px);
+
+    margin: 0 auto;
+  }
+
+  /* ==========================================
+     LEFT CONTENT
+  ========================================== */
+
+  .lb-xmas-content {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 35px 12px 40px
+      clamp(45px, 5vw, 100px);
+
+    container-type: inline-size;
+
+    text-align: center;
+  }
+
+  .lb-xmas-content-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    text-align: center;
+  }
+
+  /* ==========================================
+     EYEBROW
+  ========================================== */
+
+  .lb-xmas-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    margin: 0 0 20px;
+
+    color: #a8792c;
+
+    font-size: clamp(10px, 2.5cqw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    line-height: 1.4;
+
+    text-align: center;
+
+    animation: lb-xmas-enter
+      0.9s ease 0.2s both;
+
+    span {
+      flex: 0 0 22px;
+      height: 1px;
+      background: #d8b16d;
+    }
+  }
+
+  /* ==========================================
+     CHRISTMAS HEADING
+  ========================================== */
+
+  .lb-xmas-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: inherit;
+    text-align: center;
+    line-height: 1;
+
+    overflow: visible;
+  }
+
+  .lb-xmas-merry {
+    display: block;
+
+    width: 100%;
+    margin: 0 0 14px;
+
+    padding-left: 0.28em;
+
+    color: #a63c00;
+
+    font-size: clamp(26px, 9cqw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.28em;
+
+    text-align: center;
+
+    animation: lb-xmas-enter
+      1s ease 0.4s both;
+  }
+
+  .lb-xmas-title-wrap {
+    position: relative;
+
+    display: inline-block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    line-height: 1;
+
+    animation: lb-xmas-enter
+      1.1s ease 0.6s both;
+  }
+
+  .lb-xmas-title {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: clamp(32px, 14.3cqw, 98px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+padding-right: 10px;
+    white-space: nowrap;
+
+    color: #e66a00;
+
+    background: linear-gradient(
+      115deg,
+      #c03900 0%,
+      #f17900 24%,
+      #ffb51b 44%,
+      #ffd46d 50%,
+      #ed8300 58%,
+      #c63b00 85%,
+      #e36b00 100%
+    );
+
+    background-size: 220% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: lb-xmas-shimmer
+      8s linear 2s infinite;
+  }
+
+  /* Hat attached to the first letter */
+
+  .lb-xmas-hat {
+    position: absolute;
+    z-index: 2;
+
+    display: block;
+
+    width: 35%;
+    height: auto;
+
+    left: -9%;
+    top: -77%;
+
+    overflow: visible;
+
+    transform: rotate(-15deg);
+    transform-origin: 65% 85%;
+
+    filter: drop-shadow(
+      0 3px 2px rgba(0, 0, 0, 0.08)
+    );
+
+    animation: lb-xmas-hat-enter
+      1s ease 0.8s both;
+  }
+
+  /* ==========================================
+     GOLDEN UNDERLINE
+  ========================================== */
+
+  .lb-xmas-title-line {
+    display: block;
+
+    width: 94%;
+    max-width: 570px;
+    height: auto;
+
+    margin: -1px auto 0;
+
+    color: var(--xmas-gold);
+
+    path:first-child {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+
+      animation: lb-xmas-draw
+        1.4s ease 0.9s forwards;
+    }
+  }
+
+  /* ==========================================
+     HOLLY
+  ========================================== */
+
+  .lb-xmas-holly-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 5px 0 12px;
+
+    animation: lb-xmas-enter
+      0.9s ease 1.1s both;
+  }
+
+  .lb-xmas-holly {
+    display: block;
+
+    width: clamp(55px, 16cqw, 95px);
+    height: auto;
+  }
+
+  /* ==========================================
+     MESSAGE - FORCE CENTER ALIGNMENT
+  ========================================== */
+
+  .lb-xmas-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    text-align: center !important;
+
+    animation: lb-xmas-enter
+      1s ease 1.25s both;
+
+    p {
+      display: block;
+
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 0;
+
+      color: #414141;
+
+      font-family: inherit;
+      font-size: clamp(19px, 5.2cqw, 32px);
+      font-weight: 500;
+      line-height: 1.35;
+
+      text-align: center !important;
+    }
+
+    strong {
+      display: block;
+
+      width: 100%;
+      margin: 0;
+      padding: 0;
+
+      color: #df5300;
+
+      font-family: inherit;
+      font-size: clamp(16px, 4.4cqw, 27px);
+      font-weight: 800;
+      line-height: 1.4;
+
+      text-align: center !important;
+    }
+  }
+
+  /* ==========================================
+     SMALL DECORATIVE DIVIDER
+  ========================================== */
+
+  .lb-xmas-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 65%;
+    margin: 20px auto 14px;
+
+    span {
+      flex: 1;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #dca54c
+      );
+
+      &:last-child {
+        transform: rotate(180deg);
+      }
+    }
+
+    i {
+      color: #e58a00;
+
+      font-size: 22px;
+      font-style: normal;
+      line-height: 1;
+
+      animation: lb-xmas-twinkle
+        3s ease-in-out infinite;
+    }
+  }
+
+  .lb-xmas-signature {
+    display: block;
+
+    width: 90%;
+    max-width: 440px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    color: #777777;
+
+    font-family: inherit;
+    font-size: clamp(12px, 2.8cqw, 16px);
+    font-weight: 400;
+    line-height: 1.6;
+
+    text-align: center !important;
+
+    animation: lb-xmas-enter
+      1s ease 1.5s both;
+  }
+
+  /* ==========================================
+     RIGHT SIDE ARTWORK
+  ========================================== */
+
+  .lb-xmas-artwork {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    align-self: stretch;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    pointer-events: none;
+
+    animation: lb-xmas-artwork-enter
+      1.4s ease both;
+  }
+
+  .lb-xmas-artwork-frame {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1648 / 928;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    /* Fade only the extreme left edge */
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000000 9%,
+      #000000 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000000 9%,
+      #000000 100%
+    );
+  }
+
+  .lb-xmas-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: 0;
+    border-radius: 0;
+
+    user-select: none;
+    image-rendering: auto;
+  }
+
+  /* ==========================================
+     CHRISTMAS STAR GLOW
+  ========================================== */
+
+  .lb-xmas-star-glow {
+    position: absolute;
+    z-index: 2;
+
+    left: 84%;
+    top: 21%;
+
+    width: 22%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle,
+      rgba(255, 248, 190, 0.55),
+      rgba(255, 193, 30, 0.12) 40%,
+      transparent 70%
+    );
+
+    mix-blend-mode: screen;
+
+    transform: translate(-50%, -50%);
+
+    animation: lb-xmas-star-pulse
+      4s ease-in-out infinite;
+  }
+
+  /* ==========================================
+     GOLDEN SPARKLES
+  ========================================== */
+
+  .lb-xmas-lights {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+
+    pointer-events: none;
+  }
+
+  .lb-xmas-light {
+    position: absolute;
+
+    width: var(--size);
+    height: var(--size);
+
+    background: #fffbdc;
+
+    clip-path: polygon(
+      50% 0%,
+      59% 40%,
+      100% 50%,
+      59% 60%,
+      50% 100%,
+      41% 60%,
+      0% 50%,
+      41% 40%
+    );
+
+    animation: lb-xmas-twinkle
+      var(--duration)
+      ease-in-out
+      var(--delay)
+      infinite;
+  }
+
+  /* ==========================================
+     SNOWFALL
+  ========================================== */
+
+  .lb-xmas-snow {
+    position: absolute;
+    z-index: 6;
+
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .lb-xmas-snowflake {
+    position: absolute;
+
+    left: var(--x);
+    top: -12px;
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow: 0 0 3px
+      rgba(155, 185, 215, 0.55);
+
+    opacity: var(--alpha);
+
+    animation: lb-xmas-snow-fall
+      var(--duration)
+      linear
+      var(--delay)
+      infinite;
+  }
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes lb-xmas-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lb-xmas-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lb-xmas-shimmer {
+  from {
+    background-position: 220% center;
+  }
+
+  to {
+    background-position: 0% center;
+  }
+}
+
+@keyframes lb-xmas-hat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-15px) rotate(-25deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-15deg);
+  }
+}
+
+@keyframes lb-xmas-artwork-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lb-xmas-star-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes lb-xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes lb-xmas-snow-fall {
+  from {
+    transform: translate3d(0, -12px, 0);
+  }
+
+  to {
+    transform: translate3d(
+      var(--drift),
+      110vh,
+      0
+    );
+  }
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1600px) {
+  .lb-xmas {
+    .lb-xmas-layout {
+      min-height: 680px;
+    }
+
+    .lb-xmas-content {
+      padding-left: 90px;
+      padding-right: 20px;
+    }
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .lb-xmas {
+    .lb-xmas-layout {
+      grid-template-columns:
+        minmax(0, 43fr)
+        minmax(0, 57fr);
+
+      min-height: 440px;
+    }
+
+    .lb-xmas-content {
+      padding: 25px 10px 25px 45px;
+    }
+
+    .lb-xmas-eyebrow {
+      letter-spacing: 0.1em;
+
+      span {
+        flex-basis: 12px;
+      }
+    }
+
+    .lb-xmas-signature {
+      width: 100%;
+    }
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .lb-xmas {
+    .lb-xmas-slogan {
+      padding: 18px 14px 0;
+
+      h2 {
+        font-size: clamp(17px, 4.4vw, 28px);
+        line-height: 1.3;
+      }
+    }
+
+    .lb-xmas-slogan-line {
+      width: 96%;
+      height: 17px;
+    }
+
+    .lb-xmas-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      min-height: 0;
+    }
+
+    .lb-xmas-content {
+      padding: 28px 24px 12px;
+    }
+
+    .lb-xmas-content-inner {
+      max-width: 480px;
+    }
+
+    .lb-xmas-eyebrow {
+      margin-bottom: 18px;
+
+      font-size: 10px;
+      letter-spacing: 0.13em;
+    }
+
+    .lb-xmas-merry {
+      font-size: clamp(26px, 8cqw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .lb-xmas-title {
+      font-size: clamp(32px, 14cqw, 70px);
+    }
+
+    .lb-xmas-hat {
+      width: 19%;
+      top: -44%;
+    }
+
+    .lb-xmas-title-line {
+      width: 90%;
+    }
+
+    .lb-xmas-holly-wrap {
+      margin: 2px 0 10px;
+    }
+
+    .lb-xmas-message {
+      p {
+        font-size: 20px;
+      }
+
+      strong {
+        font-size: 18px;
+      }
+    }
+
+    .lb-xmas-divider {
+      margin: 15px auto 10px;
+    }
+
+    .lb-xmas-signature {
+      font-size: 13px;
+    }
+
+    .lb-xmas-artwork {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .lb-xmas-artwork-frame {
+      width: 100%;
+
+      mask-image: linear-gradient(
+        180deg,
+        transparent,
+        #000000 7%
+      );
+
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent,
+        #000000 7%
+      );
+    }
+
+    .lb-xmas-snowflake:nth-child(n + 23) {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-xmas {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .lb-xmas-slogan-line path,
+    .lb-xmas-title-line path {
+      stroke-dashoffset: 0 !important;
+    }
+
+    .lb-xmas-snow,
+    .lb-xmas-lights {
+      display: none;
+    }
+  }
+}
+
+
+/* Wait for the homepage logo animation. */
+.lb-xmas.lb-xmas-animation-waiting {
+  visibility: hidden;
+  &,
+  *,
+  *::before,
+  *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+.lb-xmas.lb-xmas-animation-ready {
+  visibility: visible;
+  &,
+  *,
+  *::before,
+  *::after {
+    animation-play-state: running !important;
+  }
+}
+
+/* Premium continuous motion — original layout retained. */
+.lb-xmas {
+  .lb-xmas-slogan h2 {
+    background: linear-gradient(110deg, #ed6500 35%, #ffb52b 48%, #ed6500 62%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lb-xmas-enter 1s ease both, lb-xmas-gold-flow 9s linear 1s infinite;
+  }
+  .lb-xmas-title {
+    animation: lb-xmas-gold-flow 7s linear 2s infinite;
+  }
+  .lb-xmas-hat {
+    animation: lb-xmas-hat-enter 1s ease .8s both,
+      lb-xmas-hat-sway 5s ease-in-out 1.8s infinite;
+  }
+  .lb-xmas-holly {
+    animation: lb-xmas-holly-float 4.5s ease-in-out infinite;
+  }
+  .lb-xmas-title-line {
+    path:first-child {
+      animation: lb-xmas-draw 1.4s ease .9s forwards,
+        lb-xmas-line-glow 4s ease-in-out 2.3s infinite;
+    }
+    path:last-child {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lb-xmas-twinkle 3.5s ease-in-out infinite;
+    }
+  }
+  .lb-xmas-message strong {
+    background: linear-gradient(110deg, #df5300 35%, #f5a300 48%, #df5300 62%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lb-xmas-gold-flow 10s linear infinite;
+  }
+  .lb-xmas-image {
+    transform-origin: 78% 65%;
+    animation: lb-xmas-cinematic 22s ease-in-out infinite;
+  }
+  .lb-xmas-artwork-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 221, 126, .16) 50%, transparent 65%);
+    background-size: 250% 100%;
+    mix-blend-mode: screen;
+    animation: lb-xmas-gold-flow 12s linear infinite;
+  }
+  .lb-xmas-dust {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    span {
+      position: absolute;
+      width: var(--dust-size);
+      height: var(--dust-size);
+      border-radius: 50%;
+      background: #fff5b8;
+      box-shadow: 0 0 7px #ffb000;
+      animation: lb-xmas-dust-rise var(--dust-duration) linear var(--dust-delay) infinite;
+    }
+  }
+  .lb-xmas-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 15% 20%, rgba(255, 193, 85, .12), transparent 55%);
+    animation: lb-xmas-ambient-pulse 8s ease-in-out infinite;
+  }
+  .lb-xmas-snow { container-type: size; }
+  .lb-xmas-snowflake {
+    animation-name: lb-xmas-snow-full;
+    &:nth-child(3n) { background: #f5faff; }
+  }
+}
+@keyframes lb-xmas-gold-flow {
+  from { background-position: 100% center; }
+  to { background-position: -150% center; }
+}
+@keyframes lb-xmas-hat-sway {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(-10deg) translateY(-2px); }
+}
+@keyframes lb-xmas-holly-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes lb-xmas-line-glow {
+  0%, 100% { filter: none; }
+  50% { filter: drop-shadow(0 0 3px #ffc34d); }
+}
+@keyframes lb-xmas-cinematic {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+@keyframes lb-xmas-dust-rise {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(.6); }
+  20% { opacity: .85; }
+  75% { opacity: .55; }
+  100% { opacity: 0; transform: translate3d(var(--dust-drift), -65px, 0) scale(.3); }
+}
+@keyframes lb-xmas-ambient-pulse {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .8; }
+}
+@keyframes lb-xmas-snow-full {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--drift), calc(100cqh + 24px), 0); }
+}
+@media (max-width: 767px) {
+  .lb-xmas .lb-xmas-dust span:nth-child(n + 10) { display: none; }
+  .lb-xmas .lb-xmas-image { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-xmas {
+    .lb-xmas-dust, .lb-xmas-artwork-shine, .lb-xmas-ambient { display: none; }
+  }
+}
+

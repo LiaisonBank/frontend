@@ -30,11 +30,7 @@ const ClientScroller = () => {
 
         const result = await response.json();
 
-        console.log("CLIENT API RESPONSE:", result);
-        console.log("API SUCCESS:", result?.success);
-        console.log("DATA:", result?.data);
-        console.log("IS DATA ARRAY:", Array.isArray(result?.data));
-        console.log("CLIENT COUNT:", result?.data?.length);
+
 
         if (result.success && Array.isArray(result.data)) {
           setClients(result.data.slice(0, 45));
@@ -59,10 +55,7 @@ const ClientScroller = () => {
     return () => controller.abort();
   }, [pathname]);
 
-  useEffect(() => {
-    console.log("CLIENTS STATE:", clients);
-    console.log("CLIENTS COUNT:", clients.length);
-  }, [clients]);
+
 
   // Distribute clients into three rows
   const tracks = [
@@ -84,11 +77,7 @@ const ClientScroller = () => {
         <div className="clientFlow__movingTrack">
           {duplicatedItems.map((client, i) => {
             const logoUrl = client.logo ? getImageUrl(client.logo) : null;
-            console.log("CLIENT LOGO:", {
-              name: client.name,
-              originalPath: client.logo,
-              generatedUrl: logoUrl,
-            });
+           
 
             return (
               <article
