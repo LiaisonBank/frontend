@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import useBodyClass from "@/components/useBodyClass";
-import devaImg from "@/assets/images/withoutbg.png";
+import devaImg from "@/assets/images/ceoImg1.webp";
 import ClientScroller from "@/components/ClientScroller/ClientScroller";
 import useFancybox from "@/components/useFancybox";
 import TestimonialSlider from "@/components/Testimonals/TestimonialSlider";
@@ -187,39 +187,65 @@ const Home = () => {
           ref={sectionRef}
           className={`ceo-message-full ${isVisible ? "in-view" : ""}`}
         >
-          <div className="ceo-full-container" ref={ceoInnerRef}>
+          <div className="ceo-full-container">
             <div className="ceo-full-grid">
-              {/* Text panel */}
+              {/* Left Column - Image */}
+              <div className="ceo-full-left">
+                <div className="ceo-full-image-wrapper">
+                  <Image
+                    src={devaImg}
+                    width={700}
+                    height={700}
+                    alt="Mahadev Biradar - Founder & CEO"
+                    className="ceo-full-image"
+                    priority
+                  />
+                </div>
+              </div>
+
+              {/* Right Column - Quote */}
               <div className="ceo-full-right">
                 <div className="ceo-full-content">
-                  <div className="ceo-full-brand-mark" aria-hidden="true">
-                    <span className="ceo-full-brand-mark-dark" />
-                    <span className="ceo-full-brand-mark-orange" />
-                  </div>
-
+                  {/* Name & Title */}
                   <div className="ceo-full-name-wrapper">
                     <h2 className="ceo-full-name">Mahadev Biradar</h2>
                     <p className="ceo-full-title">Founder &amp; CEO</p>
                   </div>
 
+                  {/* Quote Container */}
                   <div className="ceo-full-quote-container">
                     {quotes.map((quote, index) => {
-                      // Keep the existing random-on-load quote behavior.
+                      // Use showRandomQuote flag to determine which quote to show
                       const isActive = showRandomQuote
                         ? index === currentQuote
                         : index === 0;
-
                       return (
                         <div
                           key={index}
                           className={`ceo-full-quote-item ${isActive ? "active" : ""}`}
                         >
                           <div className="ceo-full-quote-text">
+                            {/* Top-left decoration */}
+                            <div className="quote-decoration-top">
+                              <span className="quote-symbol">“</span>
+                              <span className="quote-line quote-line-horizontal"></span>
+                              <span className="quote-line quote-line-vertical"></span>
+                            </div>
+
+                            {/* Quote content */}
                             <p className="ceo-full-quote-paragraph">
                               {quote.text}
                             </p>
+
+                            {/* Bottom-right decoration */}
+                            <div className="quote-decoration-bottom">
+                              <span className="quote-line quote-line-horizontal"></span>
+                              <span className="quote-line quote-line-vertical"></span>
+                              <span className="quote-symbol">”</span>
+                            </div>
                           </div>
 
+                          {/* View Profile Link */}
                           <div className="ceo-full-view-profile">
                             <Link
                               href="/ceo-profile"
@@ -231,7 +257,6 @@ const Home = () => {
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
-                                aria-hidden="true"
                               >
                                 <path
                                   strokeLinecap="round"
@@ -246,21 +271,6 @@ const Home = () => {
                       );
                     })}
                   </div>
-                </div>
-              </div>
-
-              {/* Portrait panel */}
-              <div className="ceo-full-left">
-                <div className="ceo-full-image-wrapper">
-                  <Image
-                    src={devaImg}
-                    width={700}
-                    height={700}
-                    alt="Mahadev Biradar - Founder & CEO"
-                    className="ceo-full-image"
-                    priority
-                    sizes="(max-width: 899px) 100vw, 45vw"
-                  />
                 </div>
               </div>
             </div>
