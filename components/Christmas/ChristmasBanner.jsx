@@ -442,10 +442,7 @@ export default function ChristmasBanner({
               <span />
             </div>
 
-            <p className="lb-xmas-signature">
-              Wishing you a season filled with joy,
-              prosperity and new possibilities.
-            </p>
+          
 
           </div>
         </div>
