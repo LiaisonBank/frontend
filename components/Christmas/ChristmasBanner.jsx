@@ -9,7 +9,10 @@ import "./ChristmasBanner.scss";
 // CONFIGURATION
 // ==========================================
 
-import { CHRISTMAS_CONFIG as CONFIG, isChristmasActive } from "./ChristmasConfig";
+import {
+  CHRISTMAS_CONFIG as CONFIG,
+  isChristmasActive,
+} from "./ChristmasConfig";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -19,8 +22,7 @@ const barlow = Barlow({
   display: "swap",
 });
 
-const BANNER_IMAGE =
-  "/images/christmas/christmas-growth.png";
+const BANNER_IMAGE = "/images/christmas/christmas-growth-1.png";
 
 // ==========================================
 // SANTA HAT
@@ -34,54 +36,24 @@ function SantaHat() {
   const shine = `${id}-shine`;
 
   return (
-    <svg
-      className="lb-xmas-hat"
-      viewBox="0 0 180 145"
-      aria-hidden="true"
-    >
+    <svg className="lb-xmas-hat" viewBox="0 0 180 145" aria-hidden="true">
       <defs>
-        <linearGradient
-          id={red}
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="100%"
-        >
+        <linearGradient id={red} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#ff4949" />
           <stop offset="35%" stopColor="#e91c24" />
           <stop offset="75%" stopColor="#bb0713" />
           <stop offset="100%" stopColor="#85030a" />
         </linearGradient>
 
-        <linearGradient
-          id={white}
-          x1="0%"
-          y1="0%"
-          x2="0%"
-          y2="100%"
-        >
+        <linearGradient id={white} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#ffffff" />
           <stop offset="55%" stopColor="#f8f8f8" />
           <stop offset="100%" stopColor="#d8dce1" />
         </linearGradient>
 
-        <linearGradient
-          id={shine}
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="100%"
-        >
-          <stop
-            offset="0%"
-            stopColor="#ffffff"
-            stopOpacity=".4"
-          />
-          <stop
-            offset="100%"
-            stopColor="#ffffff"
-            stopOpacity="0"
-          />
+        <linearGradient id={shine} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity=".4" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -139,20 +111,9 @@ function SantaHat() {
 
       {/* Pom-pom */}
 
-      <circle
-        cx="164"
-        cy="49"
-        r="15"
-        fill={`url(#${white})`}
-      />
+      <circle cx="164" cy="49" r="15" fill={`url(#${white})`} />
 
-      <circle
-        cx="159"
-        cy="44"
-        r="6"
-        fill="#ffffff"
-        opacity=".8"
-      />
+      <circle cx="159" cy="44" r="6" fill="#ffffff" opacity=".8" />
     </svg>
   );
 }
@@ -163,11 +124,7 @@ function SantaHat() {
 
 function Holly() {
   return (
-    <svg
-      className="lb-xmas-holly"
-      viewBox="0 0 120 65"
-      aria-hidden="true"
-    >
+    <svg className="lb-xmas-holly" viewBox="0 0 120 65" aria-hidden="true">
       <path
         d="M58 39 Q35 5 8 17 L20 27 L5 35 L24 39 L16 50 Q40 54 58 39"
         fill="#286b32"
@@ -203,25 +160,20 @@ function Holly() {
 function Snowfall() {
   return (
     <div className="lb-xmas-snow" aria-hidden="true">
-      {Array.from(
-        { length: CONFIG.snowCount },
-        (_, i) => (
-          <span
-            key={i}
-            className="lb-xmas-snowflake"
-            style={{
-              "--x": `${(i * 37.37) % 100}%`,
-              "--size": `${2 + (i % 5)}px`,
-              "--duration": `${10 + (i % 9)}s`,
-              "--delay": `${-i * 1.37}s`,
-              "--drift": `${
-                (i % 2 ? -1 : 1) * (20 + i % 35)
-              }px`,
-              "--alpha": 0.3 + (i % 5) * 0.13,
-            }}
-          />
-        )
-      )}
+      {Array.from({ length: CONFIG.snowCount }, (_, i) => (
+        <span
+          key={i}
+          className="lb-xmas-snowflake"
+          style={{
+            "--x": `${(i * 37.37) % 100}%`,
+            "--size": `${2 + (i % 5)}px`,
+            "--duration": `${10 + (i % 9)}s`,
+            "--delay": `${-i * 1.37}s`,
+            "--drift": `${(i % 2 ? -1 : 1) * (20 + (i % 35))}px`,
+            "--alpha": 0.3 + (i % 5) * 0.13,
+          }}
+        />
+      ))}
     </div>
   );
 }
@@ -272,14 +224,17 @@ function GoldenDust() {
   return (
     <div className="lb-xmas-dust" aria-hidden="true">
       {Array.from({ length: CONFIG.goldDustCount }, (_, i) => (
-        <span key={i} style={{
-          left: `${22 + (i * 17.31) % 65}%`,
-          top: `${88 - ((i * 17.31) % 65) * 0.65}%`,
-          "--dust-size": `${2 + i % 4}px`,
-          "--dust-delay": `${-i * 0.73}s`,
-          "--dust-duration": `${5 + i % 5}s`,
-          "--dust-drift": `${i % 2 ? -22 : 22}px`,
-        }} />
+        <span
+          key={i}
+          style={{
+            left: `${22 + ((i * 17.31) % 65)}%`,
+            top: `${88 - ((i * 17.31) % 65) * 0.65}%`,
+            "--dust-size": `${2 + (i % 4)}px`,
+            "--dust-delay": `${-i * 0.73}s`,
+            "--dust-duration": `${5 + (i % 5)}s`,
+            "--dust-drift": `${i % 2 ? -22 : 22}px`,
+          }}
+        />
       ))}
     </div>
   );
@@ -289,15 +244,10 @@ function GoldenDust() {
 // MAIN CHRISTMAS BANNER
 // ==========================================
 
-export default function ChristmasBanner({
-  fallback = null,
-}) {
-  const [active, setActive] = useState(
-    CONFIG.enabled && CONFIG.previewMode
-  );
+export default function ChristmasBanner({ fallback = null }) {
+  const [active, setActive] = useState(CONFIG.enabled && CONFIG.previewMode);
 
-  const [animationReady, setAnimationReady] =
-    useState(false);
+  const [animationReady, setAnimationReady] = useState(false);
 
   // ========================================
   // CHECK CHRISTMAS CELEBRATION STATUS
@@ -344,9 +294,7 @@ export default function ChristmasBanner({
   return (
     <section
       className={`lb-xmas ${barlow.variable} ${barlow.className} ${
-        animationReady
-          ? "lb-xmas-animation-ready"
-          : "lb-xmas-animation-waiting"
+        animationReady ? "lb-xmas-animation-ready" : "lb-xmas-animation-waiting"
       }`}
       aria-label="Liaison Bank Christmas celebration"
     >
@@ -354,19 +302,15 @@ export default function ChristmasBanner({
 
       <div className="lb-xmas-slogan">
         <h2>HAQ SE BHADHO, BHADHO HAQ SE</h2>
-
-      
       </div>
 
       {/* MAIN BANNER GRID */}
 
       <div className="lb-xmas-layout">
-
         {/* LEFT CONTENT */}
 
         <div className="lb-xmas-content">
           <div className="lb-xmas-content-inner">
-
             <div className="lb-xmas-eyebrow">
               <span />
               SEASON OF TOGETHERNESS
@@ -376,16 +320,12 @@ export default function ChristmasBanner({
             {/* CHRISTMAS HEADING */}
 
             <h1 className="lb-xmas-heading">
-              <span className="lb-xmas-merry">
-                MERRY
-              </span>
+              <span className="lb-xmas-merry">MERRY</span>
 
               <span className="lb-xmas-title-wrap">
                 <SantaHat />
 
-                <span className="lb-xmas-title">
-                  CHRISTMAS
-                </span>
+                <span className="lb-xmas-title">CHRISTMAS</span>
               </span>
             </h1>
 
@@ -426,24 +366,16 @@ export default function ChristmasBanner({
                 Inspiring Growth.
               </p>
 
-              <strong>
-                Together We Rise. Together We Shine.
-              </strong>
+              <strong>Together We Rise. Together We Shine.</strong>
             </div>
 
             {/* DECORATIVE DIVIDER */}
 
-            <div
-              className="lb-xmas-divider"
-              aria-hidden="true"
-            >
+            <div className="lb-xmas-divider" aria-hidden="true">
               <span />
               <i>✦</i>
               <span />
             </div>
-
-          
-
           </div>
         </div>
 
@@ -451,7 +383,6 @@ export default function ChristmasBanner({
 
         <div className="lb-xmas-artwork">
           <div className="lb-xmas-artwork-frame">
-
             <Image
               src={BANNER_IMAGE}
               alt="Business professionals climbing golden stairs together toward a Christmas tree"
@@ -463,25 +394,19 @@ export default function ChristmasBanner({
               className="lb-xmas-image"
             />
 
-            <div
-              className="lb-xmas-star-glow"
-              aria-hidden="true"
-            />
+            <div className="lb-xmas-star-glow" aria-hidden="true" />
 
             <GoldenLights />
             <GoldenDust />
             <div className="lb-xmas-artwork-shine" aria-hidden="true" />
-
           </div>
         </div>
-
       </div>
 
       {/* CONTINUOUS SNOWFALL */}
 
       <div className="lb-xmas-ambient" aria-hidden="true" />
       <Snowfall />
-
     </section>
   );
 }
