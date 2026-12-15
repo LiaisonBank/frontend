@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useId } from "react";
 import Image from "next/image";
+import { Barlow } from "next/font/google";
 import "./ChristmasBanner.scss";
 
 // ==========================================
@@ -9,6 +10,14 @@ import "./ChristmasBanner.scss";
 // ==========================================
 
 import { CHRISTMAS_CONFIG as CONFIG, isChristmasActive } from "./ChristmasConfig";
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["900"],
+  style: ["italic"],
+  variable: "--font-christmas-barlow",
+  display: "swap",
+});
 
 const BANNER_IMAGE =
   "/images/christmas/christmas-growth.png";
@@ -334,7 +343,7 @@ export default function ChristmasBanner({
 
   return (
     <section
-      className={`lb-xmas ${
+      className={`lb-xmas ${barlow.variable} ${barlow.className} ${
         animationReady
           ? "lb-xmas-animation-ready"
           : "lb-xmas-animation-waiting"
@@ -346,20 +355,7 @@ export default function ChristmasBanner({
       <div className="lb-xmas-slogan">
         <h2>HAQ SE BHADHO, BHADHO HAQ SE</h2>
 
-        <svg
-          className="lb-xmas-slogan-line"
-          viewBox="0 0 1200 25"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 3 Q600 40 1195 3"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            fill="none"
-            pathLength="1"
-          />
-        </svg>
+      
       </div>
 
       {/* MAIN BANNER GRID */}

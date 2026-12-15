@@ -445,46 +445,15 @@
 // Only active during Christmas
 // ==========================================
 
+// ==========================================
+// CHRISTMAS CAROUSEL - SOLID CARD BACKGROUND
+// ==========================================
+
 :global(.lb-home-theme.lb-home-christmas) {
 
-  // ========================================
-  // REMOVE COMPONENT BACKGROUND
-  // ========================================
+  // Keep the main Christmas background visible
 
-  .section {
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-
-    &::before,
-    &::after {
-      background: none !important;
-      background-image: none !important;
-      box-shadow: none !important;
-    }
-  }
-
-  // ========================================
-  // REMOVE COMPONENT GLOW
-  // Use the shared Christmas background
-  // ========================================
-
-  .glowWrap {
-    display: none !important;
-  }
-
-  .glow {
-    display: none !important;
-  }
-
-  // ========================================
-  // TRANSPARENT CAROUSEL CONTAINERS
-  // ========================================
-
+  .section,
   .container,
   .track,
   .cardSlide,
@@ -493,82 +462,104 @@
   .dotsGroup,
   .dots {
     background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-
-  .container {
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-
-  // ========================================
-  // LOADING AND EMPTY STATES
-  // ========================================
-
-  .emptyState,
-  .loadingState {
-    background: transparent !important;
     background-image: none !important;
   }
 
   // ========================================
-  // ACTUAL CAROUSEL CARDS
-  // Keep cards readable and professional
+  // SOLID CARDS
   // ========================================
 
   .card {
-    background: #fffdf8 !important;
+    position: relative;
+    isolation: isolate;
+
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+
+    opacity: 1 !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 
     border-radius: 16px;
+    overflow: hidden;
 
     box-shadow:
-      0 8px 25px rgba(180, 110, 20, 0.08);
+      0 10px 30px rgba(100, 65, 20, 0.10),
+      0 2px 8px rgba(0, 0, 0, 0.04) !important;
   }
 
-  .cardActive {
-    background: #fffdf8 !important;
+  // ========================================
+  // ACTIVE CENTER CARD
+  // ========================================
+
+  .card.cardActive {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
 
     border: 2px solid #e87500 !important;
 
     box-shadow:
-      0 12px 35px rgba(232, 117, 0, 0.14);
-  }
-
-  .cardInactive {
-    background: #fffaf2 !important;
-
-    border: 1px solid
-      rgba(220, 164, 66, 0.35) !important;
+      0 15px 40px rgba(232, 117, 0, 0.18),
+      0 4px 12px rgba(0, 0, 0, 0.05) !important;
   }
 
   // ========================================
-  // CARD IMAGE AND CONTENT
+  // INACTIVE SIDE CARDS
   // ========================================
 
-  .imageWrap,
-  .titleWrap,
-  .content,
-  .descriptionWrap {
-    background: transparent !important;
+  .card.cardInactive {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+
+    border: 1px solid #e8d6bc !important;
+
+    box-shadow:
+      0 8px 25px rgba(100, 65, 20, 0.10) !important;
+  }
+
+  // ========================================
+  // IMAGE BACKGROUND
+  // ========================================
+
+  .imageWrap {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
     background-image: none !important;
+
+    border-bottom: 1px solid #f2e9dd !important;
+  }
+
+  .image {
+    object-fit: contain;
+    opacity: 1 !important;
   }
 
   .imageFade {
     background: none !important;
   }
 
-  .imageWrap {
-    border-bottom: 1px solid
-      rgba(220, 164, 66, 0.12);
+  // ========================================
+  // CARD TITLE AND CONTENT
+  // ========================================
+
+  .titleWrap,
+  .content,
+  .descriptionWrap {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
   }
 
   .title {
-    color: #d96800;
+    color: #d96800 !important;
+    font-weight: 700;
   }
 
   .description {
-    color: #475569;
+    color: #475569 !important;
+    line-height: 1.6;
   }
 
   // ========================================
@@ -590,50 +581,5 @@
     &:hover {
       background: #d96800 !important;
     }
-  }
-
-  // ========================================
-  // NAVIGATION ARROWS
-  // ========================================
-
-  .desktopArrow,
-  .mobileArrow {
-    background: rgba(255, 253, 248, 0.94)
-      !important;
-
-    border-color: rgba(220, 164, 66, 0.4);
-
-    color: #e87500;
-
-    &:hover {
-      background: #e87500 !important;
-      color: #ffffff !important;
-    }
-  }
-
-  // ========================================
-  // CAROUSEL PAGINATION
-  // ========================================
-
-  .dotInactive {
-    background: rgba(220, 164, 66, 0.35)
-      !important;
-  }
-
-  .dotActive {
-    background: rgba(220, 164, 66, 0.2)
-      !important;
-  }
-
-  .dotProgress {
-    background: linear-gradient(
-      90deg,
-      #e87500,
-      #ffb52e
-    ) !important;
-  }
-
-  .counter {
-    color: #b87519;
   }
 }

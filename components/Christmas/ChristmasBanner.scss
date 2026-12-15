@@ -1076,3 +1076,143 @@ padding-right: 10px;
   }
 }
 
+
+/* ==========================================
+   SINGLE IMAGE HERO - FINAL HEIGHT FIX
+========================================== */
+.lb-xmas.lb-xmas {
+  --xmas-navbar-height: 80px;
+  position: relative;
+  isolation: isolate;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: min(56.31vw, calc(100vh - var(--xmas-navbar-height)), 850px) !important;
+  height: min(56.31vw, calc(100svh - var(--xmas-navbar-height)), 850px) !important;
+  min-height: 0 !important;
+  max-height: 850px !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #fff;
+  font-family: var(--font-christmas-barlow, 'Barlow'), sans-serif !important;
+  container-type: size;
+
+  .lb-xmas-layout,
+  .lb-xmas-artwork,
+  .lb-xmas-artwork-frame {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .lb-xmas-artwork { z-index: 0; }
+  img.lb-xmas-image {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    object-fit: fill !important;
+    object-position: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    animation: none !important;
+    transform: none !important;
+    border: 0 !important;
+  }
+  .lb-xmas-slogan {
+    position: absolute !important;
+    inset: 2.5% 0 auto !important;
+    z-index: 10;
+    h2 { font-size: min(2.5vw, 6cqh, 48px); line-height: 1.15; margin: 0; }
+  }
+  .lb-xmas-slogan h2, .lb-xmas-eyebrow, .lb-xmas-heading,
+  .lb-xmas-merry, .lb-xmas-title, .lb-xmas-message p,
+  .lb-xmas-message strong, .lb-xmas-signature {
+    font-family: var(--font-christmas-barlow, 'Barlow'), sans-serif !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+  }
+  .lb-xmas-slogan h2, .lb-xmas-title, .lb-xmas-message strong {
+    color: #c74c00 !important;
+    -webkit-text-fill-color: #c74c00 !important;
+    background: none !important;
+    animation: lb-xmas-enter .8s ease both;
+  }
+  .lb-xmas-slogan-line { color: #d76a00 !important; width: 80%; height: min(18px, 2.5cqh); margin: 5px auto 0; }
+  .lb-xmas-content {
+    position: absolute !important;
+    top: 14% !important;
+    left: 4% !important;
+    z-index: 8;
+    width: min(29%, 68cqh) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    container-type: inline-size;
+    background: transparent !important;
+  }
+  .lb-xmas-content-inner { width: 100%; max-width: none; padding: 0; gap: 0; }
+  .lb-xmas-eyebrow { color: #80531c !important; font-size: 2.6cqw; margin-bottom: 1.5cqw; }
+  .lb-xmas-merry { color: #a63c00 !important; font-size: 8.5cqw; margin-bottom: 1.5cqw; }
+  .lb-xmas-title-wrap { position: relative; display: inline-block; width: fit-content; max-width: 100%; }
+  .lb-xmas-title { font-size: 13.5cqw; line-height: 1.1; padding-right: 4px; }
+  svg.lb-xmas-hat { position: absolute; width: 22% !important; max-width: 90px !important; height: auto !important; left: -5%; top: -55%; }
+  svg.lb-xmas-title-line { display: block; width: 90% !important; height: auto !important; color: #d99a00 !important; margin: 0 auto; }
+  .lb-xmas-holly-wrap { margin: .5cqw 0 1cqw; }
+  svg.lb-xmas-holly { display: block; width: 10cqw !important; max-width: 55px !important; height: auto !important; }
+  .lb-xmas-message p { color: #343434 !important; font-size: 4.5cqw; line-height: 1.3; margin-bottom: 1.5cqw; }
+  .lb-xmas-message strong { font-size: 3.9cqw; line-height: 1.3; }
+  .lb-xmas-divider { margin: 1.5cqw auto; i { font-size: 3.5cqw; } }
+  .lb-xmas-signature { color: #494949 !important; font-size: 2.8cqw; line-height: 1.35; width: 90%; }
+  .lb-xmas-message, .lb-xmas-signature { text-shadow: 0 0 5px #fff, 0 0 10px #fff; }
+  .lb-xmas-ambient { display: none; }
+  .lb-xmas-snow, .lb-xmas-lights, .lb-xmas-dust, .lb-xmas-artwork-shine {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none;
+  }
+  .lb-xmas-snow { z-index: 12; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .lb-xmas.lb-xmas {
+    .lb-xmas-content { top: 14% !important; left: 3% !important; width: min(32%, 68cqh) !important; }
+    .lb-xmas-slogan h2 { font-size: min(2.8vw, 6cqh); }
+  }
+}
+@media (max-width: 767px) {
+  .lb-xmas.lb-xmas {
+    height: 56.31vw !important;
+    max-height: none !important;
+    .lb-xmas-slogan { top: 2% !important; h2 { font-size: 3.5vw; } }
+    .lb-xmas-slogan-line { height: 8px; margin-top: 0; }
+    .lb-xmas-content { top: 14% !important; left: 3% !important; width: 34% !important; }
+    .lb-xmas-eyebrow { font-size: 2.8cqw; letter-spacing: .06em; span { flex-basis: 5px; } }
+    .lb-xmas-merry { font-size: 9cqw; }
+    .lb-xmas-title { font-size: 14cqw; }
+    .lb-xmas-message p { font-size: 4.8cqw; }
+    .lb-xmas-message strong { font-size: 4.2cqw; }
+    .lb-xmas-signature { font-size: 3cqw; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-xmas.lb-xmas {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .lb-xmas-slogan-line path, .lb-xmas-title-line path { stroke-dashoffset: 0 !important; }
+  }
+}
