@@ -466,7 +466,7 @@ export default function AboutUsLiaisonPage() {
         <SectionDivider />
 
         {/* Services */}
-        <section className="services-section">
+        <section>
           <div className="container">
             <div className="row justify-content-center">
               <div className="col-lg-10 pb-2">
@@ -474,6 +474,7 @@ export default function AboutUsLiaisonPage() {
                   <h3 className="section-title">What We Offer</h3>
                 </div>
               </div>
+              {/* </div> */}
             </div>
             <div className="row">
               {/* {services.map((service) => {

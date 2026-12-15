@@ -254,6 +254,16 @@ const localBusinessSchema = {
   ],
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  "url": siteUrl,
+  "name": "Liaison Bank",
+  "publisher": { "@id": `${siteUrl}/#organization` },
+  "inLanguage": "en-IN",
+};
+
 // ======================================================
 // ROOT LAYOUT
 // ======================================================
@@ -287,6 +297,12 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(localBusinessSchema),
           }}
         />
+          <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
+    }}
+  />
 
         {/*
           FIX: GTM + GA4 both loading is a double-firing risk.
