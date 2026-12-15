@@ -1,0 +1,1 @@
+18 cropped assets from supplied reference sheet. Transparency is estimated from the pale background; fine edges, snow, white highlights and some overlapping labels may be imperfect. Original sheet resolution limits asset resolution.

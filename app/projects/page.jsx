@@ -36,7 +36,7 @@ const API_BASE_URL =
 /* -------------------------------------------------------------------------- */
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://liaisonbank.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.liaisonbank.com";
 
 /* -------------------------------------------------------------------------- */
 /*                              Video Configuration                            */

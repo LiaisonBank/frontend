@@ -1,0 +1,517 @@
+// ==========================================
+// CHRISTMAS HOMEPAGE - UNIFIED THEME
+// ==========================================
+
+.lb-home-theme.lb-home-christmas {
+
+  --festive-orange: #e87500;
+  --festive-gold: #dca442;
+  --festive-card: rgba(255, 255, 255, 0.88);
+
+  // ========================================
+  // ALL HOMEPAGE SECTIONS
+  // ========================================
+
+  :is(
+    .ceo-message-full,
+    .ourservices,
+    .awardscertification,
+    .ourclients,
+    .clientfeedback,
+    .faqs
+  ) {
+    position: relative;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+
+    // Remove section background overlays.
+
+    &::before,
+    &::after {
+      background: none !important;
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+
+    // Remove backgrounds from nested layouts.
+    // Actual cards and controls are restored below.
+
+    :is(
+      section,
+     
+      main,
+      header,
+      .container,
+      .container-fluid,
+      .row,
+      .section-wrapper,
+      .section-container,
+      .section-content,
+      .section-title,
+      .bg-white,
+      .bg-light,
+      .bg-body
+    ) {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+  }
+
+  // ========================================
+  // OUR SERVICES - REMOVE WHITE BACKGROUND
+  // ========================================
+
+  .ourservices {
+
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    // Remove carousel wrapper backgrounds.
+
+    :is(
+      .service-list,
+      .services-wrapper,
+      .services-container,
+      .services-grid,
+      .licensing-wrapper,
+      .licensing-container,
+      .licensing-card-wrapper,
+      .licensing-card-body,
+      .carousel,
+      .carousel-container,
+      .carousel-wrapper,
+      .carousel-track,
+      .carousel-inner,
+      .carousel-item,
+      .slider,
+      .slider-container,
+      .slider-wrapper,
+      .slider-track,
+      .swiper,
+      .swiper-wrapper,
+      .swiper-slide,
+      .slick-slider,
+      .slick-list,
+      .slick-track,
+      .slick-slide
+    ) {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+
+      box-shadow: none !important;
+    }
+
+    // Remove decorative background overlays.
+
+    :is(div, section, article)::before,
+    :is(div, section, article)::after {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    // Restore actual service cards only.
+    // Do not modify carousel transforms.
+
+    :is(
+      .service-card,
+      .card
+    ) {
+      background: var(--festive-card) !important;
+
+      border: 1px solid
+        rgba(232, 117, 0, 0.38) !important;
+
+      border-radius: 16px !important;
+
+      box-shadow:
+        0 8px 30px rgba(185, 111, 20, 0.08)
+        !important;
+
+      transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+      &:hover {
+        border-color: #e87500 !important;
+
+        box-shadow:
+          0 12px 35px rgba(232, 117, 0, 0.18)
+          !important;
+      }
+    }
+
+    // Keep the card content transparent.
+
+    :is(
+      .licensing-card-body,
+      .card-body,
+      .service-card-body,
+      .card-content,
+      .card-image,
+      .image-wrapper
+    ) {
+      background: transparent !important;
+    }
+
+    // Preserve card headings.
+
+    :is(
+      .licensing-card,
+      .service-card,
+      .card
+    ) {
+      :is(h3, h4, h5) {
+        color: #d96800;
+      }
+    }
+  }
+
+  // ========================================
+  // CEO SECTION
+  // ========================================
+
+  .ceo-message-full {
+
+    :is(
+      .ceo-full-container,
+      .ceo-full-grid,
+      .ceo-full-left,
+      .ceo-full-right,
+      .ceo-full-content,
+      .ceo-full-name-wrapper,
+      .ceo-full-quote-container,
+      .ceo-full-quote-item,
+      .ceo-full-image-wrapper
+    ) {
+      background: transparent !important;
+    }
+
+    .ceo-full-name {
+      color: var(--festive-orange) !important;
+    }
+
+    .ceo-full-image {
+      filter: none;
+    }
+
+    .ceo-full-quote-text {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72),
+        rgba(255, 247, 225, 0.48)
+      ) !important;
+
+      border-radius: 18px 0 18px 0;
+
+      box-shadow:
+        0 12px 36px rgba(167, 102, 16, 0.08);
+    }
+
+    .quote-symbol {
+      color: #dc920e;
+    }
+
+    .quote-line {
+      background-color: #dfa747 !important;
+    }
+
+    .ceo-full-profile-link {
+      color: #c65d00;
+    }
+
+    .ceo-full-profile-icon {
+      animation: lb-home-arrow
+        2.8s ease-in-out infinite;
+    }
+  }
+
+  // ========================================
+  // AWARDS AND CERTIFICATIONS
+  // ========================================
+
+  .awardscertification {
+
+    :is(
+      .awards-wrapper,
+      .awards-container,
+      .certificate-gallery,
+      .certificate-wrapper,
+      .gallery-container
+    ) {
+      background: transparent !important;
+    }
+
+    :is(
+      .certificate-card,
+      .award-card,
+      .card
+    ) {
+      background: var(--festive-card) !important;
+
+      border-color:
+        rgba(220, 164, 66, 0.3);
+
+      box-shadow:
+        0 8px 25px rgba(167, 102, 16, 0.08);
+    }
+  }
+
+  // ========================================
+  // OUR CLIENTS
+  // ========================================
+
+  .ourclients {
+
+    :is(
+      .client-scroller,
+      .client-scroller-wrapper,
+      .client-scroller-container,
+      .clients-wrapper,
+      .clients-container,
+      .client-wrapper,
+      .client-container,
+      .client-slider,
+      .client-row,
+      .client-track,
+      .logo-track,
+      .logo-row,
+      .marquee,
+      .marquee-wrapper
+    ) {
+      background: transparent !important;
+
+      &::before,
+      &::after {
+        background: none !important;
+      }
+    }
+
+    :is(
+      .client-card,
+      .logo-card,
+      .client-logo-card,
+      .client-item
+    ) {
+      background: var(--festive-card) !important;
+
+      border: 1px solid
+        rgba(220, 164, 66, 0.25);
+
+      border-radius: 14px;
+
+      box-shadow:
+        0 5px 20px rgba(167, 102, 16, 0.07);
+    }
+  }
+
+  // ========================================
+  // CLIENT TESTIMONIALS
+  // ========================================
+
+  .clientfeedback {
+
+    :is(
+      .testimonial-wrapper,
+      .testimonial-container,
+      .testimonial-slider,
+      .testimonial-section,
+      .testimonial-content
+    ) {
+      background: transparent !important;
+    }
+
+    :is(
+      .card,
+      .testimonial-card
+    ) {
+      background: var(--festive-card) !important;
+
+      border-color:
+        rgba(220, 164, 66, 0.3);
+
+      box-shadow:
+        0 8px 30px rgba(180, 110, 20, 0.06);
+    }
+  }
+
+  // ========================================
+  // FAQ SECTION
+  // ========================================
+
+  .faqs {
+
+    :is(
+      .accordion,
+      .faq-wrapper,
+      .faq-container,
+      .faq-section
+    ) {
+      background: transparent !important;
+    }
+
+    :is(
+      .accordion-item,
+      .faq-item
+    ) {
+      background: var(--festive-card) !important;
+
+      border-color:
+        rgba(220, 164, 66, 0.32);
+    }
+
+    .accordion-button {
+      background: rgba(255, 250, 238, 0.65)
+        !important;
+    }
+
+    .accordion-body {
+      background: transparent !important;
+    }
+  }
+
+  // ========================================
+  // COMMON SECTION TITLES
+  // ========================================
+
+  :is(
+    .ourservices,
+    .awardscertification,
+    .ourclients,
+    .clientfeedback,
+    .faqs
+  ) {
+
+    .section-title {
+      background: transparent !important;
+
+      h3 {
+        color: var(--festive-orange) !important;
+        position: relative;
+      }
+
+      h5 {
+        background: transparent !important;
+      }
+    }
+  }
+
+  // ========================================
+  // REMOVE SECTION SEPARATORS
+  // ========================================
+
+  .lb-xmas-divider-slot {
+    display: none !important;
+  }
+}
+
+// ==========================================
+// CONTINUOUS ANIMATION
+// ==========================================
+
+@keyframes lb-home-arrow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 5px 0;
+  }
+}
+
+// ==========================================
+// ACCESSIBILITY
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-home-christmas {
+    .ceo-full-profile-icon {
+      animation: none !important;
+    }
+  }
+}
+// ==========================================
+// FINAL OUR SERVICES BACKGROUND FIX
+// ==========================================
+
+.lb-home-theme.lb-home-christmas {
+
+  .ourservices {
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    :is(
+      .service-list,
+      .licensing-card-wrapper,
+      .licensing-card,
+      .licensing-card-body,
+      .section-title,
+      .mx-auto
+    ) {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    :is(
+      .service-list,
+      .licensing-card-wrapper,
+      .licensing-card,
+      .licensing-card-body
+    ) {
+
+      &::before,
+      &::after {
+        background: none !important;
+        background-image: none !important;
+
+        border: none !important;
+        box-shadow: none !important;
+
+        backdrop-filter: none !important;
+      }
+    }
+
+    .licensing-card:hover {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .section-title {
+
+      h3 {
+        color: #e87500 !important;
+      }
+
+      h5 {
+        color: #333333 !important;
+        background: transparent !important;
+      }
+    }
+  }
+}

@@ -674,7 +674,7 @@ header {
   /* Responsive                                                                   */
   /* -------------------------------------------------------------------------- */
 
-  @media (max-width: 1279px) {
+  @media (max-width: 1023px) {
     .menu {
       display: none;
     }
@@ -759,7 +759,6 @@ header {
 .services-section-ud-card {
   position: relative;
   z-index: 1;
-      transform: translateX(-50%) !important;
   /* Center within .services-section-ud */
   margin: 0 auto;
 
@@ -985,7 +984,7 @@ header {
    Desktop layout and React functionality remain unchanged.
    ========================================================== */
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #myNav {
     background: #fff !important;
     border-left: 1px solid #eee7df;
@@ -1277,7 +1276,7 @@ header {
 }
 /* Reduce mobile hamburger / close (X) icon size */
 /* Make mobile hamburger lines smaller */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   header button.hamburger span {
     width: 25px !important;
     height: 1.5px !important;
@@ -1299,7 +1298,7 @@ header {
   }
 }
 /* Remove the empty root breadcrumb bar on mobile */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #myNav .mobile-menu > div:first-child:not(
     :has(button[aria-label="Go back"])
   ) {
@@ -1317,6 +1316,50 @@ header {
 
   /* Remove extra space above the navigation links */
   #myNav .mobile-menu > .relative {
-    padding-top: 30 !important;
+    padding-top: 30px !important;
+  }
+
+  
+}
+/* ========== RESPONSIVE NAVBAR FONT SIZING ========== */
+
+/* Smaller desktop and laptop screens */
+@media (max-width: 1365px) and (min-width: 1024px) {
+  header {
+    .menu {
+      gap: 16px;
+
+      a,
+      button {
+        font-size: 15px !important;
+        line-height: 1.3;
+      }
+    }
+  }
+}
+
+/* Compact laptop screens */
+@media (max-width: 1150px) and (min-width: 1024px) {
+  header {
+    .menu {
+      gap: 10px;
+
+      a,
+      button {
+        font-size: 13px !important;
+      }
+    }
+  }
+}
+
+/* Tablet and mobile */
+@media (max-width: 1023px) {
+  header {
+    .menu {
+      a,
+      button {
+        font-size: 14px !important;
+      }
+    }
   }
 }

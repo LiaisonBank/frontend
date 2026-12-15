@@ -439,3 +439,147 @@
   color: rgba(180, 83, 9, 0.7);
   font-weight: 500;
 }
+
+// ==========================================
+// CHRISTMAS THEME INTEGRATION
+// Only active during Christmas
+// ==========================================
+
+// ==========================================
+// CHRISTMAS CAROUSEL - SOLID CARD BACKGROUND
+// ==========================================
+
+:global(.lb-home-theme.lb-home-christmas) {
+
+  // Keep the main Christmas background visible
+
+  .section,
+  .container,
+  .track,
+  .cardSlide,
+  .cardLink,
+  .controls,
+  .dotsGroup,
+  .dots {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  // ========================================
+  // SOLID CARDS
+  // ========================================
+
+  .card {
+    position: relative;
+    isolation: isolate;
+
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+
+    opacity: 1 !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow:
+      0 10px 30px rgba(100, 65, 20, 0.10),
+      0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  // ========================================
+  // ACTIVE CENTER CARD
+  // ========================================
+
+  .card.cardActive {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+
+    border: 2px solid #e87500 !important;
+
+    box-shadow:
+      0 15px 40px rgba(232, 117, 0, 0.18),
+      0 4px 12px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  // ========================================
+  // INACTIVE SIDE CARDS
+  // ========================================
+
+  .card.cardInactive {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+
+    border: 1px solid #e8d6bc !important;
+
+    box-shadow:
+      0 8px 25px rgba(100, 65, 20, 0.10) !important;
+  }
+
+  // ========================================
+  // IMAGE BACKGROUND
+  // ========================================
+
+  .imageWrap {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+
+    border-bottom: 1px solid #f2e9dd !important;
+  }
+
+  .image {
+    object-fit: contain;
+    opacity: 1 !important;
+  }
+
+  .imageFade {
+    background: none !important;
+  }
+
+  // ========================================
+  // CARD TITLE AND CONTENT
+  // ========================================
+
+  .titleWrap,
+  .content,
+  .descriptionWrap {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .title {
+    color: #d96800 !important;
+    font-weight: 700;
+  }
+
+  .description {
+    color: #475569 !important;
+    line-height: 1.6;
+  }
+
+  // ========================================
+  // LEARN MORE BUTTON
+  // ========================================
+
+  .learnMore {
+    background: linear-gradient(
+      135deg,
+      #ff9d24,
+      #e87500
+    ) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+      0 4px 12px rgba(232, 117, 0, 0.22);
+
+    &:hover {
+      background: #d96800 !important;
+    }
+  }
+}

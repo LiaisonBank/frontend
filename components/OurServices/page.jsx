@@ -148,7 +148,8 @@ export default function ServicesSlider() {
       const translateZ = -abs * 130;
       const rotateY = -sign * 24;
       const scale = 1 - abs * 0.11;
-      const opacity = abs > 3 ? 0 : 1 - abs * 0.15;
+      // const opacity = abs > 3 ? 0 : 1 - abs * 0.15;
+      const opacity = abs > 3 ? 0 : 1;
       const zIndex = 100 - abs;
 
       return {
