@@ -1158,20 +1158,27 @@
   }
   img.lb-xmas-image {
     position: absolute !important;
-    inset: 0 !important;
     display: block !important;
-    width: 100% !important;
+
+    width: 80% !important;
     height: 100% !important;
-    max-width: 100% !important;
+
+    top: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    right: 0 !important;
+
+    max-width: 80% !important;
     max-height: 100% !important;
-    min-height: 0 !important;
+
     object-fit: fill !important;
-    object-position: center !important;
+    object-position: right center !important;
+
     margin: 0 !important;
     padding: 0 !important;
-    animation: none !important;
+
     transform: none !important;
-    border: 0 !important;
+    animation: none !important;
   }
   .lb-xmas-slogan {
     position: absolute !important;
