@@ -10,6 +10,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
+  height: 100vh;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -823,20 +824,10 @@
   width: 100% !important;
   max-width: 100% !important;
 
-  height: min(
-    56.31vw,
-    calc(100vh - var(--xmas-navbar-height)),
-    850px
-  ) !important;
-
-  height: min(
-    56.31vw,
-    calc(100svh - var(--xmas-navbar-height)),
-    850px
-  ) !important;
+  height: min(56.31vw, calc(100svh - var(--xmas-navbar-height))) !important;
 
   min-height: 0 !important;
-  max-height: 850px !important;
+  max-height: none !important;
   aspect-ratio: auto !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -874,20 +865,41 @@
   img.lb-xmas-image {
     position: absolute !important;
     display: block !important;
-    width: 80% !important;
+
+    width: auto !important;
     height: 100% !important;
+
     top: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
     right: 0 !important;
-    max-width: 80% !important;
+    left: auto !important;
+
+    max-width: none !important;
     max-height: 100% !important;
-    object-fit: fill !important;
+
+    object-fit: contain !important;
     object-position: right center !important;
+
     margin: 0 !important;
     padding: 0 !important;
+
     transform: none !important;
     animation: none !important;
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 12%,
+      rgba(0, 0, 0, 0.6) 25%,
+      #000 38%
+    ) !important;
+
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 12%,
+      rgba(0, 0, 0, 0.6) 25%,
+      #000 38%
+    ) !important;
   }
 
   .lb-xmas-slogan {
