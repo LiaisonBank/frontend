@@ -3,7 +3,6 @@
 // ==========================================
 
 .lb-home-theme.lb-home-christmas {
-
   --festive-orange: #e87500;
   --festive-gold: #dca442;
   --festive-card: rgba(255, 255, 255, 0.88);
@@ -18,7 +17,8 @@
     .awardscertification,
     .ourclients,
     .clientfeedback,
-    .faqs
+    .faqs,
+    .lb-xmas
   ) {
     position: relative;
 
@@ -47,7 +47,6 @@
 
     :is(
       section,
-     
       main,
       header,
       .container,
@@ -71,7 +70,6 @@
   // ========================================
 
   .ourservices {
-
     background: none !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -123,20 +121,14 @@
     // Restore actual service cards only.
     // Do not modify carousel transforms.
 
-    :is(
-      .service-card,
-      .card
-    ) {
+    :is(.service-card, .card) {
       background: var(--festive-card) !important;
 
-      border: 1px solid
-        rgba(232, 117, 0, 0.38) !important;
+      border: 1px solid rgba(232, 117, 0, 0.38) !important;
 
       border-radius: 16px !important;
 
-      box-shadow:
-        0 8px 30px rgba(185, 111, 20, 0.08)
-        !important;
+      box-shadow: 0 8px 30px rgba(185, 111, 20, 0.08) !important;
 
       transition:
         border-color 0.3s ease,
@@ -145,9 +137,7 @@
       &:hover {
         border-color: #e87500 !important;
 
-        box-shadow:
-          0 12px 35px rgba(232, 117, 0, 0.18)
-          !important;
+        box-shadow: 0 12px 35px rgba(232, 117, 0, 0.18) !important;
       }
     }
 
@@ -166,11 +156,7 @@
 
     // Preserve card headings.
 
-    :is(
-      .licensing-card,
-      .service-card,
-      .card
-    ) {
+    :is(.licensing-card, .service-card, .card) {
       :is(h3, h4, h5) {
         color: #d96800;
       }
@@ -182,7 +168,6 @@
   // ========================================
 
   .ceo-message-full {
-
     :is(
       .ceo-full-container,
       .ceo-full-grid,
@@ -214,8 +199,7 @@
 
       border-radius: 18px 0 18px 0;
 
-      box-shadow:
-        0 12px 36px rgba(167, 102, 16, 0.08);
+      box-shadow: 0 12px 36px rgba(167, 102, 16, 0.08);
     }
 
     .quote-symbol {
@@ -231,8 +215,7 @@
     }
 
     .ceo-full-profile-icon {
-      animation: lb-home-arrow
-        2.8s ease-in-out infinite;
+      animation: lb-home-arrow 2.8s ease-in-out infinite;
     }
   }
 
@@ -241,7 +224,6 @@
   // ========================================
 
   .awardscertification {
-
     :is(
       .awards-wrapper,
       .awards-container,
@@ -252,18 +234,12 @@
       background: transparent !important;
     }
 
-    :is(
-      .certificate-card,
-      .award-card,
-      .card
-    ) {
+    :is(.certificate-card, .award-card, .card) {
       background: var(--festive-card) !important;
 
-      border-color:
-        rgba(220, 164, 66, 0.3);
+      border-color: rgba(220, 164, 66, 0.3);
 
-      box-shadow:
-        0 8px 25px rgba(167, 102, 16, 0.08);
+      box-shadow: 0 8px 25px rgba(167, 102, 16, 0.08);
     }
   }
 
@@ -272,7 +248,6 @@
   // ========================================
 
   .ourclients {
-
     :is(
       .client-scroller,
       .client-scroller-wrapper,
@@ -297,21 +272,14 @@
       }
     }
 
-    :is(
-      .client-card,
-      .logo-card,
-      .client-logo-card,
-      .client-item
-    ) {
+    :is(.client-card, .logo-card, .client-logo-card, .client-item) {
       background: var(--festive-card) !important;
 
-      border: 1px solid
-        rgba(220, 164, 66, 0.25);
+      border: 1px solid rgba(220, 164, 66, 0.25);
 
       border-radius: 14px;
 
-      box-shadow:
-        0 5px 20px rgba(167, 102, 16, 0.07);
+      box-shadow: 0 5px 20px rgba(167, 102, 16, 0.07);
     }
   }
 
@@ -320,7 +288,6 @@
   // ========================================
 
   .clientfeedback {
-
     :is(
       .testimonial-wrapper,
       .testimonial-container,
@@ -331,17 +298,12 @@
       background: transparent !important;
     }
 
-    :is(
-      .card,
-      .testimonial-card
-    ) {
+    :is(.card, .testimonial-card) {
       background: var(--festive-card) !important;
 
-      border-color:
-        rgba(220, 164, 66, 0.3);
+      border-color: rgba(220, 164, 66, 0.3);
 
-      box-shadow:
-        0 8px 30px rgba(180, 110, 20, 0.06);
+      box-shadow: 0 8px 30px rgba(180, 110, 20, 0.06);
     }
   }
 
@@ -350,29 +312,18 @@
   // ========================================
 
   .faqs {
-
-    :is(
-      .accordion,
-      .faq-wrapper,
-      .faq-container,
-      .faq-section
-    ) {
+    :is(.accordion, .faq-wrapper, .faq-container, .faq-section) {
       background: transparent !important;
     }
 
-    :is(
-      .accordion-item,
-      .faq-item
-    ) {
+    :is(.accordion-item, .faq-item) {
       background: var(--festive-card) !important;
 
-      border-color:
-        rgba(220, 164, 66, 0.32);
+      border-color: rgba(220, 164, 66, 0.32);
     }
 
     .accordion-button {
-      background: rgba(255, 250, 238, 0.65)
-        !important;
+      background: rgba(255, 250, 238, 0.65) !important;
     }
 
     .accordion-body {
@@ -384,14 +335,7 @@
   // COMMON SECTION TITLES
   // ========================================
 
-  :is(
-    .ourservices,
-    .awardscertification,
-    .ourclients,
-    .clientfeedback,
-    .faqs
-  ) {
-
+  :is(.ourservices, .awardscertification, .ourclients, .clientfeedback, .faqs) {
     .section-title {
       background: transparent !important;
 
@@ -446,9 +390,7 @@
 // ==========================================
 
 .lb-home-theme.lb-home-christmas {
-
   .ourservices {
-
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -483,7 +425,6 @@
       .licensing-card,
       .licensing-card-body
     ) {
-
       &::before,
       &::after {
         background: none !important;
@@ -503,7 +444,6 @@
     }
 
     .section-title {
-
       h3 {
         color: #e87500 !important;
       }

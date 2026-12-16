@@ -9,16 +9,11 @@
 
   position: relative;
   isolation: isolate;
-
   width: 100%;
   min-width: 0;
-
   margin: 0;
   padding: 0;
-
   overflow: hidden;
-
-  background: #ffffff;
   font-family: "Barlow", Arial, sans-serif;
 
   *,
@@ -27,22 +22,17 @@
     box-sizing: border-box;
   }
 
-  /* ==========================================
-     SLOGAN
-  ========================================== */
+  /* SLOGAN */
 
   .lb-xmas-slogan {
     position: relative;
     z-index: 5;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     width: 100%;
     padding: 20px 30px 0;
-
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -51,83 +41,56 @@
       width: 100%;
       margin: 0;
       padding: 0;
-
       color: var(--xmas-orange);
-
       font-family: inherit;
       font-size: clamp(20px, 2.5vw, 46px);
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: 0.025em;
-
       text-align: center;
-
       animation: lb-xmas-enter 1s ease both;
     }
   }
 
   .lb-xmas-slogan-line {
     display: block;
-
     width: 80%;
     height: 23px;
-
     margin: 6px auto 0;
-
     color: var(--xmas-orange);
 
     path {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-
       animation: lb-xmas-draw 1.5s ease 0.3s forwards;
     }
   }
 
-  /* ==========================================
-     MAIN GRID
-
-     LEFT: 40%
-     RIGHT: 60%
-  ========================================== */
+  /* MAIN GRID */
 
   .lb-xmas-layout {
     position: relative;
-
     display: grid;
-    grid-template-columns:
-      minmax(0, 40fr)
-      minmax(0, 60fr);
-
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
     align-items: center;
-
     width: 100%;
     max-width: 2200px;
-
     min-height: clamp(480px, 37vw, 750px);
-
     margin: 0 auto;
   }
 
-  /* ==========================================
-     LEFT CONTENT
-  ========================================== */
+  /* LEFT CONTENT */
 
   .lb-xmas-content {
     position: relative;
     z-index: 3;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 100%;
     min-width: 0;
-
     padding: 35px 12px 40px clamp(45px, 5vw, 100px);
-
     container-type: inline-size;
-
     text-align: center;
   }
 
@@ -136,39 +99,28 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     width: 100%;
     max-width: 650px;
-
     margin: 0 auto;
     padding: 0;
-
     text-align: center;
   }
 
-  /* ==========================================
-     EYEBROW
-  ========================================== */
+  /* EYEBROW */
 
   .lb-xmas-eyebrow {
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 10px;
-
     width: 100%;
     margin: 0 0 20px;
-
     color: #a8792c;
-
     font-size: clamp(10px, 2.5cqw, 14px);
     font-weight: 600;
     letter-spacing: 0.17em;
     line-height: 1.4;
-
     text-align: center;
-
     animation: lb-xmas-enter 0.9s ease 0.2s both;
 
     span {
@@ -178,80 +130,58 @@
     }
   }
 
-  /* ==========================================
-     CHRISTMAS HEADING
-  ========================================== */
+  /* CHRISTMAS HEADING */
 
   .lb-xmas-heading {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     width: 100%;
-
     margin: 0;
     padding: 0;
-
     font-family: inherit;
     text-align: center;
     line-height: 1;
-
     overflow: visible;
   }
 
   .lb-xmas-merry {
     display: block;
-
     width: 100%;
     margin: 0 0 14px;
-
     padding-left: 0.28em;
-
     color: #a63c00;
-
     font-size: clamp(26px, 9cqw, 56px);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 0.28em;
-
     text-align: center;
-
     animation: lb-xmas-enter 1s ease 0.4s both;
   }
 
   .lb-xmas-title-wrap {
     position: relative;
-
     display: inline-block;
-
     width: fit-content;
     max-width: 100%;
-
     margin: 0 auto;
-
     line-height: 1;
-
     animation: lb-xmas-enter 1.1s ease 0.6s both;
   }
 
   .lb-xmas-title {
     display: block;
-
     margin: 0;
-    padding: 0;
-
+    padding: 0 10px 0 0;
     font-family: inherit;
     font-size: clamp(32px, 14.3cqw, 98px);
     font-weight: 900;
     font-style: italic;
     line-height: 1.12;
     letter-spacing: -0.045em;
-    padding-right: 10px;
     white-space: nowrap;
-
     color: #e66a00;
-
     background: linear-gradient(
       115deg,
       #c03900 0%,
@@ -262,154 +192,114 @@
       #c63b00 85%,
       #e36b00 100%
     );
-
     background-size: 220% 100%;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-
     animation: lb-xmas-shimmer 8s linear 2s infinite;
   }
-
-  /* Hat attached to the first letter */
 
   .lb-xmas-hat {
     position: absolute;
     z-index: 2;
-
     display: block;
-
     width: 35%;
     height: auto;
-
     left: -9%;
     top: -77%;
-
     overflow: visible;
-
     transform: rotate(-15deg);
     transform-origin: 65% 85%;
-
     filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.08));
-
     animation: lb-xmas-hat-enter 1s ease 0.8s both;
   }
 
-  /* ==========================================
-     GOLDEN UNDERLINE
-  ========================================== */
+  /* GOLDEN UNDERLINE */
 
   .lb-xmas-title-line {
     display: block;
-
     width: 94%;
     max-width: 570px;
     height: auto;
-
     margin: -1px auto 0;
-
     color: var(--xmas-gold);
 
     path:first-child {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-
       animation: lb-xmas-draw 1.4s ease 0.9s forwards;
     }
   }
 
-  /* ==========================================
-     HOLLY
-  ========================================== */
+  /* HOLLY */
 
   .lb-xmas-holly-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 100%;
     margin: 5px 0 12px;
-
     animation: lb-xmas-enter 0.9s ease 1.1s both;
   }
 
   .lb-xmas-holly {
     display: block;
-
     width: clamp(55px, 16cqw, 95px);
     height: auto;
   }
 
-  /* ==========================================
-     MESSAGE - FORCE CENTER ALIGNMENT
-  ========================================== */
+  /* MESSAGE */
 
   .lb-xmas-message {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     width: 100%;
     margin: 0;
     padding: 0;
-
     text-align: center !important;
-
     animation: lb-xmas-enter 1s ease 1.25s both;
 
     p {
       display: block;
-
       width: 100%;
       margin: 0 0 12px;
       padding: 0;
-
       color: #414141;
-
       font-family: inherit;
       font-size: clamp(19px, 5.2cqw, 32px);
       font-weight: 500;
       line-height: 1.35;
-
       text-align: center !important;
     }
 
     strong {
       display: block;
-
       width: 100%;
       margin: 0;
       padding: 0;
-
       color: #df5300;
-
       font-family: inherit;
       font-size: clamp(16px, 4.4cqw, 27px);
       font-weight: 800;
       line-height: 1.4;
-
       text-align: center !important;
     }
   }
 
-  /* ==========================================
-     SMALL DECORATIVE DIVIDER
-  ========================================== */
+  /* DECORATIVE DIVIDER */
 
   .lb-xmas-divider {
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 12px;
-
     width: 65%;
     margin: 20px auto 14px;
 
     span {
       flex: 1;
       height: 1px;
-
       background: linear-gradient(90deg, transparent, #dca54c);
 
       &:last-child {
@@ -419,79 +309,56 @@
 
     i {
       color: #e58a00;
-
       font-size: 22px;
       font-style: normal;
       line-height: 1;
-
       animation: lb-xmas-twinkle 3s ease-in-out infinite;
     }
   }
 
   .lb-xmas-signature {
     display: block;
-
     width: 90%;
     max-width: 440px;
-
     margin: 0 auto;
     padding: 0;
-
     color: #777777;
-
     font-family: inherit;
     font-size: clamp(12px, 2.8cqw, 16px);
     font-weight: 400;
     line-height: 1.6;
-
     text-align: center !important;
-
     animation: lb-xmas-enter 1s ease 1.5s both;
   }
 
-  /* ==========================================
-     RIGHT SIDE ARTWORK
-  ========================================== */
+  /* RIGHT SIDE ARTWORK */
 
   .lb-xmas-artwork {
     position: relative;
     z-index: 1;
-
     display: flex;
     align-items: center;
     justify-content: flex-end;
-
     align-self: stretch;
-
     width: 100%;
     min-width: 0;
-
     padding: 0;
-
     pointer-events: none;
-
     animation: lb-xmas-artwork-enter 1.4s ease both;
   }
 
   .lb-xmas-artwork-frame {
     position: relative;
-
     width: 100%;
     aspect-ratio: 1648 / 928;
-
     margin: 0;
-
     overflow: hidden;
-
-    /* Fade only the extreme left edge */
-
     mask-image: linear-gradient(
       90deg,
       transparent 0%,
       #000000 9%,
       #000000 100%
     );
-
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0%,
@@ -502,75 +369,54 @@
 
   .lb-xmas-image {
     display: block;
-
     width: 100%;
     height: auto;
-
     max-width: none;
-
     margin: 0;
     padding: 0;
-
     object-fit: contain;
     object-position: center;
-
     border: 0;
     border-radius: 0;
-
     user-select: none;
     image-rendering: auto;
   }
 
-  /* ==========================================
-     CHRISTMAS STAR GLOW
-  ========================================== */
+  /* STAR GLOW */
 
   .lb-xmas-star-glow {
     position: absolute;
     z-index: 2;
-
     left: 84%;
     top: 21%;
-
     width: 22%;
     aspect-ratio: 1;
-
     border-radius: 50%;
-
     background: radial-gradient(
       circle,
       rgba(255, 248, 190, 0.55),
       rgba(255, 193, 30, 0.12) 40%,
       transparent 70%
     );
-
     mix-blend-mode: screen;
-
     transform: translate(-50%, -50%);
-
     animation: lb-xmas-star-pulse 4s ease-in-out infinite;
   }
 
-  /* ==========================================
-     GOLDEN SPARKLES
-  ========================================== */
+  /* GOLDEN SPARKLES */
 
   .lb-xmas-lights {
     position: absolute;
     z-index: 3;
     inset: 0;
-
     pointer-events: none;
   }
 
   .lb-xmas-light {
     position: absolute;
-
     width: var(--size);
     height: var(--size);
-
     background: #fffbdc;
-
     clip-path: polygon(
       50% 0%,
       59% 40%,
@@ -581,40 +427,29 @@
       0% 50%,
       41% 40%
     );
-
     animation: lb-xmas-twinkle var(--duration) ease-in-out var(--delay) infinite;
   }
 
-  /* ==========================================
-     SNOWFALL
-  ========================================== */
+  /* SNOWFALL */
 
   .lb-xmas-snow {
     position: absolute;
     z-index: 6;
-
     inset: 0;
-
     overflow: hidden;
     pointer-events: none;
   }
 
   .lb-xmas-snowflake {
     position: absolute;
-
     left: var(--x);
     top: -12px;
-
     width: var(--size);
     height: var(--size);
-
     border-radius: 50%;
     background: #ffffff;
-
     box-shadow: 0 0 3px rgba(155, 185, 215, 0.55);
-
     opacity: var(--alpha);
-
     animation: lb-xmas-snow-fall var(--duration) linear var(--delay) infinite;
   }
 }
@@ -628,7 +463,6 @@
     opacity: 0;
     transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -645,7 +479,6 @@
   from {
     background-position: 220% center;
   }
-
   to {
     background-position: 0% center;
   }
@@ -656,7 +489,6 @@
     opacity: 0;
     transform: translateY(-15px) rotate(-25deg);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) rotate(-15deg);
@@ -668,7 +500,6 @@
     opacity: 0;
     transform: translateX(12px);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);
@@ -681,7 +512,6 @@
     opacity: 0.35;
     transform: translate(-50%, -50%) scale(0.9);
   }
-
   50% {
     opacity: 0.85;
     transform: translate(-50%, -50%) scale(1.1);
@@ -694,7 +524,6 @@
     opacity: 0.25;
     transform: scale(0.65);
   }
-
   50% {
     opacity: 1;
     transform: scale(1.15);
@@ -705,7 +534,6 @@
   from {
     transform: translate3d(0, -12px, 0);
   }
-
   to {
     transform: translate3d(var(--drift), 110vh, 0);
   }
@@ -724,140 +552,6 @@
     .lb-xmas-content {
       padding-left: 90px;
       padding-right: 20px;
-    }
-  }
-}
-
-/* ==========================================
-   TABLET
-========================================== */
-
-@media (min-width: 768px) and (max-width: 1100px) {
-  .lb-xmas {
-    .lb-xmas-layout {
-      grid-template-columns:
-        minmax(0, 43fr)
-        minmax(0, 57fr);
-
-      min-height: 440px;
-    }
-
-    .lb-xmas-content {
-      padding: 25px 10px 25px 45px;
-    }
-
-    .lb-xmas-eyebrow {
-      letter-spacing: 0.1em;
-
-      span {
-        flex-basis: 12px;
-      }
-    }
-
-    .lb-xmas-signature {
-      width: 100%;
-    }
-  }
-}
-
-/* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width: 767px) {
-  .lb-xmas {
-    .lb-xmas-slogan {
-      padding: 18px 14px 0;
-
-      h2 {
-        font-size: clamp(17px, 4.4vw, 28px);
-        line-height: 1.3;
-      }
-    }
-
-    .lb-xmas-slogan-line {
-      width: 96%;
-      height: 17px;
-    }
-
-    .lb-xmas-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-
-      min-height: 0;
-    }
-
-    .lb-xmas-content {
-      padding: 28px 24px 12px;
-    }
-
-    .lb-xmas-content-inner {
-      max-width: 480px;
-    }
-
-    .lb-xmas-eyebrow {
-      margin-bottom: 18px;
-
-      font-size: 10px;
-      letter-spacing: 0.13em;
-    }
-
-    .lb-xmas-merry {
-      font-size: clamp(26px, 8cqw, 42px);
-      margin-bottom: 12px;
-    }
-
-    .lb-xmas-title {
-      font-size: clamp(32px, 14cqw, 70px);
-    }
-
-    .lb-xmas-hat {
-      width: 19%;
-      top: -44%;
-    }
-
-    .lb-xmas-title-line {
-      width: 90%;
-    }
-
-    .lb-xmas-holly-wrap {
-      margin: 2px 0 10px;
-    }
-
-    .lb-xmas-message {
-      p {
-        font-size: 20px;
-      }
-
-      strong {
-        font-size: 18px;
-      }
-    }
-
-    .lb-xmas-divider {
-      margin: 15px auto 10px;
-    }
-
-    .lb-xmas-signature {
-      font-size: 13px;
-    }
-
-    .lb-xmas-artwork {
-      width: 100%;
-      padding: 0;
-      margin: 0;
-    }
-
-    .lb-xmas-artwork-frame {
-      width: 100%;
-
-      mask-image: linear-gradient(180deg, transparent, #000000 7%);
-
-      -webkit-mask-image: linear-gradient(180deg, transparent, #000000 7%);
-    }
-
-    .lb-xmas-snowflake:nth-child(n + 23) {
-      display: none;
     }
   }
 }
@@ -887,9 +581,11 @@
   }
 }
 
-/* Wait for the homepage logo animation. */
+/* Wait for homepage logo animation */
+
 .lb-xmas.lb-xmas-animation-waiting {
   visibility: hidden;
+
   &,
   *,
   *::before,
@@ -900,6 +596,7 @@
 
 .lb-xmas.lb-xmas-animation-ready {
   visibility: visible;
+
   &,
   *,
   *::before,
@@ -908,7 +605,10 @@
   }
 }
 
-/* Premium continuous motion — original layout retained. */
+/* ==========================================
+   PREMIUM CONTINUOUS MOTION
+========================================== */
+
 .lb-xmas {
   .lb-xmas-slogan h2 {
     background: linear-gradient(110deg, #ed6500 35%, #ffb52b 48%, #ed6500 62%);
@@ -920,29 +620,35 @@
       lb-xmas-enter 1s ease both,
       lb-xmas-gold-flow 9s linear 1s infinite;
   }
+
   .lb-xmas-title {
     animation: lb-xmas-gold-flow 7s linear 2s infinite;
   }
+
   .lb-xmas-hat {
     animation:
       lb-xmas-hat-enter 1s ease 0.8s both,
       lb-xmas-hat-sway 5s ease-in-out 1.8s infinite;
   }
+
   .lb-xmas-holly {
     animation: lb-xmas-holly-float 4.5s ease-in-out infinite;
   }
+
   .lb-xmas-title-line {
     path:first-child {
       animation:
         lb-xmas-draw 1.4s ease 0.9s forwards,
         lb-xmas-line-glow 4s ease-in-out 2.3s infinite;
     }
+
     path:last-child {
       transform-box: fill-box;
       transform-origin: center;
       animation: lb-xmas-twinkle 3.5s ease-in-out infinite;
     }
   }
+
   .lb-xmas-message strong {
     background: linear-gradient(110deg, #df5300 35%, #f5a300 48%, #df5300 62%);
     background-size: 250% 100%;
@@ -951,10 +657,12 @@
     -webkit-text-fill-color: transparent;
     animation: lb-xmas-gold-flow 10s linear infinite;
   }
+
   .lb-xmas-image {
     transform-origin: 78% 65%;
     animation: lb-xmas-cinematic 22s ease-in-out infinite;
   }
+
   .lb-xmas-artwork-shine {
     position: absolute;
     inset: 0;
@@ -970,11 +678,13 @@
     mix-blend-mode: screen;
     animation: lb-xmas-gold-flow 12s linear infinite;
   }
+
   .lb-xmas-dust {
     position: absolute;
     inset: 0;
     z-index: 4;
     pointer-events: none;
+
     span {
       position: absolute;
       width: var(--dust-size);
@@ -986,6 +696,7 @@
         infinite;
     }
   }
+
   .lb-xmas-ambient {
     position: absolute;
     inset: 0;
@@ -998,16 +709,22 @@
     );
     animation: lb-xmas-ambient-pulse 8s ease-in-out infinite;
   }
+
   .lb-xmas-snow {
     container-type: size;
   }
+
   .lb-xmas-snowflake {
     animation-name: lb-xmas-snow-full;
+
     &:nth-child(3n) {
       background: #f5faff;
     }
   }
 }
+
+/* Motion keyframes */
+
 @keyframes lb-xmas-gold-flow {
   from {
     background-position: 100% center;
@@ -1016,6 +733,7 @@
     background-position: -150% center;
   }
 }
+
 @keyframes lb-xmas-hat-sway {
   0%,
   100% {
@@ -1025,6 +743,7 @@
     transform: rotate(-10deg) translateY(-2px);
   }
 }
+
 @keyframes lb-xmas-holly-float {
   0%,
   100% {
@@ -1034,6 +753,7 @@
     transform: translateY(-4px);
   }
 }
+
 @keyframes lb-xmas-line-glow {
   0%,
   100% {
@@ -1043,6 +763,7 @@
     filter: drop-shadow(0 0 3px #ffc34d);
   }
 }
+
 @keyframes lb-xmas-cinematic {
   0%,
   100% {
@@ -1052,6 +773,7 @@
     transform: scale(1.018);
   }
 }
+
 @keyframes lb-xmas-dust-rise {
   0% {
     opacity: 0;
@@ -1068,6 +790,7 @@
     transform: translate3d(var(--dust-drift), -65px, 0) scale(0.3);
   }
 }
+
 @keyframes lb-xmas-ambient-pulse {
   0%,
   100% {
@@ -1077,6 +800,7 @@
     opacity: 0.8;
   }
 }
+
 @keyframes lb-xmas-snow-full {
   from {
     transform: translate3d(0, -12px, 0);
@@ -1085,43 +809,32 @@
     transform: translate3d(var(--drift), calc(100cqh + 24px), 0);
   }
 }
-@media (max-width: 767px) {
-  .lb-xmas .lb-xmas-dust span:nth-child(n + 10) {
-    display: none;
-  }
-  .lb-xmas .lb-xmas-image {
-    animation: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lb-xmas {
-    .lb-xmas-dust,
-    .lb-xmas-artwork-shine,
-    .lb-xmas-ambient {
-      display: none;
-    }
-  }
-}
 
 /* ==========================================
-   SINGLE IMAGE HERO - FINAL HEIGHT FIX
+   SINGLE IMAGE HERO - DESKTOP
+   Original desktop composition preserved
 ========================================== */
+
 .lb-xmas.lb-xmas {
   --xmas-navbar-height: 80px;
+
   position: relative;
   isolation: isolate;
   width: 100% !important;
   max-width: 100% !important;
+
   height: min(
     56.31vw,
     calc(100vh - var(--xmas-navbar-height)),
     850px
   ) !important;
+
   height: min(
     56.31vw,
     calc(100svh - var(--xmas-navbar-height)),
     850px
   ) !important;
+
   min-height: 0 !important;
   max-height: 850px !important;
   aspect-ratio: auto !important;
@@ -1153,43 +866,42 @@
     animation: none !important;
     transform: none !important;
   }
+
   .lb-xmas-artwork {
     z-index: 0;
   }
+
   img.lb-xmas-image {
     position: absolute !important;
     display: block !important;
-
     width: 80% !important;
     height: 100% !important;
-
     top: 0 !important;
     bottom: 0 !important;
     left: auto !important;
     right: 0 !important;
-
     max-width: 80% !important;
     max-height: 100% !important;
-
     object-fit: fill !important;
     object-position: right center !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     transform: none !important;
     animation: none !important;
   }
+
   .lb-xmas-slogan {
     position: absolute !important;
     inset: 2.5% 0 auto !important;
     z-index: 10;
+
     h2 {
       font-size: min(2.5vw, 6cqh, 48px);
       line-height: 1.15;
       margin: 0;
     }
   }
+
   .lb-xmas-slogan h2,
   .lb-xmas-eyebrow,
   .lb-xmas-heading,
@@ -1202,6 +914,7 @@
     font-weight: 900 !important;
     font-style: italic !important;
   }
+
   .lb-xmas-slogan h2,
   .lb-xmas-title,
   .lb-xmas-message strong {
@@ -1210,12 +923,14 @@
     background: none !important;
     animation: lb-xmas-enter 0.8s ease both;
   }
+
   .lb-xmas-slogan-line {
     color: #d76a00 !important;
     width: 80%;
     height: min(18px, 2.5cqh);
     margin: 5px auto 0;
   }
+
   .lb-xmas-content {
     position: absolute !important;
     top: 14% !important;
@@ -1228,33 +943,39 @@
     container-type: inline-size;
     background: transparent !important;
   }
+
   .lb-xmas-content-inner {
     width: 100%;
     max-width: none;
     padding: 0;
     gap: 0;
   }
+
   .lb-xmas-eyebrow {
     color: #80531c !important;
     font-size: 2.6cqw;
     margin-bottom: 1.5cqw;
   }
+
   .lb-xmas-merry {
     color: #a63c00 !important;
     font-size: 8.5cqw;
     margin-bottom: 1.5cqw;
   }
+
   .lb-xmas-title-wrap {
     position: relative;
     display: inline-block;
     width: fit-content;
     max-width: 100%;
   }
+
   .lb-xmas-title {
     font-size: 13.5cqw;
     line-height: 1.1;
     padding-right: 4px;
   }
+
   svg.lb-xmas-hat {
     position: absolute;
     width: 22% !important;
@@ -1263,6 +984,7 @@
     left: -5%;
     top: -55%;
   }
+
   svg.lb-xmas-title-line {
     display: block;
     width: 90% !important;
@@ -1270,46 +992,56 @@
     color: #d99a00 !important;
     margin: 0 auto;
   }
+
   .lb-xmas-holly-wrap {
     margin: 0.5cqw 0 1cqw;
   }
+
   svg.lb-xmas-holly {
     display: block;
     width: 10cqw !important;
     max-width: 55px !important;
     height: auto !important;
   }
+
   .lb-xmas-message p {
     color: #343434 !important;
     font-size: 4.5cqw;
     line-height: 1.3;
     margin-bottom: 1.5cqw;
   }
+
   .lb-xmas-message strong {
     font-size: 3.9cqw;
     line-height: 1.3;
   }
+
   .lb-xmas-divider {
     margin: 1.5cqw auto;
+
     i {
       font-size: 3.5cqw;
     }
   }
+
   .lb-xmas-signature {
     color: #494949 !important;
     font-size: 2.8cqw;
     line-height: 1.35;
     width: 90%;
   }
+
   .lb-xmas-message,
   .lb-xmas-signature {
     text-shadow:
       0 0 5px #fff,
       0 0 10px #fff;
   }
+
   .lb-xmas-ambient {
     display: none;
   }
+
   .lb-xmas-snow,
   .lb-xmas-lights,
   .lb-xmas-dust,
@@ -1321,10 +1053,16 @@
     overflow: hidden;
     pointer-events: none;
   }
+
   .lb-xmas-snow {
     z-index: 12;
   }
 }
+
+/* ==========================================
+   TABLET: 768px - 1100px
+========================================== */
+
 @media (min-width: 768px) and (max-width: 1100px) {
   .lb-xmas.lb-xmas {
     .lb-xmas-content {
@@ -1332,55 +1070,526 @@
       left: 3% !important;
       width: min(32%, 68cqh) !important;
     }
-    .lb-xmas-slogan h2 {
-      font-size: min(2.8vw, 6cqh);
-    }
-  }
-}
-@media (max-width: 767px) {
-  .lb-xmas.lb-xmas {
-    height: 56.31vw !important;
-    max-height: none !important;
+
     .lb-xmas-slogan {
-      top: 2% !important;
+      padding: 0 15px !important;
+
       h2 {
-        font-size: 3.5vw;
+        font-size: min(2.8vw, 6cqh, 36px) !important;
       }
     }
+
     .lb-xmas-slogan-line {
-      height: 8px;
-      margin-top: 0;
+      width: 75%;
+      height: min(15px, 2.5cqh);
     }
-    .lb-xmas-content {
-      top: 14% !important;
-      left: 3% !important;
-      width: 34% !important;
-    }
+
     .lb-xmas-eyebrow {
-      font-size: 2.8cqw;
-      letter-spacing: 0.06em;
+      font-size: 2.5cqw;
+      letter-spacing: 0.08em;
+
       span {
-        flex-basis: 5px;
+        flex-basis: 12px;
       }
     }
+
     .lb-xmas-merry {
-      font-size: 9cqw;
+      font-size: 8cqw;
     }
+
     .lb-xmas-title {
-      font-size: 14cqw;
+      font-size: 12.5cqw;
     }
+
     .lb-xmas-message p {
-      font-size: 4.8cqw;
-    }
-    .lb-xmas-message strong {
       font-size: 4.2cqw;
     }
+
+    .lb-xmas-message strong {
+      font-size: 3.7cqw;
+    }
+
     .lb-xmas-signature {
-      font-size: 3cqw;
+      width: 100%;
+      font-size: 2.6cqw;
+    }
+
+    .lb-xmas-hat {
+      width: 21%;
+    }
+
+    .lb-xmas-holly {
+      width: 9cqw;
     }
   }
 }
+
+/* ==========================================
+   MOBILE: 481px - 767px
+========================================== */
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .lb-xmas.lb-xmas {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    container-type: normal !important;
+    overflow: hidden !important;
+
+    .lb-xmas-slogan {
+      position: relative !important;
+      inset: auto !important;
+      width: 100%;
+      padding: 22px 20px 0 !important;
+
+      h2 {
+        font-size: clamp(22px, 4vw, 30px) !important;
+        line-height: 1.2;
+      }
+    }
+
+    .lb-xmas-slogan-line {
+      width: 90%;
+      height: 15px;
+      margin-top: 5px;
+    }
+
+    .lb-xmas-layout {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+
+    .lb-xmas-content {
+      position: relative !important;
+      inset: auto !important;
+      order: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+      max-width: none !important;
+      padding: 32px 35px 20px !important;
+      margin: 0 !important;
+      transform: none !important;
+      container-type: inline-size;
+    }
+
+    .lb-xmas-content-inner {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .lb-xmas-eyebrow {
+      font-size: clamp(10px, 2.2cqw, 13px);
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+
+      span {
+        flex-basis: 18px;
+      }
+    }
+
+    .lb-xmas-merry {
+      font-size: clamp(34px, 8cqw, 48px) !important;
+      margin-bottom: 10px;
+    }
+
+    .lb-xmas-title {
+      font-size: clamp(48px, 13cqw, 76px) !important;
+      padding-right: 8px;
+    }
+
+    .lb-xmas-hat {
+      width: 21% !important;
+      max-width: 85px !important;
+      top: -48% !important;
+      left: -6% !important;
+    }
+
+    .lb-xmas-title-line {
+      width: 92% !important;
+      max-width: 420px;
+    }
+
+    .lb-xmas-holly-wrap {
+      margin: 5px 0 12px;
+    }
+
+    .lb-xmas-holly {
+      width: clamp(60px, 13cqw, 85px) !important;
+    }
+
+    .lb-xmas-message p {
+      font-size: clamp(19px, 4.8cqw, 25px) !important;
+      margin-bottom: 10px;
+    }
+
+    .lb-xmas-message strong {
+      font-size: clamp(17px, 4.2cqw, 22px) !important;
+    }
+
+    .lb-xmas-divider {
+      width: 65%;
+      margin: 16px auto 12px;
+
+      i {
+        font-size: 20px;
+      }
+    }
+
+    .lb-xmas-signature {
+      width: 95%;
+      font-size: clamp(12px, 2.8cqw, 15px) !important;
+    }
+
+    .lb-xmas-artwork {
+      position: relative !important;
+      inset: auto !important;
+      order: 2;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .lb-xmas-artwork-frame {
+      position: relative !important;
+      inset: auto !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1648 / 928 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 7%,
+        #000 100%
+      ) !important;
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 7%,
+        #000 100%
+      ) !important;
+    }
+
+    img.lb-xmas-image {
+      position: relative !important;
+      inset: auto !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .lb-xmas-star-glow {
+      left: 75%;
+      top: 20%;
+      width: 20%;
+    }
+
+    .lb-xmas-snow {
+      position: absolute !important;
+      inset: 0 !important;
+    }
+
+    .lb-xmas-snowflake:nth-child(n + 23) {
+      display: none;
+    }
+
+    .lb-xmas-dust span:nth-child(n + 10) {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE: 360px - 480px
+========================================== */
+
+@media (min-width: 360px) and (max-width: 480px) {
+  .lb-xmas.lb-xmas {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    container-type: normal !important;
+
+    .lb-xmas-slogan {
+      position: relative !important;
+      inset: auto !important;
+      padding: 34px 14px 0 !important;
+
+      h2 {
+        font-size: clamp(19px, 5vw, 24px) !important;
+      }
+    }
+
+    .lb-xmas-slogan-line {
+      width: 94%;
+      height: 12px;
+    }
+
+    .lb-xmas-layout {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    .lb-xmas-content {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      padding: 28px 24px 16px !important;
+      container-type: inline-size;
+    }
+
+    .lb-xmas-eyebrow {
+      font-size: 10px !important;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .lb-xmas-eyebrow span {
+      flex-basis: 12px;
+    }
+
+    .lb-xmas-merry {
+      font-size: clamp(29px, 9cqw, 39px) !important;
+    }
+
+    .lb-xmas-title {
+      font-size: clamp(42px, 14cqw, 62px) !important;
+    }
+
+    .lb-xmas-hat {
+      width: 20% !important;
+      top: -45% !important;
+    }
+
+    .lb-xmas-message p {
+      font-size: clamp(18px, 5.2cqw, 22px) !important;
+    }
+
+    .lb-xmas-message strong {
+      font-size: clamp(16px, 4.5cqw, 19px) !important;
+    }
+
+    .lb-xmas-signature {
+      font-size: 12px !important;
+    }
+
+    .lb-xmas-artwork {
+      position: relative !important;
+      inset: auto !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      animation: none !important;
+    }
+
+    .lb-xmas-artwork-frame {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1648 / 928 !important;
+      mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 7%,
+        #000 100%
+      ) !important;
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 7%,
+        #000 100%
+      ) !important;
+    }
+
+    img.lb-xmas-image {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .lb-xmas-snowflake:nth-child(n + 23) {
+      display: none;
+    }
+
+    .lb-xmas-dust span:nth-child(n + 10) {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE: BELOW 360px
+========================================== */
+
+@media (max-width: 359px) {
+  .lb-xmas.lb-xmas {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    container-type: normal !important;
+
+    .lb-xmas-slogan {
+      position: relative !important;
+      inset: auto !important;
+      padding: 18px 12px 0 !important;
+
+      h2 {
+        font-size: 18px !important;
+      }
+    }
+
+    .lb-xmas-layout {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    .lb-xmas-content {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      padding: 25px 18px 14px !important;
+      container-type: inline-size;
+    }
+
+    .lb-xmas-eyebrow {
+      font-size: 9px !important;
+      letter-spacing: 0.07em;
+    }
+
+    .lb-xmas-merry {
+      font-size: 29px !important;
+    }
+
+    .lb-xmas-title {
+      font-size: 42px !important;
+    }
+
+    .lb-xmas-hat {
+      width: 19% !important;
+      top: -42% !important;
+    }
+
+    .lb-xmas-message p {
+      font-size: 17px !important;
+    }
+
+    .lb-xmas-message strong {
+      font-size: 15px !important;
+    }
+
+    .lb-xmas-signature {
+      font-size: 11px !important;
+    }
+
+    .lb-xmas-artwork {
+      position: relative !important;
+      inset: auto !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      animation: none !important;
+    }
+
+    .lb-xmas-artwork-frame {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1648 / 928 !important;
+    }
+
+    img.lb-xmas-image {
+      position: relative !important;
+      inset: auto !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .lb-xmas-snowflake:nth-child(n + 23) {
+      display: none;
+    }
+
+    .lb-xmas-dust span:nth-child(n + 10) {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION - ALL DEVICES
+========================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  .lb-xmas,
   .lb-xmas.lb-xmas {
     *,
     *::before,
@@ -1388,9 +1597,39 @@
       animation: none !important;
       transition: none !important;
     }
+
     .lb-xmas-slogan-line path,
     .lb-xmas-title-line path {
       stroke-dashoffset: 0 !important;
     }
+
+    .lb-xmas-snow,
+    .lb-xmas-lights,
+    .lb-xmas-dust,
+    .lb-xmas-artwork-shine,
+    .lb-xmas-ambient {
+      display: none !important;
+    }
   }
+}
+/* Remove the hard vertical edge on the Christmas hero artwork */
+.lb-xmas.lb-xmas .lb-xmas-artwork img {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 1%,
+    #000 18%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 7%,
+    #000 18%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
