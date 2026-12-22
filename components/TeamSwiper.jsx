@@ -14,7 +14,6 @@ import "./TeamCard/TeamMemberCard.scss";
 /*                              Configuration                                 */
 /* -------------------------------------------------------------------------- */
 
-// Team grouping configuration
 const TEAM_GROUPS = {
   ceoDirector: {
     title: "CEO & Director",
@@ -37,17 +36,8 @@ const TEAM_GROUPS = {
       "Operations Manager",
     ],
   },
-  liaisoningLicensing: {
-    title: "Liaisoning and Licensing",
-    designations: [
-      "Liaison",
-      "Licensing",
-      "Compliance",
-      "Regulatory",
-      "Liaison Officer",
-      "Licensing Manager",
-    ],
-  },
+  // Kept BELOW projectCoordinator so "MGL Liaison Co-ordinator"
+  // is still claimed by Project Coordinator if that's your intent.
   chiefOfficers: {
     title: "Chief Officers",
     designations: [
@@ -58,8 +48,7 @@ const TEAM_GROUPS = {
     ],
   },
   adminArchitecture: {
-    // title: "Admin & Architect",
-    title: "Admin & Human Resources",
+    title: "Admin",
     designations: [
       "Admin",
       "Architecture",
@@ -69,7 +58,6 @@ const TEAM_GROUPS = {
       "Facilities",
       "Senior Architect",
       "Architectural Designer",
-      "Human Resources",
     ],
   },
   informationTechnologySales: {
@@ -97,14 +85,34 @@ const TEAM_GROUPS = {
       "Coordinator",
     ],
   },
+  liaisoningLicensing: {
+    title: "Liaisoning and Licensing",
+    designations: [
+      "Liaison",
+      "Licensing",
+      "Compliance",
+      "Regulatory",
+      "Liaison Officer",
+      "Licensing Manager",
+    ],
+  },
 };
 
 /**
- * Priority ordering for specific groups.
- * Members whose names match these entries (case-insensitive, partial match)
- * will be placed at the top of their group, in the order listed here.
- * All other members retain their original relative order.
+ * STRICT VISUAL RENDERING ORDER
+ * This guarantees the UI displays in this exact order,
+ * completely independent of the TEAM_GROUPS object key order.
  */
+const GROUP_RENDER_ORDER = [
+  "ceoDirector",
+  "headOperationGeneralManager",
+  "liaisoningLicensing", // 3rd row
+  "chiefOfficers",
+  "adminArchitecture",
+  "informationTechnologySales",
+  "projectCoordinator",
+];
+
 const GROUP_PRIORITY_NAMES = {
   adminArchitecture: ["arjun", "akshay"],
 };
@@ -113,24 +121,14 @@ const GROUP_PRIORITY_NAMES = {
 /*                              Helper Functions                              */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Normalizes a string for case-insensitive comparison.
- */
 const normalize = (value) => (value || "").toString().trim().toLowerCase();
 
-/**
- * Checks whether a member's designation matches any of the given designations.
- */
 const matchesDesignation = (memberDesignation, designations) => {
   const normalized = normalize(memberDesignation);
   if (!normalized) return false;
   return designations.some((d) => normalized.includes(normalize(d)));
 };
 
-/**
- * Sorts a group's members so that priority names appear first, in the
- * exact order specified. Non-priority members keep their original order.
- */
 const applyPriorityOrdering = (members, priorityNames) => {
   if (!Array.isArray(members) || members.length === 0) return members;
   if (!Array.isArray(priorityNames) || priorityNames.length === 0)
@@ -159,7 +157,6 @@ export default function TeamSection() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  /* --------------------------- Fetch Team Data ---------------------------- */
   useEffect(() => {
     const controller = new AbortController();
 
@@ -195,22 +192,20 @@ export default function TeamSection() {
     };
 
     fetchTeam();
-
     return () => controller.abort();
   }, []);
 
-  /* --------------------------- Group Team Data ---------------------------- */
   const groupedTeam = useMemo(() => {
     if (!Array.isArray(teamData) || teamData.length === 0) return {};
 
     const grouped = {};
 
-    // Initialize groups
+    // 1. Initialize all groups
     Object.keys(TEAM_GROUPS).forEach((key) => {
       grouped[key] = [];
     });
 
-    // Assign members to groups
+    // 2. Assign members (Order in TEAM_GROUPS determines "first claim" on overlaps)
     teamData.forEach((member) => {
       const designation = member?.designation || "";
       let assigned = false;
@@ -219,7 +214,7 @@ export default function TeamSection() {
         if (matchesDesignation(designation, group.designations)) {
           grouped[key].push(member);
           assigned = true;
-          break;
+          break; // Stops at first match
         }
       }
 
@@ -229,41 +224,33 @@ export default function TeamSection() {
       }
     });
 
-    // Apply priority ordering per group
+    // 3. Apply priority ordering per group
     Object.entries(GROUP_PRIORITY_NAMES).forEach(([groupKey, names]) => {
       if (grouped[groupKey]?.length) {
         grouped[groupKey] = applyPriorityOrdering(grouped[groupKey], names);
       }
     });
 
-    // Remove empty groups
-    Object.keys(grouped).forEach((key) => {
-      if (!grouped[key] || grouped[key].length === 0) {
-        delete grouped[key];
+    // 4. Build the final object strictly following GROUP_RENDER_ORDER
+    const orderedGroupedTeam = {};
+    GROUP_RENDER_ORDER.forEach((key) => {
+      if (grouped[key] && grouped[key].length > 0) {
+        orderedGroupedTeam[key] = grouped[key];
       }
     });
 
-    return grouped;
+    // Add "other" at the very end if it exists
+    if (grouped.other && grouped.other.length > 0) {
+      orderedGroupedTeam.other = grouped.other;
+    }
+
+    return orderedGroupedTeam;
   }, [teamData]);
 
-  /* ---------------------------- Group Title ------------------------------- */
   const getGroupTitle = useCallback((groupKey) => {
     return TEAM_GROUPS[groupKey]?.title || groupKey;
   }, []);
 
-  /* ---------- Error ---------- */
-  if (error) {
-    return (
-      <ApiError
-        title="Team Information Unavailable"
-        message="We couldn't load our team directory right now. Please try again in a moment."
-        onRetry={handleRetry}
-        statusCode={statusCode}
-        statusTone="warning"
-      />
-    );
-  }
-  /* ------------------------------- Render --------------------------------- */
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
@@ -274,9 +261,13 @@ export default function TeamSection() {
 
   if (error) {
     return (
-      <div className="flex justify-center items-center min-h-[400px]">
-        <p className="text-red-500 text-sm">Failed to load team members.</p>
-      </div>
+      <ApiError
+        title="Team Information Unavailable"
+        message="We couldn't load our team directory right now. Please try again in a moment."
+        onRetry={() => window.location.reload()}
+        statusCode={500}
+        statusTone="warning"
+      />
     );
   }
 
@@ -307,7 +298,7 @@ export default function TeamSection() {
               ))}
             </div>
 
-            {/* Mobile View - Department wise Slider (same card as desktop) */}
+            {/* Mobile View - Department wise Slider */}
             <div className="block md:hidden">
               <Swiper
                 modules={[Autoplay, A11y]}
