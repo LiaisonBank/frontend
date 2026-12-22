@@ -37,6 +37,17 @@ const TEAM_GROUPS = {
       "Operations Manager",
     ],
   },
+  liaisoningLicensing: {
+    title: "Liaisoning and Licensing",
+    designations: [
+      "Liaison",
+      "Licensing",
+      "Compliance",
+      "Regulatory",
+      "Liaison Officer",
+      "Licensing Manager",
+    ],
+  },
   chiefOfficers: {
     title: "Chief Officers",
     designations: [
@@ -48,7 +59,7 @@ const TEAM_GROUPS = {
   },
   adminArchitecture: {
     // title: "Admin & Architect",
-    title: "Admin",
+    title: "Admin & Human Resources",
     designations: [
       "Admin",
       "Architecture",
@@ -58,6 +69,7 @@ const TEAM_GROUPS = {
       "Facilities",
       "Senior Architect",
       "Architectural Designer",
+      "Human Resources",
     ],
   },
   informationTechnologySales: {
@@ -83,17 +95,6 @@ const TEAM_GROUPS = {
       "Project Lead",
       "Program Manager",
       "Coordinator",
-    ],
-  },
-  liaisoningLicensing: {
-    title: "Liaisoning and Licensing",
-    designations: [
-      "Liaison",
-      "Licensing",
-      "Compliance",
-      "Regulatory",
-      "Liaison Officer",
-      "Licensing Manager",
     ],
   },
 };
