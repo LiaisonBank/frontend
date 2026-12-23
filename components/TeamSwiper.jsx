@@ -48,7 +48,7 @@ const TEAM_GROUPS = {
     ],
   },
   adminArchitecture: {
-    title: "Admin",
+    title: "Admin & Human Resources",
     designations: [
       "Admin",
       "Architecture",
@@ -58,6 +58,7 @@ const TEAM_GROUPS = {
       "Facilities",
       "Senior Architect",
       "Architectural Designer",
+      "Human Resources",
     ],
   },
   informationTechnologySales: {
@@ -115,6 +116,14 @@ const GROUP_RENDER_ORDER = [
 
 const GROUP_PRIORITY_NAMES = {
   adminArchitecture: ["arjun", "akshay"],
+  informationTechnologySales: [
+    "information technology",
+    "it head",
+    "it manager",
+    "it",
+    "software engineer",
+    "sales",
+  ],
 };
 
 /* -------------------------------------------------------------------------- */
