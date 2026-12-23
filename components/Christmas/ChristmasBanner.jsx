@@ -22,7 +22,7 @@ const barlow = Barlow({
   display: "swap",
 });
 
-const BANNER_IMAGE = "/images/christmas/home-banner-without-watermark.png";
+const BANNER_IMAGE = "/images/christmas/home-banner-without-watermark-1.png";
 
 // ==========================================
 // SANTA HAT
