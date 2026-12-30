@@ -138,7 +138,8 @@ export default function Footer() {
                   <TelephoneFill size={16} className="contact-icon" />
 
                   <span className="contact-text">
-                    <a href="tel:+919769458515">+91 97694 58515</a>
+                    {/* <a href="tel:+919769458515">+91 97694 58515</a> */}
+                    <a href="tel:+917506161755">+91 75061 61755</a>
 
                     <span className="footer-sep"> / </span>
 
@@ -197,8 +198,10 @@ export default function Footer() {
 
       {/* Desktop Sticky Buttons */}
       <div id="sticky-icon" className="sticky-icon">
-        <a href="tel:+919769458515" target="_blank" className="callnow">
-          +91 97694 58515
+        {/* <a href="tel:+919769458515" target="_blank" className="callnow">
+          +91 97694 58515 */}
+        <a href="tel:+917506161755" target="_blank" className="callnow">
+          +91 75061 61755
           <i className="fi fi-sr-phone-flip"></i>
         </a>
 
@@ -237,7 +240,8 @@ export default function Footer() {
         <div className="container-fluid">
           <div className="row">
             <div className="col-3 callnow p-2">
-              <a href="tel:+919769458515" target="_blank">
+              {/* < href="tel:+919769458515" target="_blank"> */}
+              <a href="tel:+917506161755" target="_blank">
                 <i className="fi fi-sr-phone-flip"></i>
                 Call
               </a>
@@ -265,7 +269,8 @@ export default function Footer() {
       {/* Mobile Bottom Bar */}
       {!hideOnSitemap && (
         <div className="mobile-bar">
-          <a href="tel:+919769458515" className="mob-btn mob-call">
+          {/* <a href="tel:+919769458515" className="mob-btn mob-call"> */}
+          <a href="tel:+917506161755" className="mob-btn mob-call">
             <TelephoneFill size={18} />
             Call
           </a>

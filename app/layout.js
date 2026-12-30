@@ -130,7 +130,11 @@ export const metadata = {
   // FIX: Only emit google-site-verification when the env var is actually set,
   // instead of an empty content="" tag.
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
     : {}),
 };
 
@@ -188,7 +192,8 @@ const organizationSchema = {
   ],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+91-9769458515",
+    // telephone: "+91-9769458515",
+    telephone: "+91-7506161755",
     contactType: "customer support",
     areaServed: "IN",
     availableLanguage: [
@@ -212,7 +217,8 @@ const localBusinessSchema = {
   name: "Liaison Bank",
   image: `${siteUrl}/og-image.png`,
   url: siteUrl,
-  telephone: "+91-9769458515",
+  // telephone: "+91-9769458515",
+  telephone: "+91-7506161755",
   email: "ceo.desk@liaisonbank.com",
   priceRange: "$$",
   // FIX: link the local business to the parent org entity.
@@ -258,10 +264,10 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
-  "url": siteUrl,
-  "name": "Liaison Bank",
-  "publisher": { "@id": `${siteUrl}/#organization` },
-  "inLanguage": "en-IN",
+  url: siteUrl,
+  name: "Liaison Bank",
+  publisher: { "@id": `${siteUrl}/#organization` },
+  inLanguage: "en-IN",
 };
 
 // ======================================================
@@ -273,7 +279,11 @@ export default function RootLayout({ children }) {
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         {/* FIX: preconnect to the image CDN to cut LCP latency. */}
-        <link rel="preconnect" href="https://backend.liaisonbank.com" crossOrigin="" />
+        <link
+          rel="preconnect"
+          href="https://backend.liaisonbank.com"
+          crossOrigin=""
+        />
       </head>
       <body
         className={`${barlow.variable} ${barlow.className} antialiased flex min-h-screen flex-col bg-white text-gray-900`}
@@ -297,12 +307,12 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(localBusinessSchema),
           }}
         />
-          <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
-    }}
-  />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
+          }}
+        />
 
         {/*
           FIX: GTM + GA4 both loading is a double-firing risk.
