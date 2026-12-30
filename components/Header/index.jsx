@@ -408,6 +408,11 @@ export default function Header() {
      -------------------------------------------------------------------------- */
 
   const megaCloseTimerRef = useRef(null);
+  const activeMegaMenuRef = useRef(null);
+
+  useEffect(() => {
+    activeMegaMenuRef.current = activeMegaMenu;
+  }, [activeMegaMenu]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -423,6 +428,15 @@ export default function Header() {
 
       setIsSticky(true);
 
+      // ⛔ A mega menu is open → never hide the header.
+      // It will hide again on the next scroll event after the
+      // dropdown closes (closeMegaMenu clears the state).
+      if (activeMegaMenuRef.current) {
+        setIsVisible(true);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
       // Scrolling up → Show navbar
       if (currentScrollY < lastScrollY.current) {
         setIsVisible(true);
@@ -436,10 +450,7 @@ export default function Header() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   /* --------------------------------------------------------------------------
