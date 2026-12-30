@@ -3,7 +3,7 @@ name: Deploy Liaison Bank Frontend
 on:
   push:
     branches:
-      - akashpawar
+      - new-year
 
 jobs:
   deploy:
@@ -26,10 +26,10 @@ jobs:
             cd /root/frontend
 
             echo "Fetching latest code..."
-            git fetch origin akashpawar
+            git fetch origin new-year
 
             echo "Updating source code..."
-            git reset --hard origin/akashpawar
+            git reset --hard origin/new-year
 
             echo "Installing dependencies..."
             npm ci
