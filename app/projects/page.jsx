@@ -21,6 +21,7 @@ import useBodyClass from "@/components/useBodyClass";
 import MumbaiMap from "@/components/MumbaiMap/MumbaiMap";
 import ProjectDetails from "@/components/ProjectDetail/ProjectDetails";
 import CountUp from "@/hooks/Countup";
+import Image from "next/image";
 
 /* -------------------------------------------------------------------------- */
 /*                              API Configuration                              */
@@ -64,10 +65,7 @@ const PROJECTS_VIDEO = {
 function toAbsoluteUrl(path) {
   if (!path) return null;
 
-  if (
-    path.startsWith("http://") ||
-    path.startsWith("https://")
-  ) {
+  if (path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
 
@@ -91,9 +89,7 @@ function resolveFeaturedImage(project) {
     "";
 
   const imageUrl =
-    typeof raw === "object" && raw !== null
-      ? raw?.url || raw?.src || ""
-      : raw;
+    typeof raw === "object" && raw !== null ? raw?.url || raw?.src || "" : raw;
 
   if (!imageUrl) return "";
 
@@ -130,10 +126,7 @@ function isCompletedStatus(status) {
 
 function isInProgressStatus(status) {
   const normalized = normalizeProjectStatus(status);
-  return (
-    normalized === "in progress" ||
-    normalized === "inprogress"
-  );
+  return normalized === "in progress" || normalized === "inprogress";
 }
 
 function isUpcomingStatus(status) {
@@ -291,11 +284,9 @@ export default function ProjectsPage() {
   const [projectCounts, setProjectCounts] = useState(null);
   const [error, setError] = useState(null);
 
-  const [selectedProjectStatus, setSelectedProjectStatus] =
-    useState(null);
+  const [selectedProjectStatus, setSelectedProjectStatus] = useState(null);
   const [selectedProjects, setSelectedProjects] = useState([]);
-  const [isLoadingProjects, setIsLoadingProjects] =
-    useState(false);
+  const [isLoadingProjects, setIsLoadingProjects] = useState(false);
 
   const [projectsByStatus, setProjectsByStatus] = useState({
     completed: [],
@@ -388,9 +379,7 @@ export default function ProjectsPage() {
       });
 
       if (!response.ok) {
-        throw new Error(
-          `HTTP error! status: ${response.status}`
-        );
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const result = await response.json();
@@ -413,9 +402,7 @@ export default function ProjectsPage() {
       }
 
       const errorMessage =
-        err instanceof Error
-          ? err.message
-          : "Failed to fetch projects";
+        err instanceof Error ? err.message : "Failed to fetch projects";
 
       setError(errorMessage);
       setSelectedProjects([]);
@@ -487,20 +474,15 @@ export default function ProjectsPage() {
       try {
         setError(null);
 
-        const response = await fetch(
-          `${API_BASE_URL}/api/projects/counts`,
-          {
-            method: "GET",
-            headers: { Accept: "application/json" },
-            signal: controller.signal,
-            cache: "no-store",
-          }
-        );
+        const response = await fetch(`${API_BASE_URL}/api/projects/counts`, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+          cache: "no-store",
+        });
 
         if (!response.ok) {
-          throw new Error(
-            `HTTP error! status: ${response.status}`
-          );
+          throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const result = await response.json();
@@ -511,9 +493,7 @@ export default function ProjectsPage() {
         if (err?.name === "AbortError") return;
 
         const errorMessage =
-          err instanceof Error
-            ? err.message
-            : "Failed to fetch project counts";
+          err instanceof Error ? err.message : "Failed to fetch project counts";
 
         setError(errorMessage);
         console.error("❌ Project Counts API Error:", errorMessage);
@@ -534,20 +514,15 @@ export default function ProjectsPage() {
 
     const fetchProjectsByStatus = async () => {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/projects`,
-          {
-            method: "GET",
-            headers: { Accept: "application/json" },
-            signal: controller.signal,
-            cache: "no-store",
-          }
-        );
+        const response = await fetch(`${API_BASE_URL}/api/projects`, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+          cache: "no-store",
+        });
 
         if (!response.ok) {
-          throw new Error(
-            `HTTP error! status: ${response.status}`
-          );
+          throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const result = await response.json();
@@ -559,15 +534,15 @@ export default function ProjectsPage() {
             : [];
 
         const completed = projects.filter((p) =>
-          isCompletedStatus(p?.project_status ?? p?.status)
+          isCompletedStatus(p?.project_status ?? p?.status),
         );
 
         const inProgress = projects.filter((p) =>
-          isInProgressStatus(p?.project_status ?? p?.status)
+          isInProgressStatus(p?.project_status ?? p?.status),
         );
 
         const upcoming = projects.filter((p) =>
-          isUpcomingStatus(p?.project_status ?? p?.status)
+          isUpcomingStatus(p?.project_status ?? p?.status),
         );
 
         setProjectsByStatus({ completed, inProgress, upcoming });
@@ -591,7 +566,7 @@ export default function ProjectsPage() {
     if (!hero) return;
 
     const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (reduceMotion) {
@@ -689,16 +664,12 @@ export default function ProjectsPage() {
       const { scrollTop, scrollHeight, clientHeight } = container;
 
       const atTop = scrollTop <= 0;
-      const atBottom =
-        scrollTop + clientHeight >= scrollHeight - 1;
+      const atBottom = scrollTop + clientHeight >= scrollHeight - 1;
 
       const scrollingUp = event.deltaY < 0;
       const scrollingDown = event.deltaY > 0;
 
-      if (
-        (atTop && scrollingUp) ||
-        (atBottom && scrollingDown)
-      ) {
+      if ((atTop && scrollingUp) || (atBottom && scrollingDown)) {
         event.preventDefault();
         event.stopPropagation();
         return;
@@ -767,10 +738,7 @@ export default function ProjectsPage() {
 
   const renderProjectCard = (project, index) => {
     const projectId =
-      project?.id ??
-      project?.project_id ??
-      project?.slug ??
-      `project-${index}`;
+      project?.id ?? project?.project_id ?? project?.slug ?? `project-${index}`;
 
     const title =
       project?.title ||
@@ -778,11 +746,9 @@ export default function ProjectsPage() {
       project?.project_name ||
       "Untitled Project";
 
-    const location =
-      project?.location || project?.project_location || "";
+    const location = project?.location || project?.project_location || "";
 
-    const category =
-      project?.category || project?.project_category || "";
+    const category = project?.category || project?.project_category || "";
 
     const featuredImageUrl = resolveFeaturedImage(project);
     const hasImage = Boolean(featuredImageUrl);
@@ -805,9 +771,7 @@ export default function ProjectsPage() {
           border: hasImage ? "none" : "1px solid #e5e5e5",
           boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
 
-          backgroundImage: hasImage
-            ? `url("${featuredImageUrl}")`
-            : "none",
+          backgroundImage: hasImage ? `url("${featuredImageUrl}")` : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -849,9 +813,7 @@ export default function ProjectsPage() {
             <p
               style={{
                 margin: "4px 0",
-                color: hasImage
-                  ? "rgba(255,255,255,0.92)"
-                  : "#555",
+                color: hasImage ? "rgba(255,255,255,0.92)" : "#555",
               }}
             >
               <strong>Location:</strong> {location}
@@ -862,9 +824,7 @@ export default function ProjectsPage() {
             <p
               style={{
                 margin: "4px 0",
-                color: hasImage
-                  ? "rgba(255,255,255,0.92)"
-                  : "#555",
+                color: hasImage ? "rgba(255,255,255,0.92)" : "#555",
               }}
             >
               <strong>Service:</strong> {category}
@@ -902,28 +862,23 @@ export default function ProjectsPage() {
         ref={heroRef}
         aria-labelledby="projects-hero-title"
       >
-        <div className="projects-video-wrapper" aria-hidden="true">
-          <video
-            className="bg-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={PROJECTS_VIDEO.poster}
-            width="1920"
-            height="1080"
-            disablePictureInPicture
-          >
-            <source src={PROJECTS_VIDEO.mp4} type="video/mp4" />
-            <source src={PROJECTS_VIDEO.webm} type="video/webm" />
-          </video>
+        {/* Background Banner Image */}
+        <div className="projects-image-wrapper">
+          <Image
+            src="/images/our-project-banner-18.png"
+            alt="Liaison Bank Projects"
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="projects-banner-img"
+          />
         </div>
 
-        <div
-          className="elementor-background-overlay"
-          aria-hidden="true"
-        />
+        {/* Full Dark Overlay */}
+        <div className="elementor-background-overlay"></div>
+
+        <div className="elementor-background-overlay" aria-hidden="true" />
 
         <p className="projects-video-description">
           {PROJECTS_VIDEO.description}
@@ -938,10 +893,7 @@ export default function ProjectsPage() {
               className="stat-item completed"
               onClick={() => handleStatClick("Completed")}
               onKeyDown={(event) => {
-                if (
-                  event.key === "Enter" ||
-                  event.key === " "
-                ) {
+                if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
                   handleStatClick("Completed");
                 }
@@ -969,10 +921,7 @@ export default function ProjectsPage() {
               className="stat-item inprogress"
               onClick={() => handleStatClick("In Progress")}
               onKeyDown={(event) => {
-                if (
-                  event.key === "Enter" ||
-                  event.key === " "
-                ) {
+                if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
                   handleStatClick("In Progress");
                 }
@@ -999,10 +948,7 @@ export default function ProjectsPage() {
               className="stat-item upcoming"
               onClick={() => handleStatClick("Upcoming")}
               onKeyDown={(event) => {
-                if (
-                  event.key === "Enter" ||
-                  event.key === " "
-                ) {
+                if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
                   handleStatClick("Upcoming");
                 }
@@ -1018,7 +964,8 @@ export default function ProjectsPage() {
                     projectsByStatus.upcoming.length
                   }
                   className="total-value"
-                /> &nbsp;+
+                />{" "}
+                &nbsp;+
               </span>
               <span className="stat-label">Upcoming</span>
               {/* <span className="stat-mini">From the month of September</span> */}
@@ -1100,10 +1047,7 @@ export default function ProjectsPage() {
                 }}
               >
                 <Box>
-                  <h2
-                    id="project-status-dialog-title"
-                    style={{ margin: 0 }}
-                  >
+                  <h2 id="project-status-dialog-title" style={{ margin: 0 }}>
                     {selectedProjectStatus} Projects
                   </h2>
 
@@ -1140,10 +1084,7 @@ export default function ProjectsPage() {
                     flex: 1,
                   }}
                 >
-                  <CircularProgress
-                    size={32}
-                    aria-label="Loading projects"
-                  />
+                  <CircularProgress size={32} aria-label="Loading projects" />
                 </Box>
               ) : selectedProjects.length > 0 ? (
                 <Box
@@ -1187,9 +1128,7 @@ export default function ProjectsPage() {
                   }}
                 >
                   <p>
-                    No{" "}
-                    {selectedProjectStatus?.toLowerCase()}{" "}
-                    projects found.
+                    No {selectedProjectStatus?.toLowerCase()} projects found.
                   </p>
                 </Box>
               )}
@@ -1218,15 +1157,9 @@ export default function ProjectsPage() {
 
       {/* Projects Listing */}
       <section className="container-fluid p-0 m-0 bg-white position-relative">
-        <div
-          className="container py-4 bg-white"
-          aria-label="Projects section"
-        >
+        <div className="container py-4 bg-white" aria-label="Projects section">
           <div className="auto-grid">
-            <ProjectDetails
-              projectCounts={projectCounts}
-              error={error}
-            />
+            <ProjectDetails projectCounts={projectCounts} error={error} />
           </div>
         </div>
       </section>
@@ -1243,9 +1176,7 @@ export default function ProjectsPage() {
             backgroundColor: "#f5f5f5",
             position: "relative",
             overflow: "hidden",
-            transform: isAnimating
-              ? "scale(1)"
-              : "scale(0.3)",
+            transform: isAnimating ? "scale(1)" : "scale(0.3)",
             opacity: isAnimating ? 1 : 0,
             transition:
               "transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease",

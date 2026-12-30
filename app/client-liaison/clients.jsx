@@ -1,40 +1,68 @@
 "use client";
+
 import { useState, useRef, useEffect } from "react";
-import useBodyClass from '@/components/useBodyClass';
+import useBodyClass from "@/components/useBodyClass";
 import OurClients from "@/components/OurClients/OurClients";
 import CountUp from "@/hooks/Countup";
+import Image from "next/image";
 
 export default function ClientLiaisonbankPage() {
-  useBodyClass('client');
-  const childRef = useRef();
-  const sectionRef = useRef(null);   // ← attach to section, not video
+  useBodyClass("client");
+
+  const childRef = useRef(null);
+  const sectionRef = useRef(null);
 
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // ✅ Parallax — update CSS variable on the section
+  // =========================================
+  // Background Image Parallax
+  // =========================================
+
   useEffect(() => {
     const section = sectionRef.current;
+
     if (!section) return;
 
     let rafId = null;
 
-    const handleScroll = () => {
-      if (rafId) return;
+    const updateParallax = () => {
+      if (rafId !== null) return;
+
       rafId = requestAnimationFrame(() => {
-        const scrolled = window.scrollY;
-        section.style.setProperty('--parallax-y', `${scrolled * 0.4}px`);
+        const rect = section.getBoundingClientRect();
+
+        // Subtle parallax movement
+        const offset = rect.top * -0.12;
+
+        section.style.setProperty("--parallax-y", `${offset}px`);
+
         rafId = null;
       });
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateParallax();
+
+    window.addEventListener("scroll", updateParallax, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateParallax);
+
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", updateParallax);
+      window.removeEventListener("resize", updateParallax);
+
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
     };
   }, []);
+
+  // =========================================
+  // Client Count
+  // =========================================
 
   const handleClientCount = (total) => {
     setCount(total);
@@ -42,39 +70,54 @@ export default function ClientLiaisonbankPage() {
     setError(null);
   };
 
+  const handleClientError = (msg) => {
+    setError(msg);
+    setLoading(false);
+  };
+
   return (
     <>
-      <section
-        ref={sectionRef}
-        className="clients-hero-section"
-      >
-        <video
-          className="bg-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-         preload="metadata"  
-          poster="/images/clients-poster.jpg"
-        >
-          <source src="/videos/clients-bg.mp4" type="video/mp4" />
-          <source src="/videos/clients-bg.webm" type="video/webm" />
-          Your browser does not support the video tag.
-        </video>
+      {/* =====================================
+          CLIENT HERO SECTION
+      ====================================== */}
+
+      <section ref={sectionRef} className="clients-hero-section">
+        {/* Background Banner Image */}
+
+        <div className="clients-hero-image">
+          <Image
+            src="/images/ourclientbanner.png"
+            alt="Liaison Bank Clients"
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="clients-banner-img"
+          />
+        </div>
+
+        {/* Full Dark Overlay */}
 
         <div className="elementor-background-overlay"></div>
 
-        <div className="hero-content position-absolute top-50 start-50 translate-middle text-center motion-text">
-          <h1>Every Milestone We Achieve is a Reflection of our Clients Trust.</h1>
+        {/* Hero Content */}
+
+        <div className="hero-content motion-text text-center">
+          <h1>
+            Every Milestone We Achieve is a Reflection of our Clients Trust.
+          </h1>
+
+          {/* Client Statistics */}
+
           <div className="stats-grid d-none">
             <div className="stat-item">
-              <CountUp end={count} className="total-value"/>
-              {/* <span className="stat-number">
-                {loading ? "..." : count || "0"}
-              </span> */}
+              <CountUp end={count} className="total-value" />
+
               <span className="stat-label">Total Clients</span>
             </div>
           </div>
+
+          {/* Error Message */}
 
           {error && (
             <div className="text-center text-danger mb-3">
@@ -84,22 +127,24 @@ export default function ClientLiaisonbankPage() {
         </div>
       </section>
 
+      {/* =====================================
+          CLIENT GRID SECTION
+      ====================================== */}
+
       <section className="py-5 container-fluid p-0 m-0 bg-white position-relative">
         <div className="container">
           <div className="row justify-content-center text-center">
             <div className="section-title">
-              {/* <h3>Every Milestone We Achieve is a Reflection of our Clients Trust.</h3> */}
+              {/* Optional section heading */}
             </div>
+
             <div className="client-section">
               <div className="row justify-content-center text-center">
                 <div className="client-grid">
                   <OurClients
                     ref={childRef}
                     onCountChange={handleClientCount}
-                    onError={(msg) => {
-                      setError(msg);
-                      setLoading(false);
-                    }}
+                    onError={handleClientError}
                   />
                 </div>
               </div>
