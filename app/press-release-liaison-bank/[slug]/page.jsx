@@ -5,62 +5,51 @@ import { notFound } from "next/navigation";
 import BodyClassWrapper from "@/components/BodyClassWrapper/page";
 import LeaveReply from "./LeaveReply";
 import { getImageUrl } from "@/lib/utils/getImagehelper";
+import placeholder from "@/public/images/400X400.png";
 // import pressReleaseData from "@/lib/data/pressReleaseData";
 
-import { getPressReleaseBySlug, getPressReleases } from "@/lib/api/press-releases";
+import {
+  getPressReleaseBySlug,
+  getPressReleases,
+} from "@/lib/api/press-releases";
 
 export async function generateMetadata({ params }) {
-    const { slug } = await params;
-    const NEXT_PUBLIC_BACKEND_URL =  process.env.NEXT_PUBLIC_BACKEND_URL;
+  const { slug } = await params;
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BACKEND_URL || "https://www.liaisonbank.com";
 
   try {
     const post = await getPressReleaseBySlug(slug);
 
-    const image =
-      post.featuredImage?.startsWith("http")
-        ? post.featuredImage
-        : `${process.env.NEXT_PUBLIC_BACKEND_URL}${post.featuredImage}`;
+    // use the same field the body uses (snake_case), fall back to camelCase
+    const rawImage = post.featured_image?.trim() || post.featuredImage;
+    const image = rawImage
+      ? rawImage.startsWith("http")
+        ? rawImage
+        : `${process.env.NEXT_PUBLIC_BACKEND_URL}${rawImage}`
+      : "https://www.liaisonbank.com/og-default.jpg"; // always provide a real fallback
 
     return {
-      title: post.seo?.metaTitle || post.title,
-
+      title: post.meta_title || post.title,
       description:
-        post.seo?.metaDescription ||
-        "Latest press release from Liaison Bank.",
-
-      keywords: post.seo?.keywords || [],
-
+        post.meta_description || "Latest press release from Liaison Bank.",
+      keywords: post.keywords || [],
       alternates: {
-        canonical: `${ NEXT_PUBLIC_BACKEND_URL}/press-release-liaison-bank/${post.slug}`,
+        canonical: `${baseUrl}/press-release-liaison-bank/${post.slug}`,
       },
-
       openGraph: {
-        title: post.seo?.metaTitle || post.title,
-
+        title: post.meta_title || post.title,
         description:
-          post.seo?.metaDescription ||
-          "Latest press release from Liaison Bank.",
-
-        url: `${ NEXT_PUBLIC_BACKEND_URL}/press-release-liaison-bank/${post.slug}`,
-
+          post.meta_description || "Latest press release from Liaison Bank.",
+        url: `${baseUrl}/press-release-liaison-bank/${post.slug}`,
         type: "article",
-
-        images: [
-          {
-            url: image,
-            width: 1200,
-            height: 630,
-            alt: post.title,
-          },
-        ],
+        images: [{ url: image, width: 1200, height: 630, alt: post.title }],
       },
-
       twitter: {
         card: "summary_large_image",
-        title: post.seo?.metaTitle || post.title,
+        title: post.meta_title || post.title,
         description:
-          post.seo?.metaDescription ||
-          "Latest press release from Liaison Bank.",
+          post.meta_description || "Latest press release from Liaison Bank.",
         images: [image],
       },
     };
@@ -72,36 +61,28 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default async function PressReleaseDetailPage({  params,}) {
-    const { slug } = await params;
-    let post;
-    let posts = [];
+export default async function PressReleaseDetailPage({ params }) {
+  const { slug } = await params;
+  let post;
+  let posts = [];
 
-    try {
-        post = await getPressReleaseBySlug(slug);
-        console.log("Post:", post);
-        posts = await getPressReleases();
-    } catch (error) {
-        notFound();
-    }
+  try {
+    post = await getPressReleaseBySlug(slug);
+    console.log("Post:", post);
+    posts = await getPressReleases();
+  } catch (error) {
+    notFound();
+  }
 
-    const currentIndex = posts.findIndex(
-        (item) => item.slug === slug
-    );
+  const currentIndex = posts.findIndex((item) => item.slug === slug);
 
-    const prevPost =
-        currentIndex > 0
-        ? posts[currentIndex - 1]
-        : null;
+  const prevPost = currentIndex > 0 ? posts[currentIndex - 1] : null;
 
-    const nextPost =
-        currentIndex < posts.length - 1
-        ? posts[currentIndex + 1]
-        : null;
+  const nextPost =
+    currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
 
-    const recentPosts = posts
-        .filter((item) => item.slug !== slug)
-        .slice(0, 5);
+  const recentPosts = posts.filter((item) => item.slug !== slug).slice(0, 5);
+  const featuredImage = getImageUrl(post?.featured_image);
 
   return (
     <>
@@ -127,86 +108,78 @@ export default async function PressReleaseDetailPage({  params,}) {
       <section className="py-4">
         <div className="container">
           <div className="row">
-
             {/* LEFT */}
 
             <div className="pressdetails col-12 col-lg-9 mb-3 mb-lg-0 px-lg-5">
               {/* <h1 className="mb-4">{post.title}</h1> */}
 
-                {/* Featured Image */}
-               <div className="position-relative mb-4">
-                <Image
-                    src={getImageUrl(post.post_image?.trim() || post.image) || placeholder}
-                    alt={post.title}
-                    width={600}
-                    height={800}
-                    className="img-fluid rounded"
-                    style={{
-                    width: "100%",
-                    height: "auto",
-                    }}
-                />
-                </div>
-                {post.featuredImage && (
-                    <Image
+              {/* Featured Image */}
+              <div className="position-relative mb-4">
+                {featuredImage && (
+                  <Image
+                    src={featuredImage}
+                    alt={post?.title || "Press Release"}
                     width={1200}
-                    height={630}
-                    src={
-                        post.featuredImage.startsWith("http")
-                        ? post.featuredImage
-                        : `${process.env.NEXT_PUBLIC_BACKEND_URL}${post.featuredImage}`
-                    }
-                    alt={post.title}
-                    className="img-fluid rounded mb-4"
-                    />
-                )}
-
-                {/* Content */}
-                <article
-                    className="post-content mb-5"
-                    dangerouslySetInnerHTML={{
-                    __html: post.content,
+                    height={800}
+                    unoptimized
+                    style={{
+                      width: "100%",
+                      height: "auto",
+                      objectFit: "cover",
                     }}
-                />
-                {/* Content Image */}
-                {post.content_image && (
-                  <div className="content-image mb-4 text-center">
-                    <Image
-                      src={getImageUrl(post.content_image.trim())}
-                      alt={`${post.title} Content Image`}
-                      fill
-                      className="content-img img-fluid rounded"
-                    />
-                  </div>
+                  />
                 )}
+              </div>
+              {post.featuredImage && (
+                <Image
+                  width={1200}
+                  height={630}
+                  src={
+                    post.featuredImage.startsWith("http")
+                      ? post.featuredImage
+                      : `${process.env.NEXT_PUBLIC_BACKEND_URL}${post.featuredImage}`
+                  }
+                  alt={post.title}
+                  className="img-fluid rounded mb-4"
+                />
+              )}
 
+              {/* Content */}
+              <article
+                className="post-content mb-5"
+                dangerouslySetInnerHTML={{
+                  __html: post.content,
+                }}
+              />
+              {/* Content Image */}
+              {post.content_image && (
+                <div className="content-image mb-4 text-center">
+                  <Image
+                    src={getImageUrl(post.content_image.trim())}
+                    alt={`${post.title} Content Image`}
+                    fill
+                    className="content-img img-fluid rounded"
+                  />
+                </div>
+              )}
 
               {/* SEO */}
 
-              <div className="card border-0 bg-light mb-5">
+              {/* <div className="card border-0 bg-light mb-5">
                 <div className="card-body">
-
-                  <h5 className="mb-3">
-                    SEO Information
-                  </h5>
+                  <h5 className="mb-3">SEO Information</h5>
 
                   <div className="mb-3">
                     <strong>Meta Title</strong>
 
-                    <p className="mb-0">
-                      {post.seo?.metaTitle ||
-                        post.title}
-                    </p>
+                    <p className="mb-0">{post.meta_title || post.title}</p>
                   </div>
 
                   <div className="mb-3">
-                    <strong>
-                      Meta Description
-                    </strong>
+                    <strong>Meta Description</strong>
 
                     <p className="mb-0">
-                      {post.seo?.metaDescription ||
-                        "No description available"}
+                      {post.meta_description || "No description available"}
                     </p>
                   </div>
 
@@ -214,22 +187,17 @@ export default async function PressReleaseDetailPage({  params,}) {
                     <strong>Keywords</strong>
 
                     <p className="mb-0">
-                      {Array.isArray(
-                        post.seo?.keywords
-                      )
-                        ? post.seo.keywords.join(", ")
+                      {Array.isArray(post.keywords)
+                        ? post.keywords.join(", ")
                         : "No keywords available"}
                     </p>
                   </div>
-
                 </div>
-              </div>
+              </div> */}
 
               {/* Previous / Next */}
               <div className="row border-top border-bottom py-4 mb-5 post-navigation">
-
                 <div className="col-6 prev">
-
                   {prevPost && (
                     <Link
                       href={`/press-release-liaison-bank/${prevPost.slug}`}
@@ -239,12 +207,9 @@ export default async function PressReleaseDetailPage({  params,}) {
                         ← Previous Post
                       </small>
 
-                      <h5 className="text-dark">
-                        {prevPost.title}
-                      </h5>
+                      <h5 className="text-dark">{prevPost.title}</h5>
                     </Link>
                   )}
-
                 </div>
 
                 <div className="col-6 next text-end">
@@ -253,17 +218,12 @@ export default async function PressReleaseDetailPage({  params,}) {
                       href={`/press-release-liaison-bank/${nextPost.slug}`}
                       className="text-decoration-none next-post-title"
                     >
-                      <small className="text-muted d-block">
-                        Next Post →
-                      </small>
+                      <small className="text-muted d-block">Next Post →</small>
 
-                      <h5 className="text-dark">
-                        {nextPost.title}
-                      </h5>
+                      <h5 className="text-dark">{nextPost.title}</h5>
                     </Link>
                   )}
                 </div>
-
               </div>
 
               {/* Comments */}
@@ -273,21 +233,15 @@ export default async function PressReleaseDetailPage({  params,}) {
                 postSlug={post.slug}
                 postTitle={post.title}
               />
-
             </div>
 
             {/* RIGHT SIDEBAR */}
 
             <div className="recentpost col-12 col-lg-3">
-
-              <div
-                className="sticky-top"
-                style={{ top: 20 }}
-              >
+              <div className="sticky-top" style={{ top: 20 }}>
                 <div className="recent-post-title">
-                    <h3 className="pl-3 mb-2">RECENT POSTS</h3>
+                  <h3 className="pl-3 mb-2">RECENT POSTS</h3>
                 </div>
-                
 
                 {recentPosts.map((item) => (
                   <div
@@ -299,33 +253,36 @@ export default async function PressReleaseDetailPage({  params,}) {
                       className="text-decoration-none"
                     >
                       <div className="d-flex align-items-center gap-3">
-                     <Image
-                          src={getImageUrl(item.featured_image?.trim() || item.image) || placeholder}
+                        <Image
+                          src={
+                            getImageUrl(
+                              item.featured_image?.trim() || item.image,
+                            ) || placeholder
+                          }
                           alt={item.title}
                           width={75}
                           height={75}
                           className="img-fluid rounded"
-                      />
-                      <div>
-                        <h6 className="mb-1">{item.title}</h6>
-                        <small>
-                          {new Date(item.published_at).toLocaleDateString("en-US", {
-                            day: "2-digit",
-                            month: "long",
-                            year: "numeric",
-                          })}
-                        </small>
-
-                      </div>
+                        />
+                        <div>
+                          <h6 className="mb-1">{item.title}</h6>
+                          <small>
+                            {new Date(item.published_at).toLocaleDateString(
+                              "en-US",
+                              {
+                                day: "2-digit",
+                                month: "long",
+                                year: "numeric",
+                              },
+                            )}
+                          </small>
+                        </div>
                       </div>
                     </Link>
                   </div>
                 ))}
-
               </div>
-
             </div>
-
           </div>
         </div>
       </section>
